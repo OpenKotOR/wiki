@@ -8,15 +8,15 @@ OpenKotOR is a project dedicated to documenting, understanding, and developing t
 
 ## Getting Started
 
+[Go to the wiki](/wiki/index.md)
+
 ### For Modders
-1. Start with the [File Types](./file-types/index.md) section to understand the data formats
-2. Check out the modding tutorials for step-by-step guides
-3. Use the troubleshooting section if you encounter issues
+- Start with the [File Types](/wiki/file-types/index.md) section to understand the data formats
 
 ### For Developers
-1. Review the technical specifications in the file format documentation
-2. Examine the parser libraries and tool source code
-3. Contribute to the project by improving documentation or tools
+- Review the technical specifications in the file format documentation
+- Examine the parser libraries and tool source code
+- Contribute to the project by improving documentation or tools
 
 ## Community
 

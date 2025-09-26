@@ -1,5 +1,6 @@
 # File Types
 
+- [2DA](./2da.md)
 - [Audio Files](./audio-files.md)
 - [BIF](./bif.md)
 - [DLG](./dlg.md)
@@ -9,4 +10,7 @@
 - [LIP](./lip.md)
 - [Resource Types](./resource-types.md)
 - [SAV](./sav.md)
+- [SSF](./ssf.md)
+- [TLK](./tlk.md)
+- [UTI](./uti.md)
 - [WOK](./wok.md)

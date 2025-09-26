@@ -10,6 +10,7 @@ OpenKotOR is a project dedicated to documenting, understanding, and developing t
 
 ### [File Types](./file-types/index.md)
 ### [Games](./games/index.md)
+### [Odyssey Engine](./odyssey-engine/index.md)
 
 ## Contributing
 

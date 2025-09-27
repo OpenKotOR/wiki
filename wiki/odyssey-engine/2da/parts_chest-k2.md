@@ -1,0 +1,77 @@
+# parts_chest.2da - KotOR II
+
+This table shows the complete parts_chest data for Star Wars: Knights of the Old Republic II - The Sith Lords.
+
+## Description
+
+Game data definitions
+
+## Data Table
+
+| row label | costmodifier | acbonus |
+|---|---|---|
+| 0 | 0 | **** |
+| 1 | 0 | 0.00 |
+| 2 | 0 | **** |
+| 3 | 0 | 0.00 |
+| 4 | 0 | 4.00 |
+| 5 | 0 | 0.00 |
+| 6 | 0 | 0.00 |
+| 7 | 0 | 0.00 |
+| 8 | 0 | 0.00 |
+| 9 | 0 | 0.00 |
+| 10 | 0 | 2.00 |
+| 11 | 0 | 6.00 |
+| 12 | 0 | 0.00 |
+| 13 | 0 | 2.00 |
+| 14 | 0 | 8.00 |
+| 15 | 0 | 4.00 |
+| 16 | 0 | 2.00 |
+| 17 | 0 | 6.00 |
+| 18 | 0 | 4.00 |
+| 19 | 0 | 0.00 |
+| 20 | 0 | 1.00 |
+| 21 | 0 | 8.00 |
+| 22 | 0 | 3.00 |
+| 23 | 0 | 8.00 |
+| 24 | 0 | 5.00 |
+| 25 | 0 | 5.00 |
+| 26 | 0 | 5.00 |
+| 27 | 0 | 2.00 |
+| 28 | 0 | 1.00 |
+| 29 | 0 | 3.00 |
+| 30 | 0 | 6.00 |
+| 31 | 0 | 5.00 |
+| 32 | 0 | 5.00 |
+| 33 | 0 | 7.00 |
+| 34 | 0 | 4.00 |
+| 35 | 0 | 4.00 |
+| 36 | 0 | 4.00 |
+| 37 | 0 | 8.00 |
+| 38 | 0 | 4.00 |
+| 39 | 0 | 0.00 |
+| 40 | 0 | 1.00 |
+| 41 | 0 | 2.00 |
+| 42 | 0 | 2.00 |
+| 43 | 0 | 3.00 |
+| 44 | 0 | 3.00 |
+| 45 | 0 | 6.00 |
+| 46 | 0 | 7.00 |
+| 47 | 0 | 7.00 |
+| 48 | 0 | 6.00 |
+| 49 | 0 | 2.00 |
+| 50 | 0 | 0.00 |
+| 51 | 0 | 7.00 |
+| 52 | 0 | 7.00 |
+| 53 | 0 | 8.00 |
+
+## Analysis
+
+This 2DA file contains data used by the game engine for game data definitions.
+
+### Key Observations
+
+- **File Format**: 2D Array (2DA) format
+- **Game**: KotOR II
+- **Purpose**: Game data definitions
+

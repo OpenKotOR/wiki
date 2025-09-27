@@ -1,0 +1,24 @@
+# race_feat_hforc.2da - KotOR II
+
+This table shows the complete race_feat_hforc data for Star Wars: Knights of the Old Republic II - The Sith Lords.
+
+## Description
+
+Game data definitions
+
+## Data Table
+
+| row label | featlabel | featindex |
+|---|---|---|
+| 0 | darkvision | 228 |
+
+## Analysis
+
+This 2DA file contains data used by the game engine for game data definitions.
+
+### Key Observations
+
+- **File Format**: 2D Array (2DA) format
+- **Game**: KotOR II
+- **Purpose**: Game data definitions
+

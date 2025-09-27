@@ -1,0 +1,29 @@
+# iprp_neg5cost.2da - KotOR I
+
+This table shows the complete iprp_neg5cost data for Star Wars: Knights of the Old Republic.
+
+## Description
+
+Item property negative 5 cost
+
+## Data Table
+
+| row label | name | label | value | cost |
+|---|---|---|---|---|
+| 0 | **** | Random | 0 | 0 |
+| 1 | 875 | Penalty_-1 | -1 | 1 |
+| 2 | 876 | Penalty_-2 | -2 | 2 |
+| 3 | 877 | Penalty_-3 | -3 | 3 |
+| 4 | 878 | Penalty_-4 | -4 | 4 |
+| 5 | 879 | Penalty_-5 | -5 | 5 |
+
+## Analysis
+
+This 2DA file contains data used by the game engine for item property negative 5 cost.
+
+### Key Observations
+
+- **File Format**: 2D Array (2DA) format
+- **Game**: KotOR I
+- **Purpose**: Item property negative 5 cost
+

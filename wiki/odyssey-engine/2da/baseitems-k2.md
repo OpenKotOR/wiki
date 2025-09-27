@@ -1,7 +1,15 @@
 # baseitems.2da - KotOR II
 
-| __rowlabel | name | label | equipableslots | canrotateicon | modeltype | itemclass | genderspecific | partenvmap | defaultmodel | defaulticon | container | weaponwield | weapontype | damageflags | weaponsize | rangedweapon | maxattackrange | prefattackdist | minrange | maxrange | bloodcolr | numdice | dietoroll | critthreat | crithitmult | basecost | stacking | itemmultiplier | description | invsoundtype | maxprops | minprops | propcolumn | reqfeat0 | reqfeat1 | reqfeat2 | reqfeat3 | reqfeat4 | ac_enchant | baseac | dexbonus | accheck | armorcheckpen | baseitemstatref | chargesstarting | rotateonground | tenthlbs | weaponmattype | ammunitiontype | powereditem | powerupsnd | powerdownsnd | poweredsnd | itemtype | bodyvar | specfeat | focfeat | droidorhuman | denysubrace | armortype | storepanelsort |
-| ---------- | ---- | ----- | -------------- | ------------- | --------- | --------- | -------------- | ---------- | ------------ | ----------- | --------- | ----------- | ---------- | ----------- | ---------- | ------------ | -------------- | -------------- | -------- | -------- | --------- | ------- | --------- | ---------- | ----------- | -------- | -------- | -------------- | ----------- | ------------ | -------- | -------- | ---------- | -------- | -------- | -------- | -------- | -------- | ---------- | ------ | -------- | ------- | ------------- | --------------- | --------------- | -------------- | -------- | ------------- | -------------- | ----------- | ---------- | ------------ | ---------- | -------- | ------- | -------- | ------- | ------------ | ----------- | --------- | -------------- |
+This table shows the complete baseitems data for Star Wars: Knights of the Old Republic II - The Sith Lords.
+
+## Description
+
+Base item definitions and properties
+
+## Data Table
+
+| row label | name | label | equipableslots | canrotateicon | modeltype | itemclass | genderspecific | partenvmap | defaultmodel | defaulticon | container | weaponwield | weapontype | damageflags | weaponsize | rangedweapon | maxattackrange | prefattackdist | minrange | maxrange | bloodcolr | numdice | dietoroll | critthreat | crithitmult | basecost | stacking | itemmultiplier | description | invsoundtype | maxprops | minprops | propcolumn | reqfeat0 | reqfeat1 | reqfeat2 | reqfeat3 | reqfeat4 | ac_enchant | baseac | dexbonus | accheck | armorcheckpen | baseitemstatref | chargesstarting | rotateonground | tenthlbs | weaponmattype | ammunitiontype | powereditem | powerupsnd | powerdownsnd | poweredsnd | itemtype | bodyvar | specfeat | focfeat | droidorhuman | denysubrace | armortype | storepanelsort |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 488 | Quarter_Staff | 0x00010 | **** | 0 | w_Qtrstaff | 0 | 0 | w_Qtrstaff_001 | iw_staf | 0 | 3 | 1 | 1 | 4 | **** | **** | 0.5 | 0 | 10 | S | 1 | 6 | 1 | 2 | 10 | 99 | 2 | **** | 0 | 8 | 0 | 0 | 44 | **** | **** | **** | **** | 0 | 0 | -1 | 0 | 0 | **** | 0 | 1 | 30 | 2 | **** | 1 | **** | **** | **** | 0 | **** | 51 | 37 | 1 | 0x00000000 | **** | 20 |
 | 1 | 489 | Stun_Baton | 0x00030 | **** | 0 | w_Stunbaton | 0 | 0 | w_Stunbaton_001 | iw_baton | 0 | 1 | 1 | 1 | 1 | **** | **** | 0.5 | 0 | 10 | S | 1 | 1 | 1 | 2 | 10 | 99 | 2 | **** | 1 | 8 | 0 | 0 | 44 | **** | **** | **** | **** | 0 | 0 | -1 | 0 | 0 | **** | 0 | 1 | 30 | 0 | **** | 0 | cb_ls_powerup | cb_ls_powerdown | **** | 0 | **** | 51 | 37 | 1 | 0x00000000 | **** | 20 |
 | 2 | 490 | Long_Sword | 0x00030 | **** | 0 | w_Lngswrd | 0 | 0 | w_Lngswrd_001 | iw_sword | 0 | 2 | 1 | 4 | 3 | **** | **** | 0.5 | 0 | 10 | S | 1 | 12 | 1 | 2 | 10 | 99 | 2 | **** | 4 | 8 | 0 | 0 | 44 | **** | **** | **** | **** | 0 | 0 | -1 | 0 | 0 | **** | 0 | 1 | 30 | 3 | **** | 0 | **** | **** | **** | 2 | **** | 51 | 37 | 1 | 0x00000000 | **** | 20 |
@@ -106,4 +114,14 @@
 | 101 | 48426 | Upgrade_Items | **** | **** | 0 | I_upgrade | 0 | 0 | I_Null | ii_upgrade | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 300 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 19 | 8 | 0 | 15 | **** | **** | **** | **** | **** | 0 | 0 | -1 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 30 | **** | **** | **** | 0 | 0x00000000 | **** | 95 |
 | 102 | 132462 | Armor_Zeison_Sha | 0x00002 | **** | 1 | a_ClassZS | 0 | 1 | I_Null | ia_armor | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 40 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 11 | 8 | 0 | 6 | 5 | **** | **** | **** | **** | 0 | 3 | 4 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 38 | M | **** | **** | 1 | 0x00000002 | leather | 5 |
 | 103 | 128548 | Miner_Uniform | 0x00002 | **** | 1 | a_class4 | 0 | 1 | I_Null | ia_armor | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 40 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 11 | 8 | 0 | 6 | **** | **** | **** | **** | **** | 0 | 1 | -1 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 37 | C | **** | **** | 1 | 0x00000002 | leather | 4 |
-|  |
+
+## Analysis
+
+This 2DA file contains data used by the game engine for base item definitions and properties.
+
+### Key Observations
+
+- **File Format**: 2D Array (2DA) format
+- **Game**: KotOR II
+- **Purpose**: Base item definitions and properties
+

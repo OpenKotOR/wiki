@@ -77,26 +77,6 @@ Contains the actual cell values as null-terminated strings:
 6. **Data Size Reading**: Read the total size of string data
 7. **Cell Data Loading**: Read actual cell values using offsets
 
-## Data Access
-
-2DA data is accessed through the following structure:
-
-### Row Object Structure
-```typescript
-{
-  __index: number,        // Row index
-  __rowlabel: string,     // Row label
-  column1: string,        // First column value
-  column2: string,        // Second column value
-  // ... additional columns
-}
-```
-
-### Access Methods
-- **By Row Index**: `rows[rowIndex]`
-- **By Row Label**: Search through rows for matching label
-- **By Column**: Access specific column values across all rows
-
 ## Common 2DA Files
 
 Some commonly used 2DA files in KotOR:
@@ -196,20 +176,6 @@ Some commonly used 2DA files in KotOR:
 - Predefined constants and options
 - Status flags and state indicators
 - Category classifications
-
-## Export Formats
-
-2DA files can be exported to:
-
-### CSV Format
-- Comma-separated values for spreadsheet editing
-- Preserves row and column structure
-- Easy to edit in external tools
-
-### Binary Format
-- Native 2DA format for game use
-- Optimized for loading and parsing
-- Maintains exact data structure
 
 ## File Size Calculation
 

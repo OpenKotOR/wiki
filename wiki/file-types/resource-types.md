@@ -24,9 +24,9 @@ This document contains the complete list of resource type identifiers used acros
 | 0x07DF | .bic | Character file |
 | 0x07E0 | .wok | [Walkmesh model](./wok.md) |
 | 0x07E1 | .2da | [2D array](./2da.md) |
-| 0x07E6 | .txi | Texture information |
+| 0x07E6 | .txi | [Texture information](./txi.md) |
 | 0x07E7 | .git | Game instance template |
-| 0x07E9 | .uti | Item template |
+| 0x07E9 | .uti | [Item template](./uti.md) |
 | 0x07EB | .utc | Creature template |
 | 0x07ED | .dlg | [Dialogue file](./dlg.md) |
 | 0x07EE | .itp | Palette template |
@@ -61,7 +61,7 @@ This document contains the complete list of resource type identifiers used acros
 | 0x0BBC | .lip | [Lip sync](./lip.md) |
 | 0x0BBD | .bwm | BWM file |
 | 0x0BBE | .txb | TXB file |
-| 0x0BBF | .tpc | TPC texture |
+| 0x0BBF | .tpc | [TPC texture](./tpc.md) |
 | 0x0BC0 | .mdx | Binary model-X |
 | 0x0BC1 | .rsv | RSV file |
 | 0x0BC2 | .sig | SIG file |

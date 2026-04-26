@@ -2,6 +2,12 @@
 
 Welcome to the OpenKotOR wiki! This documentation covers the technical aspects of *Star Wars: Knights of the Old Republic* (KotOR) file formats, modding tools, and development resources.
 
+## Featured guides (start here)
+
+- [Modding KotOR on iOS](Modding-KotOR-on-iOS.md) — iOS IPAs, TSLPatcher, and Sideloadly.
+- [KotOR 1 system layout (Mermaid)](KotOR-1-System-Layout.md) — high-level engine and Exo/CSW map (and [`.mmd` source](KotOR-1-System-Layout.mmd)).
+- [Home](Home.md) / [Wiki sidebar](_Sidebar.md) for the [GitHub wiki](https://github.com/OpenKotOR/website/wiki) mirror, and [WIKI-LAYOUT](WIKI-LAYOUT.md) for how the repo and wiki remotes fit together.
+
 ## About OpenKotOR
 
 OpenKotOR is a project dedicated to documenting, understanding, and developing tools for the *Star Wars: Knights of the Old Republic* game series. Our goal is to provide comprehensive technical documentation and open-source tools to support the KotOR modding community.

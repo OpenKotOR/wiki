@@ -1,0 +1,6 @@
+* [Home](Home)
+* [Modding KotOR on iOS](Modding-KotOR-on-iOS)
+* [KotOR 1 system layout (Mermaid)](KotOR-1-System-Layout)
+* [Repository README](https://github.com/OpenKotOR/wiki#readme)
+* [Documentation index in `wiki/`](https://github.com/OpenKotOR/wiki/blob/main/wiki/index.md)
+* [Repo: OpenKotOR/wiki (source)](https://github.com/OpenKotOR/wiki)

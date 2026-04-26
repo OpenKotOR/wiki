@@ -6,7 +6,9 @@
 
 ## Mirroring to the org website’s wiki
 
-Maintainers can align [OpenKotOR/website.wiki](https://github.com/OpenKotOR/website.wiki) with the same `main` branch as this repo:
+**First-time init:** The URL `https://github.com/OpenKotOR/website.wiki` does **not** exist as a git remote until a maintainer [opens the Wiki tab on `OpenKotOR/website`](https://github.com/OpenKotOR/website/wiki) and **creates the first page** in the web UI and saves. Until then, `git push` reports `Repository not found` (this is a GitHub limitation, not your credentials). After the wiki exists, mirroring works.
+
+**Mirror from a clone of this repository:**
 
 ```sh
 cd path/to/clone
@@ -14,7 +16,9 @@ git remote add website-wiki https://github.com/OpenKotOR/website.wiki.git
 git push website-wiki main:main --force
 ```
 
-Use the branch that exists on the wiki side (`main` or `master`) and adjust if the remote’s default is different. **Force** overwrites the wiki’s branch to match; coordinate with the team first.
+If the wiki uses `master`, use `main:master` instead. You can also run the helper script: [`scripts/Mirror-Website-Wiki.ps1`](scripts/Mirror-Website-Wiki.ps1) from the **root of this repository**.
+
+**Force** overwrites the wiki’s branch to match; coordinate with the team first.
 
 ## Submodule in the website project
 

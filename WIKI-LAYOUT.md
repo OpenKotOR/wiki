@@ -16,7 +16,12 @@ git remote add website-wiki https://github.com/OpenKotOR/website.wiki.git
 git push website-wiki main:main --force
 ```
 
-If the wiki uses `master`, use `main:master` instead. You can also run the helper script: [`scripts/Mirror-Website-Wiki.ps1`](scripts/Mirror-Website-Wiki.ps1) from the **root of this repository**.
+If the wiki uses `master`, use `main:master` instead. **Interactive (recommended for maintainers):** from the **root of this repository**, use either:
+
+* [`scripts/push-wiki-remotes.ps1`](scripts/push-wiki-remotes.ps1) (PowerShell — numbered menu)  
+* [`scripts/push-wiki-remotes.sh`](scripts/push-wiki-remotes.sh) (Bash / Git Bash — same options)
+
+**Non-interactive (mirror only to website.wiki):** [`scripts/Mirror-Website-Wiki.ps1`](scripts/Mirror-Website-Wiki.ps1) from the repository root.
 
 **Force** overwrites the wiki’s branch to match; coordinate with the team first.
 

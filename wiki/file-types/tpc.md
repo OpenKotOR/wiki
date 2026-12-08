@@ -22,7 +22,7 @@ The TPC header is exactly 128 bytes and contains the following fields:
 | 0x0A | 2 | UInt16 | `height` | Texture height in pixels |
 | 0x0C | 1 | Byte | `encoding` | Pixel encoding format |
 | 0x0D | 1 | Byte | `mipMapCount` | Number of mipmap levels |
-| 0x0E | 118 | Byte[] | `reserved` | Reserved padding (unused) |
+| 0x0E | 114 | Byte[] | `reserved` | Reserved padding (unused) |
 
 ## Pixel Encoding Formats
 

@@ -4,3 +4,7 @@ The Odyssey Engine is the game engine that powers the Star Wars: Knights of the 
 
 ## 2DA Files
 [2DA](2da/index.md)
+
+## Scripting
+
+[Script Variables](script-variables/index.md)

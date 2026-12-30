@@ -1,19 +1,19 @@
 # globalcat.2da
 
-Global category definitions
+Global variable declarations
 
 ## Overview
 
-The `globalcat.2da` file is a 2D array (2DA) that defines global category definitions in KotOR. This file is essential for global item categorization system.
+The `globalcat.2da` file is a 2D array (2DA) that declares the global variables scripts can use in KotOR. Each row gives a variable's `name` and `type` (`Boolean`, `Number`, `Location` or `String`). For limits, rules and what each variable does, see [Script Variables](../script-variables/index.md).
 
 ## File Information
 
 | Property | Value |
 |----------|-------|
-| **Category** | Item Systems |
+| **Category** | Scripting |
 | **Importance** | Medium |
 | **File Format** | 2D Array (2DA) |
-| **Usage** | Global item categorization system |
+| **Usage** | Declares global script variables |
 
 ## Game Availability
 
@@ -38,7 +38,7 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 The `globalcat.2da` file is used by the game engine to:
 
-1. **Item Systems**: Global item categorization system
+1. **Scripting**: Declares the global variables scripts can read and set
 2. **Data Lookup**: Provides structured data for game systems
 3. **Configuration**: Defines game behavior and mechanics
 4. **Integration**: Works with other game systems and files

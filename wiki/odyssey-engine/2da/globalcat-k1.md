@@ -4,7 +4,7 @@ This table shows the complete globalcat data for Star Wars: Knights of the Old R
 
 ## Description
 
-Global category definitions
+Global variable declarations
 
 ## Data Table
 
@@ -1204,5 +1204,5 @@ This 2DA file contains data used by the game engine for global category definiti
 
 - **File Format**: 2D Array (2DA) format
 - **Game**: KotOR I
-- **Purpose**: Global category definitions
+- **Purpose**: Global variable declarations
 

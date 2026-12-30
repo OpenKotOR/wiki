@@ -8,6 +8,7 @@
 - [GFF](./gff.md)
 - [KEY](./key.md)
 - [LIP](./lip.md)
+- [MDL / MDX](./mdl.md)
 - [Resource Types](./resource-types.md)
 - [SAV](./sav.md)
 - [SSF](./ssf.md)

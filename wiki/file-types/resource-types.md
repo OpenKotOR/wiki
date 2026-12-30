@@ -14,7 +14,7 @@ This document contains the complete list of resource type identifiers used acros
 | 0x0006 | .plt | Plot template |
 | 0x0007 | .ini | INI configuration file |
 | 0x000A | .txt | Text file |
-| 0x07D6 | .mdl | Binary model |
+| 0x07D6 | .mdl | [Binary model](./mdl.md) |
 | 0x07D9 | .nss | Script source |
 | 0x07DA | .ncs | Compiled script |
 | 0x07DB | .mod | Module file |
@@ -62,7 +62,7 @@ This document contains the complete list of resource type identifiers used acros
 | 0x0BBD | .bwm | BWM file |
 | 0x0BBE | .txb | TXB file |
 | 0x0BBF | .tpc | [TPC texture](./tpc.md) |
-| 0x0BC0 | .mdx | Binary model-X |
+| 0x0BC0 | .mdx | [Binary model-X](./mdl.md#mdx-contents) |
 | 0x0BC1 | .rsv | RSV file |
 | 0x0BC2 | .sig | SIG file |
 | 0x0BC3 | .xbx | XBX file |

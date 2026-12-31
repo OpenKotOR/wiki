@@ -59,7 +59,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2041 | 0x07F9 | `.btd` | Door template (old) |  |
 | 2042 | 0x07FA | `.utd` | [Door template](./utd.md) | Yes |
 | 2043 | 0x07FB | `.btp` | Placeable template (old) |  |
-| 2044 | 0x07FC | `.utp` | Placeable template | Yes |
+| 2044 | 0x07FC | `.utp` | [Placeable template](./utp.md) | Yes |
 | 2045 | 0x07FD | `.dft` | Default values |  |
 | 2046 | 0x07FE | `.gic` | Toolset comments |  |
 | 2047 | 0x07FF | `.gui` | Interface layout | Yes |

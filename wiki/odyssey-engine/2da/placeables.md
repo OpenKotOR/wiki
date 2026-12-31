@@ -1,6 +1,6 @@
 # placeables.2da
 
-Every placeable object, with its model, sounds and behaviour. The `Appearance` field of a placeable chooses a row.
+Every placeable object, with its model, sounds and behaviour. The `Appearance` field of a [placeable](../../file-types/utp.md) chooses a row.
 
 ## Contents
 

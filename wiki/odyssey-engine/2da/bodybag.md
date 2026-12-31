@@ -1,6 +1,6 @@
 # bodybag.2da
 
-What is left behind when a creature dies and leaves items. `appearance` is a row of [`placeables.2da`](placeables.md).
+What is left behind when a creature dies, or a [placeable](../../file-types/utp.md) is destroyed, and leaves items. `appearance` is a row of [`placeables.2da`](placeables.md).
 
 ## Contents
 

@@ -40,6 +40,7 @@ Nodes are linked by position, so the same node can be reached from several place
 | `RecordNoVO` | INT | Voice recording note, for the toolset | ☐ | ☑ |
 | `NextNodeID` | INT | Next free node ID, for the toolset | ☐ | ☑ |
 | `DeletedVOFiles` | CExoString | Voice recording note, for the toolset | ☐ | ☑ |
+| `EditorInfo` | CExoString | Version of the editor that saved the file. Only in five files, and not read by the game | ☐ | ☑ |
 
 ## Entries and Replies
 

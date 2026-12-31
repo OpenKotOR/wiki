@@ -17,7 +17,7 @@ A UTI doesn't contain everything about an item. Damage, range, weight, equipment
 | `DescIdentified` | CExoLocString | Description after the item is identified |
 | `Tag` | CExoString | Tag that scripts use to find the item |
 | `Charges` | BYTE | Number of charges |
-| `Cost` | DWORD | Cost |
+| `Cost` | DWORD | Not read by either game, which work out the cost from the base item and its properties |
 | `AddCost` | DWORD | Extra cost added to the calculated cost |
 | `Stolen` | BYTE | 1 if the item is stolen |
 | `StackSize` | WORD | Number of items in the stack |
@@ -35,12 +35,13 @@ A UTI doesn't contain everything about an item. Damage, range, weight, equipment
 | `BodyVariation` | BYTE | Armour only. The games use the `bodyvar` column of `baseitems.2da` instead |
 | `TextureVar` | BYTE | Armour only. Number of the texture to use |
 | `ModelPart1` | BYTE | Used if `ModelVariation` is missing |
+| `ModelPart2`, `ModelPart3` | BYTE | Not read by either game. Found in four KotOR templates |
 
 ### TSL Fields
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `UpgradeLevel` | BYTE | Upgrade level of the item |
+| `UpgradeLevel` | BYTE | Upgrade level of the item, from 0 to 4 in the game's files |
 
 ## Item Properties
 
@@ -61,7 +62,7 @@ The `subtyperesref` column of `itempropdef.2da` names the subtype table for each
 
 ## Items in Save Games
 
-A [save game](sav.md) stores a full copy of each item, not a link to its template. The copy has the fields above, except for `TemplateResRef`, `PaletteID` and `Comment`, and adds these:
+A [save game](sav.md) stores a full copy of each item, not a link to its template. The copy has the fields above, except for `TemplateResRef`, `PaletteID` and `Comment`. `Identified` is always saved as 1, and `Cost` holds the calculated cost. These fields are added:
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -72,10 +73,19 @@ A [save game](sav.md) stores a full copy of each item, not a link to its templat
 | `Pickpocketable` | BYTE | 1 if the item can be stolen |
 | `NonEquippable` | BYTE | 1 if the item can't be equipped |
 | `NewItem` | BYTE | 1 if the item is marked as new in the inventory |
+| `DELETING` | BYTE | 1 if the item is being removed |
 | `XPosition`, `YPosition`, `ZPosition` | FLOAT | Position in the area |
 | `XOrientation`, `YOrientation`, `ZOrientation` | FLOAT | Direction it faces |
 
-TSL also uses `UpgradeSlot0` to `UpgradeSlot5` (INT) for the upgrade in each slot, with -1 for an empty slot.
+TSL also uses `UpgradeSlot0` to `UpgradeSlot5` (INT) for the upgrade in each slot, with -1 for an empty slot. A slot with the value 0 is left out of the save, and a slot that is left out loads as -1.
+
+Each property in a saved item also has these fields:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `UsesPerDay` | BYTE | Number of uses per day. 255 if the field is missing |
+| `Useable` | BYTE | 1 if the property can be used |
+| `PropUpgrade` | WORD | TSL only. 255 if the field is missing |
 
 ## Where Templates Are Used
 

@@ -32,6 +32,8 @@ Each entry is 32 bytes.
 
 A name that uses all 16 characters has no terminator.
 
+The games don't check the file type or version, but they ignore a RIM that has no resources.
+
 ## Where the Games Use It
 
 A module is split over several files in the `modules` folder:

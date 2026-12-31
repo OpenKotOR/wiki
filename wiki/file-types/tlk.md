@@ -44,7 +44,7 @@ The text of every entry, one after another. The strings are **not** null-termina
 | 0x0002 | The entry has a sound name |
 | 0x0004 | The entry has a sound length |
 
-Entries with text have all three flags set (value 7), even when the sound name is empty and the sound length is 0, so check the sound name itself. Unused entries have the value 0x8000 and no text.
+Entries with text have all three flags set (value 7), even when the sound name is empty and the sound length is 0, so check the sound name itself. Unused entries have the value 0x8000 and no text. A few hundred entries in each game have the value 6: they have no text, and most of them have a sound name.
 
 ## Language Identifiers
 

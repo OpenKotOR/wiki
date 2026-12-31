@@ -94,7 +94,7 @@ Some of the games' own textures have this problem. For example, the grenade text
 
 ## Which Texture Is Used
 
-A texture can exist as both a TPC and a TGA. The games look in these places and stop at the first one that has either:
+A texture can exist as both a TPC and a [TGA](tga.md). The games look in these places and stop at the first one that has either:
 
 1. Loose files, such as those in the `Override` folder
 2. [RIM files](rim.md)
@@ -159,5 +159,7 @@ def split_tpc(data):
 ## Related Formats
 
 - [TXI](txi.md): the text at the end of a TPC, also used as separate files
+- [TGA](tga.md): plain images, which can be used in place of a TPC
+- [DDS and 4PC](dds.md): older texture formats that the games can still load
 - [ERF](erf.md): the archive format of the texture packs
 - [MDL / MDX](mdl.md): models, which name the textures they use

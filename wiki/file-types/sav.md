@@ -26,7 +26,7 @@ For manual saves, the number after `Game` is one less than the folder number. Th
 | `PARTYTABLE.res` | [GFF](gff.md), `PT  ` | Party, credits, experience, journal, Pazaak cards, galaxy map and message logs |
 | `GLOBALVARS.res` | [GFF](gff.md), `GVT ` | Global script variables |
 | `SAVEGAME.sav` | [ERF](erf.md), `MOD V1.0` | Module states, inventory, companions and factions |
-| `Screen.tga` | TGA | Load-menu picture, 256 × 256, 24-bit. Not written for autosaves |
+| `Screen.tga` | [TGA](tga.md) | Load-menu picture, 256 × 256, 24-bit. Not written for autosaves |
 | `pifo.ifo` | [GFF](gff.md), `IFO ` | The player character. Written only for autosaves |
 
 ## savenfo.res

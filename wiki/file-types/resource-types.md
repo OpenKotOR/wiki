@@ -11,13 +11,13 @@ This is the list of types that both games know. The **In archives** column marks
 | 0 | 0x0000 | `.res` | Generic resource |  |
 | 1 | 0x0001 | `.bmp` | Bitmap image |  |
 | 2 | 0x0002 | `.mve` | Video |  |
-| 3 | 0x0003 | `.tga` | TGA image | Yes |
+| 3 | 0x0003 | `.tga` | [TGA image](./tga.md) | Yes |
 | 4 | 0x0004 | `.wav` | [Audio](./audio-files.md) | Yes |
 | 6 | 0x0006 | `.plt` | Layered texture with colours that can be changed |  |
-| 7 | 0x0007 | `.ini` | Settings |  |
+| 7 | 0x0007 | `.ini` | [Settings](./ini.md) |  |
 | 8 | 0x0008 | `.mp3` | MP3 audio |  |
 | 9 | 0x0009 | `.mpg` | MPEG video |  |
-| 10 | 0x000A | `.txt` | Text |  |
+| 10 | 0x000A | `.txt` | [Text](./txt.md) |  |
 | 11 | 0x000B | `.wma` | Windows Media audio |  |
 | 12 | 0x000C | `.wmv` | Windows Media video |  |
 | 13 | 0x000D | `.xmv` | Xbox video |  |
@@ -40,15 +40,15 @@ This is the list of types that both games know. The **In archives** column marks
 | 2018 | 0x07E2 | `.tlk` | [Talk table](./tlk.md) |  |
 | 2022 | 0x07E6 | `.txi` | [Texture information](./txi.md) | Yes |
 | 2023 | 0x07E7 | `.git` | [Objects placed in an area](./git.md) | Yes |
-| 2024 | 0x07E8 | `.bti` | Item template (old) | Yes |
+| 2024 | 0x07E8 | `.bti` | [Item template (old)](./btc.md) | Yes |
 | 2025 | 0x07E9 | `.uti` | [Item template](./uti.md) | Yes |
-| 2026 | 0x07EA | `.btc` | Creature template (old) | Yes |
+| 2026 | 0x07EA | `.btc` | [Creature template (old)](./btc.md) | Yes |
 | 2027 | 0x07EB | `.utc` | [Creature template](./utc.md) | Yes |
 | 2029 | 0x07ED | `.dlg` | [Dialogue](./dlg.md) | Yes |
 | 2030 | 0x07EE | `.itp` | [Toolset palette](./itp.md) | Yes |
 | 2031 | 0x07EF | `.btt` | Trigger template (old) |  |
 | 2032 | 0x07F0 | `.utt` | [Trigger template](./utt.md) | Yes |
-| 2033 | 0x07F1 | `.dds` | DDS image |  |
+| 2033 | 0x07F1 | `.dds` | [Compressed texture (old)](./dds.md) |  |
 | 2034 | 0x07F2 | `.bts` | Sound template (old) |  |
 | 2035 | 0x07F3 | `.uts` | [Sound template](./uts.md) | Yes |
 | 2036 | 0x07F4 | `.ltr` | [Letter data for random names](./ltr.md) | Yes |
@@ -74,11 +74,11 @@ This is the list of types that both games know. The **In archives** column marks
 | 2056 | 0x0808 | `.jrl` | [Journal](./jrl.md) | Yes |
 | 2057 | 0x0809 | `.sav` | [Save game](./sav.md) |  |
 | 2058 | 0x080A | `.utw` | [Waypoint template](./utw.md) | Yes |
-| 2059 | 0x080B | `.4pc` | Texture |  |
+| 2059 | 0x080B | `.4pc` | [16-bit texture (old)](./dds.md#4pc) |  |
 | 2060 | 0x080C | `.ssf` | [Sound set](./ssf.md) | Yes |
 | 2061 | 0x080D | `.hak` | Hak pack |  |
 | 2062 | 0x080E | `.nwm` | Module archive |  |
-| 2063 | 0x080F | `.bik` | Bink video |  |
+| 2063 | 0x080F | `.bik` | [Bink video](./bik.md) |  |
 | 3000 | 0x0BB8 | `.lyt` | [Area layout](./lyt.md) | Yes |
 | 3001 | 0x0BB9 | `.vis` | [Room visibility](./vis.md) | Yes |
 | 3002 | 0x0BBA | `.rim` | [RIM archive](./rim.md) |  |

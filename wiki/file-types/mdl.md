@@ -35,7 +35,7 @@ If the count is 0, the offset is ignored.
 | 0x04 | 4 | UInt32 | Size of the MDL data (file size minus 12) |
 | 0x08 | 4 | UInt32 | Size of the MDX file |
 
-The first byte tells a compiled model from a text (ASCII) model: if it is not 0, KotOR reads the file as text.
+The first byte tells a compiled model from a text (ASCII) model: if it is not 0, the games read the file as text.
 
 ## Geometry Header (80 bytes)
 
@@ -269,7 +269,9 @@ Names are those used in text models. The three colours have 3 columns.
 
 ## Animations
 
-Each animation has a header of 136 bytes and its own node tree. Animation nodes use only the node header, with type 0x001, and are matched to the nodes of the main tree by node number. A few animations have nodes with numbers that the main tree does not use.
+Each animation has a header of 136 bytes and its own node tree. Animation nodes use only the node header, with type 0x001, and are matched to the nodes of the main tree by node number.
+
+The game goes down both trees together. For each node in the main tree, it looks for the same number among the children of the matching animation node, so an animation needs the same parent and child structure as the model. Nodes without a match are ignored, along with everything below them. A few animations in the game files have nodes with numbers that the main tree does not use, and these have no effect on the model.
 
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
@@ -367,7 +369,7 @@ The MDL keeps its own copy of the vertex positions, 12 bytes per vertex. They ma
 | 0x00 | 12 | Float32[3] | Face normal |
 | 0x0C | 4 | Float32 | Plane distance: minus the dot product of the normal and any vertex of the face |
 | 0x10 | 4 | UInt32 | Material. On walkmeshes, a row of [surfacemat.2da](../odyssey-engine/2da/surfacemat.md) |
-| 0x14 | 6 | Int16[3] | Adjacent faces across the edges 1-2, 2-3 and 3-1, or -1 for none |
+| 0x14 | 6 | Int16[3] | Adjacent faces across the edges 1-2, 2-3 and 3-1, or -1 for none. Leftover data in lightsaber blades |
 | 0x1A | 6 | UInt16[3] | Vertex indexes |
 
 The triangle list at 0x10C holds the same vertex indexes again as plain UInt16 values, three per face. This is the list the game draws from, so a tool that changes the faces must update both.

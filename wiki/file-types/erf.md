@@ -82,6 +82,8 @@ When the same resource is in several places, the games use the first one found:
 4. The module's `.mod`, or its `_dlg.erf` in TSL
 5. The [BIF archives](bif.md)
 
+If two places in the same step have the resource, the one that the game opened last is used.
+
 ## Example
 
 ```python

@@ -99,7 +99,7 @@ Entries have a `RepliesList` and replies have an `EntriesList`. See [Links and C
 | `CamFieldOfView` | FLOAT | Field of view |
 | `CamHeightOffset` | FLOAT | Change to the height of the camera |
 | `TarHeightOffset` | FLOAT | Change to the height of the point the camera looks at |
-| `CamVidEffect` | INT | Row in [`videoeffects.2da`](../odyssey-engine/2da/videoeffects.md), or -1 |
+| `CamVidEffect` | INT | Row in [`videoeffects.2da`](../odyssey-engine/2da/videoeffects.md), or -1 for none (see [Video Effects](#video-effects)) |
 | `FadeType` | BYTE | Screen fade (see [Fades](#fades)) |
 | `FadeColor` | Vector | Colour of the fade |
 | `FadeLength` | FLOAT | Length of the fade in seconds |
@@ -188,6 +188,25 @@ Most ordinary conversations use the last group. For example, 10038 is normal tal
 When a conversation has a `CameraModel` and a line's `CameraAnimation` is from 1000 to 1727, the animated camera plays whatever `CameraAngle` is. The games' own files use 4 for these lines.
 
 `CameraAnimation` uses the same numbers and `CUT` names as character animations, from 1000 to 1727. Placed cameras are in the `CameraList` of the area's [GIT](git.md) file.
+
+### Video Effects
+
+`CamVidEffect` puts a full-screen effect on a line. -1 and -2 mean something different in a computer conversation (`ConversationType` 1), where the player looks through security cameras:
+
+| Value | Computer conversation | Other conversations |
+|-------|-----------------------|---------------------|
+| 0 or more | That row of `videoeffects.2da` | That row of `videoeffects.2da` |
+| -1 | Row 0, the security camera view | None |
+| -2 | None. KotOR leaves on the effect that is already there | None |
+
+A computer conversation only uses a camera, and so an effect, on lines with `CameraAngle` 6. In other conversations:
+
+- KotOR shows the effect only on lines with a placed camera (`CameraAngle` 6). A placed camera with -1 or -2 keeps the effect that is already on, and the camera angles from 0 to 3 turn it off.
+- TSL shows it with every `CameraAngle` except 5. -1 and -2 turn off the effect, unless a script turned it on with `EnableVideoEffect`.
+- In both games, `CameraAngle` 5 leaves the effect as it was.
+- The value isn't used while an animated camera plays.
+
+In TSL computer conversations, the "live feed" message is hidden when the value is -2 or 10.
 
 ## Fades
 

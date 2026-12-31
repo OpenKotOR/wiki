@@ -230,4 +230,5 @@ bumpmapscaling 1
 ## Related Formats
 
 - [TPC](tpc.md): the texture format that contains TXI text
+- [TGA](tga.md): plain images, which need a separate TXI file
 - [ERF](erf.md): the archive format of the texture packs

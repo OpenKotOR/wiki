@@ -22,6 +22,8 @@ The blocks follow each other with no padding, and there are no offsets to them, 
 
 Each name is followed by a tab (0x09), including the last one. A null byte (0x00) ends the block.
 
+Names can't contain spaces, because the games count the columns by splitting this block at spaces and tabs.
+
 ### Row Labels
 
 Each label is followed by a tab. There is **no null byte** after the last label, so use the row count to know when to stop.
@@ -40,7 +42,25 @@ One 16-bit offset for each cell, row by row (`rows × columns` in total). Each i
 
 Null-terminated strings. The size before this block is its length in bytes. Both this size and the cell offsets are 16-bit, so the cell data can't be larger than 65,535 bytes. Reusing the offset of a value that already exists keeps large tables under that limit.
 
-An empty cell is stored as an empty string. Tools and this wiki show empty cells as `****`, which is how the text version of the format writes them.
+An empty cell is stored as an empty string. Tools and this wiki show empty cells as `****` like the [text version](#text-version) does.
+
+## Text Version
+
+Both games also read 2DA files written as plain text, although neither game comes with any. The signature is `2DA V2.0`.
+
+```text
+2DA V2.0
+
+        label           name    hitdie
+0       Soldier         134     10
+1       "Jedi Guardian" ****    10
+```
+
+- Values are separated by spaces or tabs. A value with a space in it needs double quotes.
+- The first line after the signature has the column names. Each line after that is a row, starting with its label.
+- `****` is an empty cell.
+- A line such as `DEFAULT: 0` before the column names sets the value for cells that are missing from the end of a row. Without it they are empty.
+- A value can't be longer than 255 characters.
 
 ## Example
 

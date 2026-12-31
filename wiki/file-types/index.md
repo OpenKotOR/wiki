@@ -23,6 +23,7 @@
 - [UTE](./ute.md)
 - [UTI](./uti.md)
 - [UTP](./utp.md)
+- [UTS](./uts.md)
 - [UTT](./utt.md)
 - [VIS](./vis.md)
 - [WOK](./wok.md)

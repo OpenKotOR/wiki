@@ -50,7 +50,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2032 | 0x07F0 | `.utt` | [Trigger template](./utt.md) | Yes |
 | 2033 | 0x07F1 | `.dds` | DDS image |  |
 | 2034 | 0x07F2 | `.bts` | Sound template (old) |  |
-| 2035 | 0x07F3 | `.uts` | Sound template | Yes |
+| 2035 | 0x07F3 | `.uts` | [Sound template](./uts.md) | Yes |
 | 2036 | 0x07F4 | `.ltr` | Letter data for random names | Yes |
 | 2037 | 0x07F5 | `.gff` | [Generic file format](./gff.md) |  |
 | 2038 | 0x07F6 | `.fac` | Factions | Yes |

@@ -157,7 +157,7 @@ Three floats: X, Y, Z.
 | [UTI](uti.md) | Item template |
 | UTM | Merchant template |
 | [UTP](utp.md) | Placeable template |
-| UTS | Sound template |
+| [UTS](uts.md) | Sound template |
 | [UTT](utt.md) | Trigger template |
 | UTW | Waypoint template |
 

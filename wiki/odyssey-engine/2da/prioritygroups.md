@@ -1,6 +1,6 @@
 # prioritygroups.2da
 
-Groups of sounds, with their volume, distances and how many can play at once. When too many sounds are playing, groups with a lower `priority` number are kept.
+Groups of sounds, with their volume, distances and how many can play at once. When too many sounds are playing, groups with a lower `priority` number are kept. For the rows that placed sounds use, see [UTS](../../file-types/uts.md#priority-groups).
 
 ## Contents
 

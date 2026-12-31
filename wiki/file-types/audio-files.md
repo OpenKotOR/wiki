@@ -66,4 +66,5 @@ def unwrap_audio(data):
 ## Technical Notes
 
 - Check the start of each file instead of relying on its folder. KotOR's music folder has both kinds of wrapped file.
+- [Sound templates](uts.md) play audio files in an area. Looping ones use `streamsounds`, and the others use files like those in `data/sounds.bif`.
 - [LIP files](lip.md) hold the mouth movements for voice-over. They have the same name as the audio file.

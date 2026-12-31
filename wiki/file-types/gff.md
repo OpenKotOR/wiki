@@ -158,7 +158,7 @@ Three floats: X, Y, Z.
 | UTM | Merchant template |
 | [UTP](utp.md) | Placeable template |
 | UTS | Sound template |
-| UTT | Trigger template |
+| [UTT](utt.md) | Trigger template |
 | UTW | Waypoint template |
 
 Several files in a [save game](sav.md) are also GFF.

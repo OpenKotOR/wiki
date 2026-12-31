@@ -1,6 +1,6 @@
 # traps.2da
 
-Every trap, with its script, difficulty, name and model.
+Every trap, with its script, difficulty, name and model. For how mines use these rows, see [Mines](../../file-types/utt.md#mines).
 
 ## Contents
 

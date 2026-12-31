@@ -47,7 +47,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2029 | 0x07ED | `.dlg` | [Dialogue](./dlg.md) | Yes |
 | 2030 | 0x07EE | `.itp` | Toolset palette | Yes |
 | 2031 | 0x07EF | `.btt` | Trigger template (old) |  |
-| 2032 | 0x07F0 | `.utt` | Trigger template | Yes |
+| 2032 | 0x07F0 | `.utt` | [Trigger template](./utt.md) | Yes |
 | 2033 | 0x07F1 | `.dds` | DDS image |  |
 | 2034 | 0x07F2 | `.bts` | Sound template (old) |  |
 | 2035 | 0x07F3 | `.uts` | Sound template | Yes |

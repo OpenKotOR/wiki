@@ -22,5 +22,6 @@
 - [UTD](./utd.md)
 - [UTI](./uti.md)
 - [UTP](./utp.md)
+- [UTT](./utt.md)
 - [VIS](./vis.md)
 - [WOK](./wok.md)

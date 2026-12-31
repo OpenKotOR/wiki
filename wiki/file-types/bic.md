@@ -118,7 +118,7 @@ From then on, the character is stored in the [save game](sav.md).
 
 ### LocalVault
 
-If the character's name is set to `test`, both games load `LocalVault\test.bic` from the game folder instead. This happens when a module is picked from the module list on the main menu. The list looks like a leftover testing tool: the games hide it, along with the button that opens it (`BTN_WARP`), when the menu loads.
+If the character's name is set to `test`, both games load `LocalVault\test.bic` from the game folder instead. This happens when a module is picked from the module list on the main menu. The list looks like a leftover testing tool: the games hide it, along with the button that opens it (`BTN_WARP`), when the menu loads. That button is the only way to open the list.
 
 ### Leftover File
 

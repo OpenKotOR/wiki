@@ -69,6 +69,8 @@ These commands go on the bump map:
 
 `isbumpmap 1` is required. If a texture named by `bumpmaptexture` doesn't have it, the game shows an "Invalid bumpmap" message and doesn't use the bump map.
 
+TSL only draws bump maps on skinned models, such as characters. On other models, it draws the surface as if it had no bump map.
+
 ### Water Transparency
 
 `wateralpha` goes on a main texture that has both `bumpmaptexture` and `bumpyshinytexture`. In KotOR it sets how opaque the surface is, from 0 to 1. The default is 1.

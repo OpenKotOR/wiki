@@ -82,7 +82,7 @@ These are in the games' files but don't need to be changed:
 | `Mod_Creator_ID` | INT | Always 2 |
 | `Mod_Version` | DWORD | Always 3 |
 | `Mod_Description` | CExoLocString | Description of the module |
-| `Mod_StartMovie` | ResRef | Movie name. Always empty. It isn't one of the movies that the games play before a module loads. Use `StartNewModule` in a script for those |
+| `Mod_StartMovie` | ResRef | Movie name. Always empty, and neither game plays it. To play movies before a module loads, use `StartNewModule` in a script |
 | `Mod_XPScale` | BYTE | Always 10. Has no effect on experience |
 | `Mod_VO_ID` | CExoString | Short code for the module, such as `m45aa`. Not read |
 | `Mod_Hak` | CExoString | Always empty. Not read |

@@ -63,7 +63,7 @@ What happens on entering depends on the type:
 
 A transition only works if the area's GIT file gives it a `LinkedToModule`. Without one, walking into it does nothing.
 
-It reacts to the main character and the party leader, not to other creatures. The screen fades for half a second, then the game loads the module and places the party at the waypoint named in `LinkedTo`.
+It reacts to the main character and the party leader, not to other creatures. The screen fades for half a second, then the game loads the module and places the party at the [waypoint](utw.md) named in `LinkedTo`.
 
 First the game checks the party. If the check fails, it runs the script `k_trg_transfail` instead of leaving:
 

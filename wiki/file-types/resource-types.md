@@ -73,7 +73,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2055 | 0x0807 | `.utg` | — |  |
 | 2056 | 0x0808 | `.jrl` | Journal | Yes |
 | 2057 | 0x0809 | `.sav` | [Save game](./sav.md) |  |
-| 2058 | 0x080A | `.utw` | Waypoint template | Yes |
+| 2058 | 0x080A | `.utw` | [Waypoint template](./utw.md) | Yes |
 | 2059 | 0x080B | `.4pc` | Texture |  |
 | 2060 | 0x080C | `.ssf` | [Sound set](./ssf.md) | Yes |
 | 2061 | 0x080D | `.hak` | Hak pack |  |

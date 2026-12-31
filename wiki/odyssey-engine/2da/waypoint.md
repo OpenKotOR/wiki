@@ -1,6 +1,6 @@
 # waypoint.2da
 
-Marker models for waypoints.
+Marker models for [waypoints](../../file-types/utw.md).
 
 KotOR does not appear to use this table. Its name is not in the game program or in any table that the program loads.
 

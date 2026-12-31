@@ -95,7 +95,7 @@ A general story flag's meaning belongs to the object it sits on; the appendix li
 | 34 | SW_FLAG_WAYPOINT_WALK_ONCE | Walk the waypoints once, then stop. | 6 | 630 |
 | 35 | SW_FLAG_WAYPOINT_WALK_CIRCULAR | At the last waypoint go back to the first. | 13 | 630 |
 | 36 | SW_FLAG_WAYPOINT_WALK_PATH | Walk to the end and back. This is already the default, so nothing checks it. **Written but never read.** | 19 | 0 |
-| 37 | SW_FLAG_WAYPOINT_WALK_STOP | Pause 1–3 seconds at each waypoint. | 3 | 630 |
+| 37 | SW_FLAG_WAYPOINT_WALK_STOP | Pause 1–3 seconds at each waypoint. In almost every script, a mistake skips the pause, so this has no effect. | 3 | 630 |
 | 38 | SW_FLAG_WAYPOINT_WALK_RANDOM | Pick waypoints at random. | 30 | 630 |
 | 39 | SW_FLAG_WAYPOINT_WALK_RUN | Run between waypoints. | 1 | 630 |
 | 40 | SW_FLAG_AMBIENT_DAY_ONLY | Cut day-only behaviour. **Written but never read.** | 3 | 0 |
@@ -104,8 +104,8 @@ A general story flag's meaning belongs to the object it sits on; the appendix li
 | 43 | SW_FLAG_AMBIENT_NIGHT_ONLY | Cut night-only behaviour. **Written but never read.** | 3 | 0 |
 | 44 | SW_FLAG_EVENT_ON_SPELL_CAST_AT | When on, the default AI script also sends user-defined event 1010 to the creature. | 1 | 1 |
 | 45 | SW_FLAG_EVENT_ON_BLOCKED | When on, the default AI script also sends user-defined event 1009 to the creature. **Read but never set.** | 0 | 1 |
-| 46 | SW_FLAG_WAYPOINT_WALK_STOP_LONG | Pause 7–12 seconds at each waypoint. | 3 | 630 |
-| 47 | SW_FLAG_WAYPOINT_WALK_STOP_RANDOM | Pause 1–12 seconds at each waypoint. | 19 | 630 |
+| 46 | SW_FLAG_WAYPOINT_WALK_STOP_LONG | Pause 7–12 seconds at each waypoint. In almost every script, a mistake skips the pause, so this has no effect. | 3 | 630 |
+| 47 | SW_FLAG_WAYPOINT_WALK_STOP_RANDOM | Pause 1–12 seconds at each waypoint. In almost every script, a mistake skips the pause, so this has no effect. | 19 | 630 |
 | 48 | SW_FLAG_ON_DIALOGUE_COMPUTER | Conversation opens in the computer screen style. | 1 | 2 |
 | 49 | SW_FLAG_FORMATION_POSITION_0 | Named, unused. | 0 | 0 |
 | 50 | SW_FLAG_FORMATION_POSITION_1 | Named, unused. | 0 | 0 |

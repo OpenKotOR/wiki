@@ -144,7 +144,7 @@ The `Door List` in an area's GIT file places the doors. Each entry names a templ
 | `Tag` | CExoString | Tag of this door |
 | `X`, `Y`, `Z` | FLOAT | Position |
 | `Bearing` | FLOAT | Rotation, in radians |
-| `LinkedToFlags` | BYTE | 0 if the door isn't linked, 1 if it is linked to a door, 2 if it is linked to a waypoint |
+| `LinkedToFlags` | BYTE | 0 if the door isn't linked, 1 if it is linked to a door, 2 if it is linked to a [waypoint](utw.md) |
 | `LinkedTo` | CExoString | Tag of the door or waypoint |
 | `LinkedToModule` | ResRef | Module that the door leads to. The player arrives at `LinkedTo` |
 | `TransitionDestin` | CExoLocString | Name of the place the door leads to |

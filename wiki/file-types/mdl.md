@@ -68,7 +68,7 @@ Without a supermodel, the node count is normally the number of names in the mode
 |--------|------|------|-------------|
 | 0x00 | 80 | - | [Geometry header](#geometry-header-80-bytes) |
 | 0x50 | 1 | UInt8 | [Classification](#classification) |
-| 0x51 | 1 | UInt8 | 0, 2 or 4. Models with 2 store animation orientations [uncompressed](#orientation-keys). 4 is only found on models with the placeable classification, and only affects [line of sight](#line-of-sight) |
+| 0x51 | 1 | UInt8 | 0, 2 or 4. Models with 2 store animation orientations [uncompressed](#orientation-keys). 4 is only found on models with the placeable classification, and affects [line of sight and the camera](#line-of-sight-and-camera) |
 | 0x52 | 1 | UInt8 | Purpose unknown, 0 in the game files |
 | 0x53 | 1 | UInt8 | Fog: 1 in nearly all models |
 | 0x54 | 4 | UInt32 | *Runtime* |
@@ -102,11 +102,13 @@ The name list holds one null-terminated string per name. Nodes refer to it by in
 | 0x20 | Placeable, also used by most items |
 | 0x40 | Flyer, such as `c_brith` |
 
-### Line of Sight
+### Line of Sight and Camera
 
-The games check whether the player's character can see an object before they let the player target it. The check skips models with the character or lightsaber classification, and those with the placeable classification unless the value at 0x51 is 4.
+The games check whether the player's character can see an object before they let the player target it. The follow, combat and death cameras make a similar check, so that they don't move through objects. Both checks skip models with the character or lightsaber classification, and those with the placeable classification unless the value at 0x51 is 4.
 
-Placeables don't block the view even with that value, because the game ignores any placeable that is in the way. The value only matters when the model is used for something else. TSL's door model `dor_nar10` has the placeable classification, so without the 4 it wouldn't block the view when closed.
+For a placeable, the value only matters to the camera, and only if `hitcheck` is 1 in [`placeables.2da`](../odyssey-engine/2da/placeables.md). Placeables never block the character's view, because that check ignores any placeable that is in the way.
+
+The value also matters when the model is used for something else. TSL's door model `dor_nar10` has the placeable classification, so without the 4 it wouldn't block the view when closed.
 
 ### Supermodels
 

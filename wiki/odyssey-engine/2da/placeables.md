@@ -25,9 +25,9 @@ Every placeable object, with its model, sounds and behaviour. The `Appearance` f
 | `bodybag` | Both | Always `0` |
 | `lowgore` | Both | Always empty |
 | `preciseuse` | Both | Always `0` |
-| `hitcheck` | Both | `0` or `1` |
+| `hitcheck` | Both | `0` or `1`. With 1, the camera can't pass through the model. This also needs a [value in the model header](../../file-types/mdl.md#line-of-sight-and-camera), which every model with a 1 here has |
 | `canseeheight` | Both | Number, 0.5 to 1.5 |
 | `hostile` | Both | `0` or `1` |
 | `noncull` | Both | `0` or `1` |
-| `ignorestatichitcheck` | Both | `0` or `1` |
+| `ignorestatichitcheck` | Both | `0` or `1`. With 1, the mouse pointer reaches objects behind the placeable, if the placeable is static or can't be used. Used for cages and a floor panel |
 | `usesearch` | KotOR II | `0` or `1`. With 1, the action to open the placeable is called "Search" |

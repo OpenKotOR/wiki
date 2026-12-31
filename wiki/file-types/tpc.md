@@ -1,141 +1,125 @@
-# TPC (Texture Pack Container) File Format
+# TPC (Texture)
 
-The TPC (Texture Pack Container) file format is a compressed texture format used in *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL). TPC files store texture data in a compressed format optimized for real-time rendering, supporting both uncompressed and compressed (DXT) pixel formats.
+TPC is the main texture format of *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL). A TPC file holds pixel data, usually compressed with DXT, and can end with [TXI](txi.md) text that tells the game how to draw the texture.
+
+All values are little-endian.
 
 ## File Structure
 
-TPC files consist of three main sections:
+| Order | Block | Size |
+|-------|-------|------|
+| 1 | Header | 128 bytes |
+| 2 | Pixel data | Varies |
+| 3 | TXI text (optional) | From the end of the pixel data to the end of the file |
 
-1. **Header** (128 bytes) - Contains metadata about the texture
-2. **Texture Data** - The actual pixel data (compressed or uncompressed)
-3. **TXI Data** (optional) - Extra texture information for advanced rendering
+### Header (128 bytes)
 
-## Header Structure
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0x00 | 4 | UInt32 | Size of the compressed data, or 0 if the texture is not compressed (see [Data Size](#data-size)) |
+| 0x04 | 4 | Float32 | Alpha test threshold |
+| 0x08 | 2 | UInt16 | Width in pixels |
+| 0x0A | 2 | UInt16 | Height in pixels |
+| 0x0C | 1 | UInt8 | Encoding |
+| 0x0D | 1 | UInt8 | Number of mipmap levels |
+| 0x0E | 114 | Byte[] | Reserved, all zero |
 
-The TPC header is exactly 128 bytes and contains the following fields:
+The width and height are powers of two in all of the games' textures.
 
-| Offset | Size | Type | Field Name | Description |
-|--------|------|------|------------|-------------|
-| 0x00 | 4 | UInt32 | `dataSize` | Size of compressed texture data (0 for uncompressed) |
-| 0x04 | 4 | Float | `alphaTest` | Alpha test threshold value |
-| 0x08 | 2 | UInt16 | `width` | Texture width in pixels |
-| 0x0A | 2 | UInt16 | `height` | Texture height in pixels |
-| 0x0C | 1 | Byte | `encoding` | Pixel encoding format |
-| 0x0D | 1 | Byte | `mipMapCount` | Number of mipmap levels |
-| 0x0E | 118 | Byte[] | `reserved` | Reserved padding (unused) |
+### Encoding
 
-## Pixel Encoding Formats
+| Value | Not compressed (data size is 0) | Compressed |
+|-------|---------------------------------|------------|
+| 1 | Greyscale, 1 byte per pixel | Not used |
+| 2 | RGB, 3 bytes per pixel | DXT1, 8 bytes per 4×4 block |
+| 4 | RGBA, 4 bytes per pixel | DXT5, 16 bytes per 4×4 block |
 
-The `encoding` field specifies how pixel data is stored:
+## Pixel Data
 
-| Value | Constant | Description | Compression |
-|-------|----------|-------------|-------------|
-| 1 | `GRAY` | 8-bit grayscale | Uncompressed |
-| 2 | `RGB` | 24-bit RGB | Uncompressed or DXT1 |
-| 4 | `RGBA` | 32-bit RGBA | Uncompressed or DXT5 |
-| 12 | `BGRA` | 32-bit BGRA | Uncompressed |
+### Mipmaps
 
-## Pixel Formats
+The full-size image comes first, followed by each smaller level. Each level is half the width and height of the one before, with a minimum of 1.
 
-Based on the encoding and compression settings, the following pixel formats are used:
+For a compressed texture, the size of a level is:
 
-| Format | Description | Bytes per Pixel | Alpha Channel |
-|--------|-------------|-----------------|---------------|
-| `R8G8B8` | 24-bit RGB | 3 | No |
-| `B8G8R8` | 24-bit BGR | 3 | No |
-| `R8G8B8A8` | 32-bit RGBA | 4 | Yes |
-| `B8G8R8A8` | 32-bit BGRA | 4 | Yes |
-| `DXT1` | S3TC DXT1 compressed | 0.5 | No |
-| `DXT5` | S3TC DXT5 compressed | 1 | Yes |
+```text
+max(1, (width + 3) / 4) × max(1, (height + 3) / 4) × block size
+```
 
-## Texture Data Section
+The divisions round down. The block size is 8 for DXT1 and 16 for DXT5, so even a 1×1 level takes a whole block.
 
-The texture data section contains the actual pixel information:
+### Data Size
 
-### Uncompressed Textures
-- **GRAY**: 1 byte per pixel (grayscale)
-- **RGB**: 3 bytes per pixel (red, green, blue)
-- **RGBA**: 4 bytes per pixel (red, green, blue, alpha)
-- **BGRA**: 4 bytes per pixel (blue, green, red, alpha)
+For most compressed textures, the size in the header covers **only the full-size level** of one image. It doesn't include the smaller mipmaps or the other faces of a cube map, so work those out from the width, height and mipmap count.
 
-### Compressed Textures
-- **DXT1**: S3TC compression for RGB data (0.5 bytes per pixel)
-- **DXT5**: S3TC compression for RGBA data (1 byte per pixel)
+### Cube Maps
 
-### Mipmap Data
-- Each mipmap level is stored sequentially
-- Mipmap dimensions are calculated as: `max(width >> level, 1) × max(height >> level, 1)`
-- For compressed formats, mipmap size is calculated as: `max(dataSize >> (level * 2), minDataSize)`
-
-## TXI Data Section
-
-The TXI (Texture Information) section contains additional rendering parameters:
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `blending` | Enum | Blending mode for the texture |
-| `textureType` | Enum | Type of texture (diffuse, bumpmap, etc.) |
-| `procedureType` | Enum | Procedural texture type |
-| `isCompressed` | Boolean | Whether the texture is compressed |
-| `bumpMapScaling` | Float | Scaling factor for bump maps |
-| `isbumpmap` | Boolean | Whether this is a bump map |
-| `waterAlpha` | Float | Alpha value for water textures |
-| `mipMap` | Int | Mipmap generation settings |
-| `decal` | Int | Decal rendering settings |
-| `isAnimated` | Boolean | Whether the texture is animated |
-| `numx` | Int | Number of frames horizontally (for animated textures) |
-| `numy` | Int | Number of frames vertically (for animated textures) |
-| `fps` | Float | Frames per second for animated textures |
-
-## Special Features
-
-### Cubemap Support
-- TPC files can store cubemap textures
-- Detected when `height / width = 6`
-- Contains 6 faces of a cube for environment mapping
+A cube map is stored as a texture whose height is six times its width. Each face is a square image with its own full set of mipmaps, and the six faces follow one after another. The TXI text has `cube 1`.
 
 ### Animated Textures
-- Support for texture animation using frame grids
-- Frames are arranged in a `numx × numy` grid
-- Animation speed controlled by `fps` parameter
 
-### Texture Quality Packs
-- KotOR uses multiple texture quality packs:
-  - `swpc_tex_tpa` - High quality
-  - `swpc_tex_tpb` - Medium quality  
-  - `swpc_tex_tpc` - Low quality
-  - `swpc_tex_gui` - GUI textures
+Textures whose TXI text has `proceduretype cycle` hold a grid of frames, `numx` across and `numy` down. When these textures are compressed, their layout is different:
 
-## File Loading Process
+- The width and height in the header are for the whole grid.
+- The mipmap count in the header is 1.
+- The frames are stored one after another. Each has its own full set of mipmaps, down to 1×1.
+- The data size in the header covers all of the frames and their mipmaps.
 
-1. **Header Parsing**: Read the 128-byte header to determine texture properties
-2. **Data Extraction**: Extract pixel data based on encoding and compression
-3. **Mipmap Generation**: Process multiple resolution levels if present
-4. **TXI Parsing**: Parse additional texture information if available
-5. **Texture Creation**: Convert to engine-specific texture format
+For example, a 512×512 DXT1 texture with a 2×2 grid has four 256×256 frames of 43,704 bytes each, so its data size is 174,816.
 
-## Usage in Game
+To read a TPC without knowing this in advance, check the end of the file for `proceduretype cycle` before working out the size of the pixel data.
 
-TPC files are used for:
+## Texture Packs
 
-- **Character Textures**: Skin, clothing, armor textures
-- **Environment Textures**: Terrain, buildings, objects
-- **UI Elements**: Interface graphics and icons
-- **Effect Textures**: Particle effects and overlays
-- **Skyboxes**: Environment mapping for sky rendering
+The `TexturePacks` folder has the same textures at three quality levels, plus the interface textures. They are [ERF](erf.md) archives.
 
-## Technical Notes
+| File | Contents |
+|------|----------|
+| `swpc_tex_tpa.erf` | High quality |
+| `swpc_tex_tpb.erf` | Medium quality: half size for most textures |
+| `swpc_tex_tpc.erf` | Low quality: quarter size for most textures |
+| `swpc_tex_gui.erf` | Interface textures and fonts |
 
-- **Endianness**: All multi-byte values are stored in little-endian format
-- **Alignment**: Texture data is not required to be aligned to specific boundaries
-- **Compression**: DXT compression provides significant space savings (50-75% reduction)
-- **Quality**: Higher quality texture packs provide better visual fidelity at the cost of memory usage
-- **Animation**: Animated textures are commonly used for effects like fire, water, and energy fields
+Some textures are the same size in all three packs.
 
-## Related File Formats
+Lightmaps are separate. TSL stores them as TPC files in `lightmaps.bif`, while KotOR stores them as TGA images with [TXI](txi.md) files.
 
-- **[TXI](txi.md)** - Texture information files that accompany TPC files
-- **[TGA](tga.md)** - Alternative uncompressed texture format
-- **[DDS](dds.md)** - DirectDraw Surface format (similar to TPC)
-- **[ERF](erf.md)** - Archive format that contains TPC files
-- **[KEY](key.md)** - Resource index that references TPC files
+## Example
+
+This Python code finds where the pixel data ends and the TXI text begins:
+
+```python
+import re
+import struct
+
+
+def level_size(width, height, encoding, compressed):
+    if not compressed:
+        return width * height * encoding_bytes[encoding]
+    blocks = max(1, (width + 3) // 4) * max(1, (height + 3) // 4)
+    return blocks * (8 if encoding == 2 else 16)
+
+
+encoding_bytes = {1: 1, 2: 3, 4: 4}
+
+
+def split_tpc(data):
+    size, _, width, height, encoding, mips = struct.unpack_from("<IfHHBB", data)
+    compressed = size != 0
+    if compressed and re.search(rb"proceduretype\s+cycle", data[128 + size:], re.I):
+        end = 128 + size
+    else:
+        faces = 6 if height == 6 * width else 1
+        w, h, total = width, height // faces, 0
+        for _ in range(max(1, mips)):
+            total += level_size(w, h, encoding, compressed)
+            w, h = max(1, w // 2), max(1, h // 2)
+        end = 128 + total * faces
+    return data[128:end], data[end:].decode("cp1252")
+```
+
+## Related Formats
+
+- [TXI](txi.md): the text at the end of a TPC, also used as separate files
+- [ERF](erf.md): the archive format of the texture packs
+- [MDL / MDX](mdl.md): models, which name the textures they use

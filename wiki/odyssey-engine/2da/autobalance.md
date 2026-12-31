@@ -23,11 +23,11 @@ This 2DA file is available in KotOR II only.
 
 ### KotOR II
 - **Rows**: 6
-- **Columns**: 9
+- **Columns**: 8
 
 ## Data Tables
 
-- [KotOR II Data](autobalance-k2.md) - Complete autobalance data for KotOR II (6 rows, 9 columns)
+- [KotOR II Data](autobalance-k2.md) - Complete autobalance data for KotOR II (6 rows, 8 columns)
 
 ## Usage in Game
 
@@ -41,7 +41,7 @@ The `autobalance.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -61,4 +61,3 @@ The `autobalance.2da` file integrates with:
 - **Data Files**: autobalance-k1.md, autobalance-k2.md
 - **Game Files**: autobalance.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

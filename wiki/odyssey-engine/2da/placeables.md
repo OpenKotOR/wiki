@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 232
-- **Columns**: 18
+- **Columns**: 17
 
 ### KotOR II
 - **Rows**: 361
-- **Columns**: 19
+- **Columns**: 18
 
 ## Data Tables
 
-- [KotOR I Data](placeables-k1.md) - Complete placeables data for KotOR I (232 rows, 18 columns)
-- [KotOR II Data](placeables-k2.md) - Complete placeables data for KotOR II (361 rows, 19 columns)
+- [KotOR I Data](placeables-k1.md) - Complete placeables data for KotOR I (232 rows, 17 columns)
+- [KotOR II Data](placeables-k2.md) - Complete placeables data for KotOR II (361 rows, 18 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `placeables.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `placeables.2da` file integrates with:
 - **Data Files**: placeables-k1.md, placeables-k2.md
 - **Game Files**: placeables.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

@@ -23,11 +23,11 @@ This 2DA file is available in KotOR II only.
 
 ### KotOR II
 - **Rows**: 25
-- **Columns**: 5
+- **Columns**: 4
 
 ## Data Tables
 
-- [KotOR II Data](iprp_attribcost-k2.md) - Complete iprp_attribcost data for KotOR II (25 rows, 5 columns)
+- [KotOR II Data](iprp_attribcost-k2.md) - Complete iprp_attribcost data for KotOR II (25 rows, 4 columns)
 
 ## Usage in Game
 
@@ -41,7 +41,7 @@ The `iprp_attribcost.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -61,4 +61,3 @@ The `iprp_attribcost.2da` file integrates with:
 - **Data Files**: iprp_attribcost-k1.md, iprp_attribcost-k2.md
 - **Game Files**: iprp_attribcost.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

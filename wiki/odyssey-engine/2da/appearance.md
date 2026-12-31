@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 509
-- **Columns**: 81
+- **Columns**: 80
 
 ### KotOR II
 - **Rows**: 671
-- **Columns**: 95
+- **Columns**: 94
 
 ## Data Tables
 
-- [KotOR I Data](appearance-k1.md) - Complete appearance data for KotOR I (509 rows, 81 columns)
-- [KotOR II Data](appearance-k2.md) - Complete appearance data for KotOR II (671 rows, 95 columns)
+- [KotOR I Data](appearance-k1.md) - Complete appearance data for KotOR I (509 rows, 80 columns)
+- [KotOR II Data](appearance-k2.md) - Complete appearance data for KotOR II (671 rows, 94 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `appearance.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `appearance.2da` file integrates with:
 - **Data Files**: appearance-k1.md, appearance-k2.md
 - **Game Files**: appearance.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

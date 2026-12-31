@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 12
-- **Columns**: 6
+- **Columns**: 5
 
 ### KotOR II
 - **Rows**: 12
-- **Columns**: 6
+- **Columns**: 5
 
 ## Data Tables
 
-- [KotOR I Data](creaturespeed-k1.md) - Complete creaturespeed data for KotOR I (12 rows, 6 columns)
-- [KotOR II Data](creaturespeed-k2.md) - Complete creaturespeed data for KotOR II (12 rows, 6 columns)
+- [KotOR I Data](creaturespeed-k1.md) - Complete creaturespeed data for KotOR I (12 rows, 5 columns)
+- [KotOR II Data](creaturespeed-k2.md) - Complete creaturespeed data for KotOR II (12 rows, 5 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `creaturespeed.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `creaturespeed.2da` file integrates with:
 - **Data Files**: creaturespeed-k1.md, creaturespeed-k2.md
 - **Game Files**: creaturespeed.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

@@ -10,6 +10,7 @@
 - [LIP](./lip.md)
 - [MDL / MDX](./mdl.md)
 - [Resource Types](./resource-types.md)
+- [RIM](./rim.md)
 - [SAV](./sav.md)
 - [SSF](./ssf.md)
 - [TLK](./tlk.md)

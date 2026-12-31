@@ -4,8 +4,8 @@ The `baseitems.2da` file is a critical data table in KotOR that defines the fund
 
 ## File Format
 
-- **File Type**: [2DA (2D Array)](../file-types/2da.md) binary format
-- **Location**: `data/2da/baseitems.2da`
+- **File Type**: [2DA (2D Array)](../../file-types/2da.md) binary format
+- **Location**: `data/2da.bif`
 - **Purpose**: Defines base item properties and characteristics
 
 ## Structure
@@ -17,9 +17,9 @@ The file contains multiple columns defining various aspects of each item type, w
 ### Basic Information
 | Column Name | Type | Description |
 |-------------|------|-------------|
-| `name` | Number | String reference ID for the item's name in [TLK](../file-types/tlk.md) files |
+| `name` | Number | String reference ID for the item's name in [TLK](../../file-types/tlk.md) files |
 | `label` | String | Internal label/identifier for the item type |
-| `description` | Number | String reference ID for the item's description in [TLK](../file-types/tlk.md) files |
+| `description` | Number | String reference ID for the item's description in [TLK](../../file-types/tlk.md) files |
 
 ### Visual Properties
 | Column Name | Type | Description |
@@ -29,7 +29,7 @@ The file contains multiple columns defining various aspects of each item type, w
 | `modeltype` | Number | Model type identifier (affects rendering) |
 | `genderspecific` | Number | Gender-specific model variant (0=both, 1=male, 2=female) |
 | `partenvmap` | Boolean | Whether the model uses environment mapping |
-| `walkdist` | Boolean | Whether the icon can be rotated in inventory |
+| `canrotateicon` | Boolean | Whether the icon can be rotated in inventory |
 | `rotateonground` | Boolean | Whether the item rotates when dropped on ground |
 
 ### Equipment Properties
@@ -66,6 +66,7 @@ The file contains multiple columns defining various aspects of each item type, w
 |-------------|------|-------------|
 | `ac_enchant` | Boolean | Whether this armor can be enchanted |
 | `baseac` | Number | Base armor class provided |
+| `dexbonus` | Number | Highest Dexterity bonus allowed with this armor |
 | `accheck` | Boolean | Whether this armor affects AC checks |
 | `armorcheckpen` | Boolean | Whether this armor imposes check penalties |
 | `armortype` | String | Armor type classification |
@@ -137,14 +138,13 @@ The baseitems.2da file contains 92 different base item types in KotOR I, coverin
 - **Label**: Internal identifier for the item type
 - **Model**: 3D model resource reference
 - **Icon**: Icon resource reference
-- **Weapon Wield**: How weapon is held (1=one-handed, 2=two-handed, 3=double-bladed, 4=pistol, 5=rifle, 6=heavy)
+- **Weapon Wield**: How weapon is held (1=stun baton, 2=one-handed melee, 3=staff or double-bladed, 4=pistol, 5=rifle, 6=heavy)
 - **Weapon Type**: Weapon classification (1=melee, 4=ranged)
 - **Damage**: Damage dice notation (e.g., 1d6, 2d8)
 - **Dice**: Number of dice rolled
 - **Crit**: Critical hit multiplier
 - **Base Cost**: Base cost multiplier
 - **AC**: Armor class provided
-- **Item Type**: Item category (0=weapon, 1=armor, 2=droid equipment)
 
 ## KotOR I Base Items Data Table
 
@@ -154,106 +154,58 @@ The following table shows the actual contents of the `baseitems.2da` file from K
 
 ## KotOR II Differences
 
-KotOR II introduces several changes and additions to the base items system:
+### New Rows
 
-### Completely New Items in KotOR II
+KotOR II has 104 rows, 12 more than the first game. Row 91 is also different: `Squad_Recovery_kit` moved from row 91 to row 94, and `Wrist_Launcher` took its place. An item template that uses row 91 is therefore a different kind of item in each game.
 
-These items are entirely new in KotOR II and have no equivalent in KotOR I:
+| ID | Label | Equipment Slots | Damage | Base AC | Max Dex Bonus | Max Stack | Required Feat |
+|----|-------|-----------------|--------|---------|---------------|-----------|---------------|
+| 91 | Wrist_Launcher | 0x00180 | — | — | — | 99 | 208 |
+| 92 | Rocket | — | — | — | — | 99 | — |
+| 93 | Force_Pike | 0x00010 | 2d6 | — | — | 99 | 44 |
+| 94 | Squad_Recovery_kit | — | — | — | — | 99 | — |
+| 95 | Chemicals | — | — | — | — | 15000 | — |
+| 96 | Components | — | — | — | — | 15000 | — |
+| 97 | Sonic_Grenade_Type2 | — | — | — | — | 99 | — |
+| 98 | Armor_Armd_Flight_Suit | 0x00002 | — | 5 | 4 | 99 | 5 |
+| 99 | Restrictive_Jedi_Robe | 0x00002 | — | 0 | 5 | 99 | 55 |
+| 100 | Slave_Outfit | 0x00002 | — | 0 | — | 99 | — |
+| 101 | Upgrade_Items | — | — | — | — | 99 | — |
+| 102 | Armor_Zeison_Sha | 0x00002 | — | 3 | 4 | 99 | 5 |
+| 103 | Miner_Uniform | 0x00002 | — | 1 | — | 99 | — |
 
-| ID | Name | Description | Type | Equipment Slots | Damage | Range | Special Properties |
-|----|------|-------------|------|-----------------|--------|-------|-------------------|
-| 91 | Wrist_Launcher | Wrist-mounted weapon launcher | Weapon | 0x00180 (Forearm) | N/A | N/A | Requires feat 208 |
-| 92 | Rocket | Projectile ammunition | Ammunition | N/A | N/A | 25 | Thrown weapon |
-| 93 | Force_Pike | Melee weapon with extended reach | Melee Weapon | 0x00010 (Two-handed) | 2d6 | 10 | Two-handed, requires feat 44 |
-| 94 | Squad_Recovery_kit | Enhanced medical equipment | Utility | N/A | N/A | N/A | Medical device |
-| 95 | Chemicals | Crafting material | Component | N/A | N/A | N/A | Stackable (15000) |
-| 96 | Components | Crafting material | Component | N/A | N/A | N/A | Stackable (15000) |
-| 97 | Sonic_Grenade_Type2 | Alternative sonic grenade | Grenade | N/A | N/A | 25 | Thrown weapon |
-| 98 | Armor_Armd_Flight_Suit | Flight suit armor | Armor | 0x00002 (Body) | N/A | N/A | AC +5, Dex +4 |
-| 99 | Restrictive_Jedi_Robe | Special Jedi robe variant | Armor | 0x00002 (Body) | N/A | N/A | AC +0, Dex +5 |
-| 100 | Slave_Outfit | Slave clothing | Clothing | 0x00002 (Body) | N/A | N/A | Basic clothing |
-| 101 | Upgrade_Items | Generic upgrade components | Component | N/A | N/A | N/A | Stackable (300) |
-| 102 | Armor_Zeison_Sha | Zeison Sha armor | Armor | 0x00002 (Body) | N/A | N/A | AC +3, Dex +4 |
-| 103 | Miner_Uniform | Mining work clothing | Clothing | 0x00002 (Body) | N/A | N/A | AC +1, Dex -1 |
+### Changed Rows
 
-### New Items in KotOR II
+These are the changes to damage, critical hits, equipment slots, range and models:
 
-| ID | Name | Description | Type |
-|----|------|-------------|------|
-| 91 | Wrist_Launcher | Wrist-mounted weapon launcher | Weapon |
-| 92 | Rocket | Projectile ammunition | Ammunition |
-| 93 | Force_Pike | Melee weapon with extended reach | Melee Weapon |
-| 94 | Squad_Recovery_kit | Enhanced medical equipment | Utility |
-| 95 | Chemicals | Crafting material | Component |
-| 96 | Components | Crafting material | Component |
-| 97 | Sonic_Grenade_Type2 | Alternative sonic grenade | Grenade |
-| 98 | Armor_Armd_Flight_Suit | Flight suit armor | Armor |
-| 99 | Restrictive_Jedi_Robe | Special Jedi robe variant | Armor |
-| 100 | Slave_Outfit | Slave clothing | Clothing |
-| 101 | Upgrade_Items | Generic upgrade components | Component |
-| 102 | Armor_Zeison_Sha | Zeison Sha armor | Armor |
-| 103 | Miner_Uniform | Mining work clothing | Clothing |
+| ID | Label | Column | KotOR I | KotOR II |
+|----|-------|--------|---------|----------|
+| 8 | Lightsaber | Damage | 2d8 | 2d10 |
+| 9 | Double_Bladed_Lightsaber | Damage | 2d10 | 2d12 |
+| 10 | Short_Lightsaber | Damage | 2d6 | 2d8 |
+| 12 | Blaster_Pistol | Damage | 1d6 | 1d8 |
+| 13 | Heavy_Blaster | Damage | 1d8 | 1d10 |
+| 15 | Ion_Blaster | Damage | 1d4 | 1d6 |
+| 15 | Ion_Blaster | `crithitmult` | 2 | 3 |
+| 16 | Disrupter_Pistol | Damage | 1d4 | 1d6 |
+| 16 | Disrupter_Pistol | `critthreat` | 1 | 3 |
+| 18 | Ion_Rifle | Damage | 1d6 | 1d10 |
+| 18 | Ion_Rifle | `crithitmult` | 2 | 3 |
+| 19 | Bowcaster | `crithitmult` | 2 | 3 |
+| 20 | Blaster_Carbine | Damage | 1d8 | 1d12 |
+| 20 | Blaster_Carbine | `critthreat` | 2 | 1 |
+| 21 | Disrupter_Rifle | Damage | 1d6 | 1d10 |
+| 21 | Disrupter_Rifle | `critthreat` | 1 | 3 |
+| 22 | Sonic_Rifle | Damage | 1d6 | 1d10 |
+| 23 | Repeating_Blaster | Damage | 1d8 | 2d6 |
+| 24 | Heavy_Repeating_Blaster | Damage | 1d10 | 2d8 |
+| 64 | Plot_Useable_Items | `maxrange` | 100 | 350 |
+| 65 | Aesthetic_Item | `maxrange` | 100 | 350 |
+| 77 | Blaster_Rifle | Damage | 1d8 | 1d12 |
+| 79 | Wookie_Warblade | `defaultmodel` | w_Shortswrd_001 | w_Dblswrd_001 |
+| 80 | Gammorean_Battleaxe | `equipableslots` | 0x00010 | 0x00030 |
 
-### Modified Items in KotOR II
-
-| ID | Item | K1 Value | K2 Value | Change |
-|----|------|----------|----------|--------|
-| 8 | Lightsaber | 2d8 damage | 2d10 damage | +2 damage |
-| 9 | Double_Bladed_Lightsaber | 2d10 damage | 2d12 damage | +2 damage |
-| 10 | Short_Lightsaber | 2d6 damage | 2d8 damage | +2 damage |
-| 12 | Blaster_Pistol | 1d6 damage | 1d8 damage | +2 damage |
-| 13 | Heavy_Blaster | 1d8 damage | 1d10 damage | +2 damage |
-| 14 | Hold_Out_Blaster | 1d4 damage | 1d4 damage | No change |
-| 15 | Ion_Blaster | 1d4 damage | 1d6 damage | +2 damage |
-| 16 | Disrupter_Pistol | 1d4 damage | 1d6 damage | +2 damage |
-| 17 | Sonic_Pistol | 1d4 damage | 1d4 damage | No change |
-| 18 | Ion_Rifle | 1d6 damage | 1d10 damage | +4 damage |
-| 19 | Bowcaster | 1d10 damage | 1d10 damage | No change |
-| 20 | Blaster_Carbine | 1d8 damage | 1d12 damage | +4 damage |
-| 21 | Disrupter_Rifle | 1d6 damage | 1d10 damage | +4 damage |
-| 22 | Sonic_Rifle | 1d6 damage | 1d10 damage | +4 damage |
-| 23 | Repeating_Blaster | 1d8 damage | 2d6 damage | +4 damage |
-| 24 | Heavy_Repeating_Blaster | 1d10 damage | 2d8 damage | +6 damage |
-| 36 | Jedi_Knight_Robe | a_KghtRobe model | a_MstrRobe model | Model change |
-| 37 | Jedi_Master_Robe | a_MstrRobe model | a_MstrRobe model | No change |
-| 64 | Plot_Useable_Items | 100 range | 350 range | +250 range |
-| 65 | Aesthetic_Item | 100 range | 350 range | +250 range |
-| 77 | Blaster_Rifle | 1d8 damage | 1d12 damage | +4 damage |
-| 80 | Gammorean_Battleaxe | 0x00010 slots | 0x00030 slots | Equipment slot change |
-
-### Enhanced Weapon Balance
-
-KotOR II significantly improves weapon balance by:
-
-1. **Increased Damage**: Most weapons deal more damage in K2
-2. **Better Scaling**: Ranged weapons have more consistent damage progression
-3. **Improved Critical Hits**: Many weapons have better critical hit multipliers
-4. **Enhanced Ranged Weapons**: All blaster weapons received damage buffs
-
-### New Crafting System
-
-KotOR II introduces several new item types for the enhanced crafting system:
-
-- **Chemicals**: Used in item creation and upgrades
-- **Components**: Generic crafting materials
-- **Upgrade_Items**: Specialized upgrade components
-- **Enhanced Medical Equipment**: Squad recovery kits with better functionality
-
-### Armor Improvements
-
-New armor types in KotOR II include:
-
-- **Flight Suits**: Specialized armor for specific environments
-- **Restrictive Jedi Robes**: Variant Jedi clothing with different properties
-- **Zeison Sha Armor**: Faction-specific armor
-- **Miner Uniforms**: Work clothing with specific bonuses
-
-### Equipment Slot Changes
-
-Some items have different equipment slot requirements in K2:
-
-- **Gammorean Battleaxe**: Changed from two-handed (0x00010) to one-handed (0x00030)
-- **Wrist Launcher**: New equipment slot (0x00180) for forearm-mounted weapons
+Slot value 0x00010 is one hand and 0x00030 is either hand.
 
 ## Usage in Game
 

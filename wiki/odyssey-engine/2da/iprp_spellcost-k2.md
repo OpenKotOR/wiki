@@ -130,8 +130,8 @@ Item property spell cost
 | 118 | Planar_Binding | **** | 128 | 6 |
 | 119 | Poison | **** | 129 | 3 |
 | 120 | Polymorph_Self | **** | **** | **** |
-| 121 | Power_Word | _Kill | **** | 131 |
-| 122 | Power_Word | _Stun | **** | 132 |
+| 121 | Power_Word,_Kill | **** | 131 | 9 |
+| 122 | Power_Word,_Stun | **** | 132 | 7 |
 | 123 | Prayer | **** | **** | **** |
 | 124 | Premonition | **** | **** | **** |
 | 125 | Prismatic_Spray | **** | 135 | 7 |

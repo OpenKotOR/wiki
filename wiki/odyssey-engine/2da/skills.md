@@ -34,12 +34,12 @@ The skills.2da file is a 2D array where:
 ### Class Availability (K1)
 | Column | Type | Description |
 |--------|------|-------------|
-| `scd_class` | Boolean | Available to Scout class |
-| `scd_reco` | Boolean | Recommended for Scout class |
+| `scd_class` | Boolean | Available to Scoundrel class |
+| `scd_reco` | Boolean | Recommended for Scoundrel class |
 | `sol_class` | Boolean | Available to Soldier class |
 | `sol_reco` | Boolean | Recommended for Soldier class |
-| `sct_class` | Boolean | Available to Scoundrel class |
-| `sct_reco` | Boolean | Recommended for Scoundrel class |
+| `sct_class` | Boolean | Available to Scout class |
+| `sct_reco` | Boolean | Recommended for Scout class |
 | `jcn_class` | Boolean | Available to Jedi Consular class |
 | `jcn_reco` | Boolean | Recommended for Jedi Consular class |
 | `jgd_class` | Boolean | Available to Jedi Guardian class |
@@ -77,61 +77,55 @@ The skills.2da file is a 2D array where:
 
 ## KotOR I Skills
 
-### Core Skills
-| ID | Skill | Key Ability | Untrained | Armor Penalty | Description |
-|----|-------|-------------|-----------|---------------|-------------|
-| 0 | Computer Use | INT | Yes | No | Hacking computers and terminals |
-| 1 | Demolitions | INT | No | Yes | Setting and disarming explosives |
-| 2 | Stealth | DEX | No | Yes | Moving unseen and hiding |
-| 3 | Awareness | WIS | Yes | No | Detecting traps and hidden objects |
-| 4 | Persuade | CHA | Yes | No | Convincing others through dialogue |
-| 5 | Repair | INT | Yes | No | Fixing equipment and droids |
-| 6 | Security | WIS | No | No | Picking locks and disabling traps |
-| 7 | Treat Injury | WIS | Yes | No | Healing and medical treatment |
+| ID | Skill | Key Ability | Untrained | Armor Penalty |
+|----|-------|-------------|-----------|---------------|
+| 0 | Computer Use | INT | Yes | No |
+| 1 | Demolitions | INT | No | Yes |
+| 2 | Stealth | DEX | No | Yes |
+| 3 | Awareness | WIS | Yes | No |
+| 4 | Persuade | CHA | Yes | No |
+| 5 | Repair | INT | Yes | No |
+| 6 | Security | WIS | No | No |
+| 7 | Treat Injury | WIS | Yes | No |
 
 ## KotOR II Skills
 
-### Same as K1
-- All 8 skills from K1 are present in K2
-- Same basic properties and mechanics
-- Enhanced class availability for new classes
+KotOR II has the same eight skills. The only difference in these columns is the key ability of Security, which is INT instead of WIS.
 
-## Skill Categories
+## Class Skills
 
-### Technical Skills
-- **Computer Use**: Hacking and computer interaction
-- **Demolitions**: Explosives and traps
-- **Repair**: Equipment maintenance and droid repair
-- **Security**: Lockpicking and trap disarming
+### KotOR I
 
-### Social Skills
-- **Persuade**: Dialogue and negotiation
-- **Awareness**: Perception and detection
+| Class | Class Skills |
+|-------|--------------|
+| Soldier | Demolitions, Awareness, Treat Injury |
+| Scout | Computer Use, Demolitions, Awareness, Repair, Treat Injury |
+| Scoundrel | Demolitions, Stealth, Awareness, Persuade, Security |
+| Jedi Guardian | Awareness, Persuade, Treat Injury |
+| Jedi Consular | Computer Use, Demolitions, Awareness, Persuade, Repair, Treat Injury |
+| Jedi Sentinel | Awareness, Persuade, Treat Injury |
+| Combat Droid | Computer Use, Demolitions, Awareness, Repair, Security |
+| Expert Droid | Computer Use, Repair, Security |
 
-### Physical Skills
-- **Stealth**: Movement and concealment
-- **Treat Injury**: Medical and healing
+### KotOR II
 
-## Class Skill Availability
-
-### High Skill Classes (K1)
-- **Scoundrel**: Best skill access, most recommended skills
-- **Scout**: Good skill access, balanced recommendations
-- **Expert Droid**: Moderate skill access, technical focus
-
-### Moderate Skill Classes (K1)
-- **Jedi Sentinel**: Balanced skill access
-- **Jedi Consular**: Limited skill access, Force focus
-- **Combat Droid**: Limited skill access, combat focus
-
-### Low Skill Classes (K1)
-- **Soldier**: Minimal skill access, combat focus
-- **Jedi Guardian**: Minimal skill access, combat focus
-
-### New Classes (K2)
-- **Sith Classes**: Similar skill access to Jedi equivalents
-- **Prestige Classes**: Enhanced skill access
-- **Tech Specialist**: Best technical skill access
+| Class | Class Skills |
+|-------|--------------|
+| Soldier | Demolitions, Awareness, Treat Injury |
+| Scout | Computer Use, Demolitions, Awareness, Repair, Treat Injury |
+| Scoundrel | Demolitions, Stealth, Awareness, Persuade, Security |
+| Jedi Guardian | Demolitions, Awareness, Persuade, Treat Injury |
+| Jedi Consular | Awareness, Persuade, Repair, Treat Injury |
+| Jedi Sentinel | Computer Use, Stealth, Awareness, Persuade, Security, Treat Injury |
+| Combat Droid | Computer Use, Demolitions, Awareness, Repair, Security |
+| Expert Droid | Computer Use, Awareness, Repair, Security |
+| Tech Specialist | Computer Use, Demolitions, Awareness, Repair, Security |
+| Jedi Weapon Master | Demolitions, Awareness, Persuade, Treat Injury |
+| Jedi Master | Awareness, Persuade, Repair, Treat Injury |
+| Jedi Watchman | Computer Use, Stealth, Awareness, Persuade, Security, Treat Injury |
+| Sith Marauder | Demolitions, Awareness, Persuade, Treat Injury |
+| Sith Lord | Awareness, Persuade, Repair, Treat Injury |
+| Sith Assassin | Computer Use, Demolitions, Stealth, Awareness, Persuade, Security |
 
 ## Usage in Game
 

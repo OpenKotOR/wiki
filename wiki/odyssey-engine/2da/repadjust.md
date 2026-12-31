@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 4
-- **Columns**: 13
+- **Columns**: 12
 
 ### KotOR II
 - **Rows**: 4
-- **Columns**: 13
+- **Columns**: 12
 
 ## Data Tables
 
-- [KotOR I Data](repadjust-k1.md) - Complete repadjust data for KotOR I (4 rows, 13 columns)
-- [KotOR II Data](repadjust-k2.md) - Complete repadjust data for KotOR II (4 rows, 13 columns)
+- [KotOR I Data](repadjust-k1.md) - Complete repadjust data for KotOR I (4 rows, 12 columns)
+- [KotOR II Data](repadjust-k2.md) - Complete repadjust data for KotOR II (4 rows, 12 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `repadjust.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `repadjust.2da` file integrates with:
 - **Data Files**: repadjust-k1.md, repadjust-k2.md
 - **Game Files**: repadjust.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

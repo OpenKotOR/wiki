@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 31
-- **Columns**: 3
+- **Columns**: 2
 
 ### KotOR II
 - **Rows**: 31
-- **Columns**: 3
+- **Columns**: 2
 
 ## Data Tables
 
-- [KotOR I Data](grenadesnd-k1.md) - Complete grenadesnd data for KotOR I (31 rows, 3 columns)
-- [KotOR II Data](grenadesnd-k2.md) - Complete grenadesnd data for KotOR II (31 rows, 3 columns)
+- [KotOR I Data](grenadesnd-k1.md) - Complete grenadesnd data for KotOR I (31 rows, 2 columns)
+- [KotOR II Data](grenadesnd-k2.md) - Complete grenadesnd data for KotOR II (31 rows, 2 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `grenadesnd.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `grenadesnd.2da` file integrates with:
 - **Data Files**: grenadesnd-k1.md, grenadesnd-k2.md
 - **Game Files**: grenadesnd.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

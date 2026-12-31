@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 60
-- **Columns**: 28
+- **Columns**: 27
 
 ### KotOR II
 - **Rows**: 70
-- **Columns**: 28
+- **Columns**: 27
 
 ## Data Tables
 
-- [KotOR I Data](itemprops-k1.md) - Complete itemprops data for KotOR I (60 rows, 28 columns)
-- [KotOR II Data](itemprops-k2.md) - Complete itemprops data for KotOR II (70 rows, 28 columns)
+- [KotOR I Data](itemprops-k1.md) - Complete itemprops data for KotOR I (60 rows, 27 columns)
+- [KotOR II Data](itemprops-k2.md) - Complete itemprops data for KotOR II (70 rows, 27 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `itemprops.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `itemprops.2da` file integrates with:
 - **Data Files**: itemprops-k1.md, itemprops-k2.md
 - **Game Files**: itemprops.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

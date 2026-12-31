@@ -158,9 +158,9 @@ The game uses the same file formats as the original KotOR with some enhancements
 ## Technical Documentation
 
 This wiki provides detailed technical documentation for:
-- [File Formats](../../file-types/index.md) - Complete specifications for all game file types
-- [Modding Resources](../../modding-resources/index.md) - Tools and tutorials for modders
-- [Development Tools](../../development-tools/index.md) - Libraries and utilities for developers
+- [File Formats](../file-types/index.md) - Specifications for the game file types
+- [2DA Reference](../odyssey-engine/2da/index.md) - Contents of the game data tables
+- [Script Variables](../odyssey-engine/script-variables/index.md) - Variables used by the game scripts
 
 ## Related Games
 

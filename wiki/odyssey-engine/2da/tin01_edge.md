@@ -23,11 +23,11 @@ This 2DA file is available in KotOR II only.
 
 ### KotOR II
 - **Rows**: 16
-- **Columns**: 6
+- **Columns**: 5
 
 ## Data Tables
 
-- [KotOR II Data](tin01_edge-k2.md) - Complete tin01_edge data for KotOR II (16 rows, 6 columns)
+- [KotOR II Data](tin01_edge-k2.md) - Complete tin01_edge data for KotOR II (16 rows, 5 columns)
 
 ## Usage in Game
 
@@ -41,7 +41,7 @@ The `tin01_edge.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -61,4 +61,3 @@ The `tin01_edge.2da` file integrates with:
 - **Data Files**: tin01_edge-k1.md, tin01_edge-k2.md
 - **Game Files**: tin01_edge.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

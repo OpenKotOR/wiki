@@ -1,212 +1,194 @@
 # GFF (Generic File Format)
 
-The Generic File Format (GFF) is a binary file format developed by BioWare for storing structured game data in *Star Wars: Knights of the Old Republic* (KotOR) and other BioWare titles. GFF files serve as containers for various game resources including character templates, item definitions, dialogue trees, and other structured data.
+GFF is the binary container that *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) use for structured data: templates, dialogue, areas, interface layouts and save data. A GFF file is a tree of structs. Each struct has labelled fields, and a field can hold a value, another struct or a list of structs.
 
-## Overview
-
-GFF files are organized hierarchically and provide an efficient way to store complex, structured data in a binary format. The format supports multiple data types ranging from simple integers to complex nested structures and lists, making it suitable for storing diverse game content.
+All values are little-endian.
 
 ## File Structure
 
-A GFF file is organized into seven primary sections:
+A GFF file has a header followed by six blocks. The games' own files store the blocks in the order below with no gaps, but a reader should use the offsets in the header.
 
-### 1. Header (32 bytes)
-Contains metadata about the file and provides offsets to other sections.
-
-| Offset | Size | Description |
-|--------|------|-------------|
-| 0x00   | 4    | File Type (e.g., "DLG ", "UTC ", "GIT ") |
-| 0x04   | 4    | Version (typically "V3.2") |
-| 0x08   | 4    | Struct Array Offset |
-| 0x0C   | 4    | Struct Array Count |
-| 0x10   | 4    | Field Array Offset |
-| 0x14   | 4    | Field Array Count |
-| 0x18   | 4    | Label Array Offset |
-| 0x1C   | 4    | Label Array Count |
-| 0x20   | 4    | Field Data Block Offset |
-| 0x24   | 4    | Field Data Block Size |
-| 0x28   | 4    | Field Indices Array Offset |
-| 0x2C   | 4    | Field Indices Array Count |
-| 0x30   | 4    | List Indices Array Offset |
-| 0x34   | 4    | List Indices Array Count |
-
-### 2. Struct Array
-Holds structures that define the hierarchical organization of data. Each structure is 12 bytes:
+### Header (56 bytes)
 
 | Offset | Size | Description |
 |--------|------|-------------|
-| 0x00   | 4    | Type (0xFFFFFFFF for top-level struct) |
-| 0x04   | 4    | Data or Data Offset |
-| 0x08   | 4    | Field Count |
+| 0x00 | 4 | File type, such as `DLG `, `UTC ` or `GIT ` (padded with a space) |
+| 0x04 | 4 | Version, `V3.2` |
+| 0x08 | 4 | Struct array offset |
+| 0x0C | 4 | Struct count |
+| 0x10 | 4 | Field array offset |
+| 0x14 | 4 | Field count |
+| 0x18 | 4 | Label array offset |
+| 0x1C | 4 | Label count |
+| 0x20 | 4 | Field data offset |
+| 0x24 | 4 | Field data size in bytes |
+| 0x28 | 4 | Field indices offset |
+| 0x2C | 4 | Field indices size in bytes |
+| 0x30 | 4 | List indices offset |
+| 0x34 | 4 | List indices size in bytes |
 
-### 3. Field Array
-Contains fields representing individual data elements. Each field is 12 bytes:
+The last three sizes are in bytes, not entries.
+
+### Struct Array
+
+Each struct is 12 bytes. Struct 0 is the root of the tree.
 
 | Offset | Size | Description |
 |--------|------|-------------|
-| 0x00   | 4    | Field Type (see Field Types below) |
-| 0x04   | 4    | Label Index |
-| 0x08   | 4    | Data or Data Offset |
+| 0x00 | 4 | Struct type. The root is always 0xFFFFFFFF; other values depend on the file type |
+| 0x04 | 4 | Where to find the struct's fields (see below) |
+| 0x08 | 4 | Field count |
 
-### 4. Label Array
-Stores null-terminated strings used as labels for fields. Labels provide human-readable names for data fields.
+The value at 0x04 depends on the field count:
 
-### 5. Field Data Block
-Houses the actual data values for fields. This section contains the raw data referenced by field entries.
+- **One field**: the index of that field in the field array.
+- **More than one field**: a byte offset into the field indices block, where one 32-bit field index is stored for each field.
+- **No fields**: not used.
 
-### 6. Field Indices Array
-Indexes fields within structures, facilitating efficient data retrieval and organization.
+### Field Array
 
-### 7. List Indices Array
-Manages lists of structures, allowing for dynamic data organization and complex relationships.
+Each field is 12 bytes.
+
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 4 | Field type (see [Field Types](#field-types)) |
+| 0x04 | 4 | Label index |
+| 0x08 | 4 | The value itself, or where to find it |
+
+### Label Array
+
+Each label is 16 bytes, padded with zeros. A label that uses all 16 characters has no terminator.
+
+### Field Data
+
+Holds the values that don't fit in the 4 bytes of a field entry.
+
+### Field Indices
+
+Lists of 32-bit field indexes for the structs that have more than one field.
+
+### List Indices
+
+Each list is a 32-bit count followed by that many 32-bit struct indexes.
 
 ## Field Types
 
-GFF supports various data types:
+The **Stored in** column shows what the last 4 bytes of the field entry mean.
 
-| Type ID | Name | Description | Size |
-|---------|------|-------------|------|
-| 0x00    | Byte | 8-bit unsigned integer | 1 byte |
-| 0x01    | Char | 8-bit signed integer | 1 byte |
-| 0x02    | Word | 16-bit unsigned integer | 2 bytes |
-| 0x03    | Short | 16-bit signed integer | 2 bytes |
-| 0x04    | DWord | 32-bit unsigned integer | 4 bytes |
-| 0x05    | Int | 32-bit signed integer | 4 bytes |
-| 0x06    | DWord64 | 64-bit unsigned integer | 8 bytes |
-| 0x07    | Int64 | 64-bit signed integer | 8 bytes |
-| 0x08    | Float | 32-bit floating point | 4 bytes |
-| 0x09    | Double | 64-bit floating point | 8 bytes |
-| 0x0A    | CExoString | Null-terminated string | Variable |
-| 0x0B    | ResRef | Resource reference (16 chars max) | 16 bytes |
-| 0x0C    | CExoLocString | Localized string | Variable |
-| 0x0D    | Void | Binary data | Variable |
-| 0x0E    | Struct | Nested structure | Variable |
-| 0x0F    | List | Array of structures | Variable |
-| 0x10    | Orientation | 4 packed Float32 values (X, Y, Z, W) | 16 bytes |
-| 0x11    | Vector | 3 packed Float32 values (X, Y, Z) | 12 bytes |
+| ID | Name | Description | Stored in |
+|----|------|-------------|-----------|
+| 0 | BYTE | 8-bit unsigned integer | Field entry |
+| 1 | CHAR | 8-bit signed integer | Field entry |
+| 2 | WORD | 16-bit unsigned integer | Field entry |
+| 3 | SHORT | 16-bit signed integer | Field entry |
+| 4 | DWORD | 32-bit unsigned integer | Field entry |
+| 5 | INT | 32-bit signed integer | Field entry |
+| 6 | DWORD64 | 64-bit unsigned integer | Byte offset into field data |
+| 7 | INT64 | 64-bit signed integer | Byte offset into field data |
+| 8 | FLOAT | 32-bit float | Field entry |
+| 9 | DOUBLE | 64-bit float | Byte offset into field data |
+| 10 | CExoString | Text | Byte offset into field data |
+| 11 | ResRef | Resource name, up to 16 characters | Byte offset into field data |
+| 12 | CExoLocString | Localized text | Byte offset into field data |
+| 13 | VOID | Raw bytes | Byte offset into field data |
+| 14 | Struct | Nested struct | Index into the struct array |
+| 15 | List | List of structs | Byte offset into list indices |
+| 16 | Orientation | Quaternion, four floats | Byte offset into field data |
+| 17 | Vector | Three floats | Byte offset into field data |
 
-## Complex Data Types
+## Complex Types
 
-### CExoLocString (0x0C)
-A localized string that can contain multiple language variants. This type stores text that can be displayed in different languages based on the game's localization settings.
+### CExoString
 
-**Structure:**
-- **String Count** (UInt32): Number of localized string entries
-- **String Size** (UInt32): Total size of all string data
-- **String Entries**: Array of localized string entries
+| Size | Description |
+|------|-------------|
+| 4 | Length in bytes |
+| Length | The text, with no terminator |
 
-**String Entry Structure:**
-- **String ID** (UInt32): Unique identifier for the string
-- **String Length** (UInt32): Length of the string in characters
-- **String Data** (Variable): The actual string content
+### ResRef
 
----
+| Size | Description |
+|------|-------------|
+| 1 | Length, up to 16 |
+| Length | The name, with no terminator or padding |
 
-### Void (0x0D)
-A binary data type that can store arbitrary binary information. The data is stored as-is without any specific interpretation by the GFF parser.
+### CExoLocString
 
-**Usage:**
-- Custom binary data
-- Compressed data blocks
-- Raw file content
-- Proprietary data formats
+| Size | Description |
+|------|-------------|
+| 4 | Total size in bytes, not counting this value |
+| 4 | String reference into [`dialog.tlk`](tlk.md), or -1 (0xFFFFFFFF) for none |
+| 4 | Number of embedded strings |
+| Varies | Embedded strings |
 
-**Structure:**
-- **Data Size** (UInt32): Size of the binary data
-- **Data** (Variable): Raw binary data
+Each embedded string is a 4-byte ID, a 4-byte length and the text. The ID is `language × 2 + gender`, where gender is 0 for male or neutral text and 1 for female. The language numbers are the same as in a [TLK file](tlk.md#language-identifiers).
 
----
+The games' own creature and item templates use only the string reference and have no embedded strings.
 
-### Struct (0x0E)
-A nested structure that can contain other fields and structures, allowing for hierarchical data organization.
+### VOID
 
-**Structure:**
-- **Type** (UInt32): Structure type identifier (0xFFFFFFFF for top-level)
-- **Data/Data Offset** (UInt32): Either direct data or offset to field indices
-- **Field Count** (UInt32): Number of fields in this structure
+A 4-byte size followed by that many bytes.
 
-**Usage:**
-- Grouping related data fields
-- Creating complex data hierarchies
-- Organizing game object properties
-- Defining custom data structures
+### Orientation
 
----
+Four floats in the order **W, X, Y, Z**. A rotation around the vertical axis only has values in the first and last float. The games use this type for the cameras in an area's `CameraList`.
 
-### List (0x0F)
-An array of structures that allows for dynamic collections of data elements.
+### Vector
 
-**Structure:**
-- **List Size** (UInt32): Number of structures in the list
-- **Structure Indices** (Array): Array of indices pointing to structures in the Struct Array
+Three floats: X, Y, Z.
 
-**Usage:**
-- Collections of similar objects
-- Dynamic arrays of data
-- Lists of inventory items
-- Multiple dialogue responses
-- Arrays of waypoints or triggers
+## File Types That Use GFF
 
----
+| Type | Contents |
+|------|----------|
+| ARE | Area properties |
+| BIC | Player character |
+| [DLG](dlg.md) | Dialogue |
+| FAC | Factions |
+| GIT | Objects placed in an area |
+| GUI | Interface layout |
+| IFO | Module information |
+| ITP | Toolset palette |
+| JRL | Journal |
+| PTH | Path points |
+| UTC | Creature template |
+| UTD | Door template |
+| UTE | Encounter template |
+| [UTI](uti.md) | Item template |
+| UTM | Merchant template |
+| UTP | Placeable template |
+| UTS | Sound template |
+| UTT | Trigger template |
+| UTW | Waypoint template |
 
-### Orientation (0x10)
-A quaternion representation of 3D orientation using four packed Float32 values.
+Several files in a [save game](sav.md) are also GFF.
 
-**Structure:**
-- **X** (Float32): X component of the quaternion
-- **Y** (Float32): Y component of the quaternion  
-- **Z** (Float32): Z component of the quaternion
-- **W** (Float32): W component of the quaternion
+## Example
 
-**Usage:**
-- Object rotation in 3D space
-- Character facing direction
-- Camera orientation
-- Item placement rotation
-- Animation bone rotations
+This Python code prints the root fields of a GFF file:
 
-**Notes:**
-- Quaternions avoid gimbal lock issues common with Euler angles
-- The W component represents the scalar part of the quaternion
-- X, Y, Z components represent the vector part
+```python
+import struct
+import sys
 
----
+data = open(sys.argv[1], "rb").read()
+(struct_off, _, field_off, _, label_off, _,
+ _, _, index_off, _, _, _) = struct.unpack_from("<12I", data, 8)
 
-### Vector (0x11)
-A 3D vector using three packed Float32 values for spatial coordinates.
+_, where, count = struct.unpack_from("<3I", data, struct_off)
+if count == 1:
+    indexes = [where]
+else:
+    indexes = struct.unpack_from(f"<{count}I", data, index_off + where)
 
-**Structure:**
-- **X** (Float32): X coordinate
-- **Y** (Float32): Y coordinate
-- **Z** (Float32): Z coordinate
-
-## Common GFF File Types in KotOR
-
-- **DLG** - Dialogue files
-- **UTC** - Creature templates
-- **UTI** - Item templates
-- **UTP** - Placeable templates
-- **UTM** - Merchant templates
-- **UTS** - Sound templates
-- **UTW** - Waypoint templates
-- **GIT** - Game instance templates
-- **ARE** - Area files
-- **IFO** - Module information files
-
-## Usage in Modding
-
-GFF files are essential for KotOR modding as they contain most of the game's data structures. Modders can:
-
-- Edit character statistics and abilities
-- Modify item properties and descriptions
-- Create custom dialogue trees
-- Adjust area properties and encounters
-- Customize creature behaviors and stats
+for i in indexes:
+    kind, label, value = struct.unpack_from("<3I", data, field_off + 12 * i)
+    start = label_off + 16 * label
+    name = data[start:start + 16].rstrip(b"\0").decode("ascii")
+    print(f"{name:16} type {kind:2} value {value}")
+```
 
 ## Technical Notes
 
-- All multi-byte values are stored in little-endian format
-- String data is typically stored in the Field Data Block with offsets pointing to the actual string content
-- The top-level structure (index 0) always has a Type of 0xFFFFFFFF
-- Field indices and list indices use 0-based indexing
-- GFF files support nested structures and complex data relationships through the struct and list field types
+- Fields are found by label, so their order in a struct doesn't matter to the games.
+- When a field is missing, the game uses a default value for it. A field of the wrong type can be treated as missing, so keep the original type when editing.

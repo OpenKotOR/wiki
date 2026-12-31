@@ -1,393 +1,258 @@
-# WOK (Walkmesh)
+# WOK / DWK / PWK (Walkmesh)
 
-The WOK (Walkmesh) file format is used in *Star Wars: Knights of the Old Republic* (KotOR) to define navigable areas within game environments. Walkmesh files determine where characters can walk, run, and interact within 3D scenes, ensuring realistic character movement and preventing characters from walking through walls or floating in mid-air.
+Walkmeshes are simple 3D meshes that tell *Star Wars: Knights of the Old Republic* (KotOR) and *Knights of the Old Republic II: The Sith Lords* (TSL) where characters can walk and what blocks them. They are never drawn. The same format is used by three file types:
 
-## Overview
+| Extension | Used for | File name |
+|-----------|----------|-----------|
+| `.wok` | Area rooms | Same as the room's [model](./mdl.md) |
+| `.dwk` | Doors | Door model name plus `0`, `1` or `2`, one for each door state |
+| `.pwk` | Placeables | Same as the placeable's model |
 
-Walkmesh files are essential for proper game functionality as they define the collision boundaries and walkable surfaces in 3D environments. They work in conjunction with area models to create a complete navigable space for characters and NPCs.
+An area is made of many rooms, and each room can have its own WOK file. Rooms that cannot be entered, such as distant scenery, often have none.
 
 ## File Structure
 
-The WOK file format is a binary format that stores 3D geometry data optimized for pathfinding and collision detection.
+- All values are little-endian.
+- All offsets count from the start of the file.
+- In the game files the blocks follow the header in the order of this page, with no gaps.
+- If a count is 0, ignore the matching offset. It is not always 0.
 
-## Binary File Structure
+If the file does not start with `BWM V1.0`, the game reads it as a text walkmesh.
 
 ### Header (136 bytes)
-| Offset | Size | Type | Description |
-|--------|------|------|-------------|
-| 0x00   | 4    | Char[4] | File signature ("WOK ") |
-| 0x04   | 4    | Char[4] | Version (typically "V1.0") |
-| 0x08   | 4    | UInt32 | Walkmesh type (0x00 = NONE, 0x01 = AABB) |
-| 0x0C   | 48   | Byte[48] | Reserved padding |
-| 0x3C   | 4    | Float32 | Position X |
-| 0x40   | 4    | Float32 | Position Y |
-| 0x44   | 4    | Float32 | Position Z |
-| 0x48   | 4    | UInt32 | Vertex count |
-| 0x4C   | 4    | UInt32 | Vertex data offset |
-| 0x50   | 4    | UInt32 | Face count |
-| 0x54   | 4    | UInt32 | Face data offset |
-| 0x58   | 4    | UInt32 | Walk types offset |
-| 0x5C   | 4    | UInt32 | Normals offset |
-| 0x60   | 4    | UInt32 | Face plane coefficients offset |
-| 0x64   | 4    | UInt32 | AABB count |
-| 0x68   | 4    | UInt32 | AABB data offset |
-| 0x6C   | 4    | UInt32 | Unknown entry |
-| 0x70   | 4    | UInt32 | Walkable faces adjacency matrix count |
-| 0x74   | 4    | UInt32 | Walkable faces adjacency matrix offset |
-| 0x78   | 4    | UInt32 | Edge count |
-| 0x7C   | 4    | UInt32 | Edge data offset |
-| 0x80   | 4    | UInt32 | Perimeter count |
-| 0x84   | 4    | UInt32 | Perimeter data offset |
-
-### Vertex Data Block
-Array of 3D coordinates defining the points of the walkmesh. Each vertex is 12 bytes:
 
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
-| 0x00   | 4    | Float32 | X coordinate |
-| 0x04   | 4    | Float32 | Y coordinate |
-| 0x08   | 4    | Float32 | Z coordinate |
+| 0x00 | 4 | Char[4] | File signature (`BWM `, with a trailing space) |
+| 0x04 | 4 | Char[4] | Version (`V1.0`) |
+| 0x08 | 4 | UInt32 | [Walkmesh type](#walkmesh-types) |
+| 0x0C | 12 | Float32[3] | Relative [use position](#use-positions) 1 |
+| 0x18 | 12 | Float32[3] | Relative use position 2 |
+| 0x24 | 12 | Float32[3] | Absolute use position 1 |
+| 0x30 | 12 | Float32[3] | Absolute use position 2 |
+| 0x3C | 12 | Float32[3] | Position of the walkmesh node in the source model |
+| 0x48 | 4 | UInt32 | Vertex count |
+| 0x4C | 4 | UInt32 | [Vertices](#vertices) offset |
+| 0x50 | 4 | UInt32 | Face count |
+| 0x54 | 4 | UInt32 | [Faces](#faces) offset |
+| 0x58 | 4 | UInt32 | [Surface materials](#surface-materials) offset |
+| 0x5C | 4 | UInt32 | [Face normals](#face-normals) offset |
+| 0x60 | 4 | UInt32 | [Plane distances](#plane-distances) offset |
+| 0x64 | 4 | UInt32 | Box count |
+| 0x68 | 4 | UInt32 | [Box tree](#box-tree) offset |
+| 0x6C | 4 | UInt32 | Index of the first box in the tree |
+| 0x70 | 4 | UInt32 | Number of walkable faces |
+| 0x74 | 4 | UInt32 | [Adjacency](#adjacency) offset |
+| 0x78 | 4 | UInt32 | Edge count |
+| 0x7C | 4 | UInt32 | [Edges](#edges) offset |
+| 0x80 | 4 | UInt32 | Perimeter count |
+| 0x84 | 4 | UInt32 | [Perimeters](#perimeters) offset |
 
-**Total size per vertex**: 12 bytes
+The index at 0x6C is 0 in nearly all files. A few KotOR rooms hold leftover data there. When writing a file, put the first box at index 0 and set this field to 0.
 
-### Face Data Block
-Array of triangular faces that define walkable surfaces. Each face is 12 bytes:
+### Vertices
 
-| Offset | Size | Type | Description |
-|--------|------|------|-------------|
-| 0x00   | 4    | UInt32 | Vertex 1 index |
-| 0x04   | 4    | UInt32 | Vertex 2 index |
-| 0x08   | 4    | UInt32 | Vertex 3 index |
-
-**Total size per face**: 12 bytes
-
-### Walk Types Block
-Array of surface material indices for each face. Each entry is 4 bytes:
-
-| Offset | Size | Type | Description |
-|--------|------|------|-------------|
-| 0x00   | 4    | UInt32 | Surface material index |
-
-**Total size per walk type**: 4 bytes
-
-### Normals Block
-Array of face normals. Each normal is 12 bytes:
-
-| Offset | Size | Type | Description |
-|--------|------|------|-------------|
-| 0x00   | 4    | Float32 | Normal X |
-| 0x04   | 4    | Float32 | Normal Y |
-| 0x08   | 4    | Float32 | Normal Z |
-
-**Total size per normal**: 12 bytes
-
-### Face Plane Coefficients Block
-Array of plane coefficients for each face. Each entry is 4 bytes:
+One entry per vertex, 12 bytes each.
 
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
-| 0x00   | 4    | Float32 | Plane coefficient |
+| 0x00 | 12 | Float32[3] | X, Y and Z |
 
-**Total size per coefficient**: 4 bytes
+### Faces
 
-### AABB (Axis-Aligned Bounding Box) Block
-Array of AABB nodes for collision detection. Each AABB is 44 bytes:
-
-| Offset | Size | Type | Description |
-|--------|------|------|-------------|
-| 0x00   | 4    | Float32 | Min X |
-| 0x04   | 4    | Float32 | Min Y |
-| 0x08   | 4    | Float32 | Min Z |
-| 0x0C   | 4    | Float32 | Max X |
-| 0x10   | 4    | Float32 | Max Y |
-| 0x14   | 4    | Float32 | Max Z |
-| 0x18   | 4    | UInt32 | Face index |
-| 0x1C   | 4    | UInt32 | Unknown fixed value |
-| 0x20   | 4    | UInt32 | Most significant plane |
-| 0x24   | 4    | UInt32 | Left node offset |
-| 0x28   | 4    | UInt32 | Right node offset |
-
-**Total size per AABB**: 44 bytes
-
-### Walkable Faces Adjacency Matrix Block
-Array of adjacency information for walkable faces. Each entry is 12 bytes:
+One entry per face, 12 bytes each.
 
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
-| 0x00   | 4    | UInt32 | Adjacent face 1 index |
-| 0x04   | 4    | UInt32 | Adjacent face 2 index |
-| 0x08   | 4    | UInt32 | Adjacent face 3 index |
+| 0x00 | 12 | UInt32[3] | Indexes of the three vertices |
 
-**Total size per adjacency entry**: 12 bytes
+**In room files, all walkable faces come before all other faces.** The adjacency block depends on this order.
 
-### Edge Data Block
-Array of edges connecting faces for room transitions. Each edge is 8 bytes:
+### Surface Materials
 
-| Offset | Size | Type | Description |
-|--------|------|------|-------------|
-| 0x00   | 4    | UInt32 | Edge index |
-| 0x04   | 4    | UInt32 | Transition value |
+One UInt32 per face: a row of [surfacemat.2da](../odyssey-engine/2da/surfacemat.md). See [Surfaces](#surfaces).
 
-**Total size per edge**: 8 bytes
+### Face Normals
 
-### Perimeter Data Block
-Array of perimeter definitions. Each perimeter entry is 4 bytes:
+One entry per face, 12 bytes each.
 
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
-| 0x00   | 4    | UInt32 | Edge offset |
+| 0x00 | 12 | Float32[3] | Face normal, length 1 |
 
-**Total size per perimeter entry**: 4 bytes
+For a face with vertices A, B and C, the normal points along `(B - A) × (C - A)`. In KotOR's placeable files all normals are 0.
 
-## File Layout Summary
+### Plane Distances
+
+One Float32 per face: minus the dot product of the normal and any vertex of the face.
+
+### Box Tree
+
+Room files sort their faces into a tree of boxes, which speeds up finding the face under a point. Door and placeable files have no tree. Each box is 44 bytes.
+
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0x00 | 12 | Float32[3] | Box minimum |
+| 0x0C | 12 | Float32[3] | Box maximum |
+| 0x18 | 4 | Int32 | Face index, or -1 if the box has children |
+| 0x1C | 4 | UInt32 | Always 4, purpose unknown |
+| 0x20 | 4 | UInt32 | Axis that separates the children, see below |
+| 0x24 | 4 | Int32 | Index of the first child box, or -1 for none |
+| 0x28 | 4 | Int32 | Index of the second child box, or -1 for none |
+
+A box either holds one face or has two children, so a mesh with `n` faces has `2n - 1` boxes. Boxes that hold a face are normally 0.01 larger than the face on each side.
+
+| Axis value | First child is on |
+|------------|-------------------|
+| 0 | The box holds a face |
+| 1, 2, 4 | The lower side of X, Y or Z |
+| 8, 16, 32 | The higher side of X, Y or Z |
+
+The [walkmesh node of a model](./mdl.md#walkmesh-box-tree) has a similar tree, but its boxes are 40 bytes and refer to each other by offset.
+
+### Adjacency
+
+Room files only. One entry per **walkable** face, 12 bytes each.
+
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0x00 | 4 | Int32 | Neighbour across edge 0 (vertices 1 and 2) |
+| 0x04 | 4 | Int32 | Neighbour across edge 1 (vertices 2 and 3) |
+| 0x08 | 4 | Int32 | Neighbour across edge 2 (vertices 3 and 1) |
+
+Each value is an **edge number**, not a face index:
 
 ```
-Offset 0x0000: Header (136 bytes)
-Offset 0x0088: Vertex Data Block (vertex_count × 12 bytes)
-Offset 0x????: Face Data Block (face_count × 12 bytes)
-Offset 0x????: Walk Types Block (face_count × 4 bytes)
-Offset 0x????: Normals Block (face_count × 12 bytes)
-Offset 0x????: Face Plane Coefficients Block (face_count × 4 bytes)
-Offset 0x????: AABB Block (aabb_count × 44 bytes)
-Offset 0x????: Walkable Faces Adjacency Matrix Block (walkable_faces_count × 12 bytes)
-Offset 0x????: Edge Data Block (edge_count × 8 bytes)
-Offset 0x????: Perimeter Data Block (perimeter_count × 4 bytes)
+edge number = face index × 3 + edge (0, 1 or 2)
 ```
+
+It names the neighbouring face and the edge of that face that is shared. A value of -1 means there is no walkable face on that side.
+
+### Edges
+
+Room files only. Lists every edge with an adjacency of -1, which together form the border of the walkable area. Each entry is 8 bytes.
+
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0x00 | 4 | UInt32 | Edge number, as described under [Adjacency](#adjacency) |
+| 0x04 | 4 | Int32 | Transition: the room on the other side, or -1 for none |
+
+Rooms are numbered from 0 in the order they are listed in the area's layout (`.lyt`) file. Transitions connect rooms in both directions: if room 3 leads to room 5, room 5 also has an edge that leads to room 3.
+
+### Perimeters
+
+Room files only. The edges are sorted into closed loops: the outer border of each walkable part, and any holes in it. Each UInt32 here is the number of edges up to and including the end of a loop.
+
+For example, the values 12 and 20 describe two loops: edges 0 to 11, and edges 12 to 19. The last value always equals the edge count.
 
 ## Walkmesh Types
 
-The walkmesh type determines the collision detection method used:
+| Value | Used by | Coordinates |
+|-------|---------|-------------|
+| 0 | Doors and placeables | Relative to the object |
+| 1 | Rooms | Area coordinates |
 
-| Type ID | Name | Description |
-|---------|------|-------------|
-| 0x00    | NONE | No special collision detection |
-| 0x01    | AABB | Axis-Aligned Bounding Box collision detection |
+Room vertices already include the room's position in the area. Do not add the position from the layout file or the header again. When a room is moved, its vertices, plane distances and box tree must all be updated.
 
-## Data Type Definitions
+## Use Positions
 
-### UInt32
-- **Size**: 4 bytes
-- **Range**: 0 to 4,294,967,295
-- **Endianness**: Little-endian
-- **Usage**: Counts, indices, IDs, flags
+These are the two places where a character can stand to use a door or placeable. Room files leave them at 0.
 
-### Float32
-- **Size**: 4 bytes
-- **Range**: ±3.4 × 10^38
-- **Precision**: ~7 decimal digits
-- **Endianness**: Little-endian
-- **Usage**: 3D coordinates
+- **Placeables** only set the relative positions.
+- **Doors** set both. In door files the absolute position is the relative position plus the position at 0x3C. The game uses the absolute position unless it is 0.
 
-### Char[4]
-- **Size**: 4 bytes
-- **Encoding**: ASCII
-- **Usage**: File signatures and version strings
+## Surfaces
 
-### Byte[48]
-- **Size**: 48 bytes
-- **Usage**: Reserved padding space
+Whether a face can be walked on depends only on its surface material. The file has no other flags. The `walk` column of [surfacemat.2da](../odyssey-engine/2da/surfacemat.md) holds 1 for walkable surfaces, and the `sound` column selects the footstep sound.
 
-## Surface Types
+| Row | Name | Walkable |
+|-----|------|----------|
+| 0 | NotDefined | No |
+| 1 | Dirt | Yes |
+| 2 | Obscuring | No |
+| 3 | Grass | Yes |
+| 4 | Stone | Yes |
+| 5 | Wood | Yes |
+| 6 | Water | Yes |
+| 7 | Nonwalk | No |
+| 8 | Transparent | No |
+| 9 | Carpet | Yes |
+| 10 | Metal | Yes |
+| 11 | Puddles | Yes |
+| 12 | Swamp | Yes |
+| 13 | Mud | Yes |
+| 14 | Leaves | Yes |
+| 15 | Lava | No |
+| 16 | BottomlessPit | KotOR: no, TSL: yes |
+| 17 | DeepWater | No |
+| 18 | Door | Yes |
+| 19 | NonWalkGrass | No |
+| 30 | Trigger | Yes |
 
-Walkmesh faces can have different surface types that affect gameplay:
+Rows 20 to 29 are unused. For the full tables, see [KotOR](../odyssey-engine/2da/surfacemat-k1.md) and [TSL](../odyssey-engine/2da/surfacemat-k2.md).
 
-| Type ID | Surface Type | Description |
-|---------|--------------|-------------|
-| 0x00    | Default      | Standard walkable surface |
-| 0x01    | Metal        | Metallic surface (metal footstep sounds) |
-| 0x02    | Stone        | Stone surface (stone footstep sounds) |
-| 0x03    | Wood         | Wooden surface (wood footstep sounds) |
-| 0x04    | Water        | Water surface (splash sounds) |
-| 0x05    | Sand         | Sandy surface (sand footstep sounds) |
-| 0x06    | Grass        | Grass surface (grass footstep sounds) |
-| 0x07    | Dirt         | Dirt surface (dirt footstep sounds) |
-| 0x08    | Ice          | Icy surface (ice footstep sounds) |
-| 0x09    | Snow         | Snowy surface (snow footstep sounds) |
-| 0x0A    | Mud          | Muddy surface (mud footstep sounds) |
-| 0x0B    | Leaves       | Leaves surface (leaves footstep sounds) |
-| 0x0C    | Lava         | Lava surface (lava footstep sounds) |
-| 0x0D    | BottomlessPit | Bottomless pit surface (bottomless pit footstep sounds) |
-| 0x0E    | DeepWater    | Deep water surface (deep water footstep sounds) |
-| 0x0F    | Door         | Door surface (door footstep sounds) |
-| 0x10    | NonWalkGrass | Non-walkable grass surface (non-walkable grass footstep sounds) |
-| 0x1E    | Trigger      | Trigger surface (trigger footstep sounds) |
+## Modding Notes
 
-## Face Flags
+Changing a face's material in place is only safe if it stays walkable or stays non-walkable. Otherwise the face order, box tree, adjacency, edges and perimeters no longer match, and must be rebuilt.
 
-Faces can have various flags that affect their behavior:
+Common mistakes:
 
-| Flag | Name | Description |
-|------|------|-------------|
-| 0x01 | Walkable | Face is walkable by characters |
-| 0x02 | Door | Face represents a door or portal |
-| 0x04 | Trigger | Face can trigger events |
-| 0x08 | Obstacle | Face blocks character movement |
-| 0x10 | Water | Face is water surface |
-| 0x20 | Lava | Face is lava surface (damaging) |
-| 0x40 | Pits | Face is a pit (falling damage) |
-| 0x80 | Stairs | Face represents stairs |
+- **Rooms do not connect**: the transitions are missing, or the rooms were reordered in the layout file without updating them.
+- **Characters cannot enter part of a room**: neighbouring faces do not share the same edge, so there is no adjacency between them.
+- **Wrong footstep sounds**: the faces use the wrong surface material.
 
-## Room System
+## Example
 
-The walkmesh is divided into rooms for efficient pathfinding and area management:
+This Python example reads a walkmesh and finds the walkable face under a point.
 
-- **Room Boundaries**: Each room has defined boundaries within the walkmesh
-- **Room Transitions**: Edges define transitions between rooms
-- **Pathfinding**: Characters can only pathfind within the same room
-- **Area Loading**: Rooms can be loaded/unloaded independently
+```python
+import struct
 
-## Usage in KotOR
+WALKABLE = {1, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 18, 30}  # KotOR
 
-### Area Files
-- WOK files are associated with area models (ARE files)
-- Each area typically has one corresponding WOK file
-- File naming convention: `area_name.wok`
 
-### Character Movement
-- Characters can only move on walkable faces
-- Surface types determine footstep sounds
-- Face flags control special behaviors (doors, triggers, etc.)
+def read_walkmesh(path):
+    with open(path, "rb") as file:
+        data = file.read()
+    if data[:8] != b"BWM V1.0":
+        raise ValueError("Not a compiled walkmesh")
 
-### Pathfinding
-- AI uses walkmesh for navigation
-- Characters avoid non-walkable faces
-- Room system optimizes pathfinding calculations
+    vertex_count, vertex_offset, face_count, face_offset, material_offset = (
+        struct.unpack_from("<5I", data, 0x48)
+    )
+    vertices = [
+        struct.unpack_from("<3f", data, vertex_offset + i * 12)
+        for i in range(vertex_count)
+    ]
+    faces = [
+        struct.unpack_from("<3I", data, face_offset + i * 12)
+        for i in range(face_count)
+    ]
+    materials = struct.unpack_from(f"<{face_count}I", data, material_offset)
+    return vertices, faces, materials
 
-## Tools and Utilities
 
-### WalkSwitch - Collision Map Editor
-- **Purpose**: View and edit WOK files
-- **Features**: 
-  - Visual walkmesh display
-  - Surface type editing
-  - Room adjacency editing
-  - Face flag modification
+def side(a, b, x, y):
+    return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])
 
-### MDLEdit
-- **Purpose**: Model editor with walkmesh support
-- **Features**:
-  - Load and edit 3D models
-  - Associated walkmesh data
-  - Model-walkmesh alignment
 
-### GFF Editor
-- **Purpose**: General file format editor
-- **Features**:
-  - Binary file analysis
-  - Data structure inspection
-  - Hex editing capabilities
-
-## Modding Considerations
-
-### Creating New Areas
-1. Design the 3D area model
-2. Create corresponding walkmesh
-3. Ensure walkmesh aligns with model geometry
-4. Set appropriate surface types and flags
-5. Define room boundaries and transitions
-
-### Editing Existing Areas
-1. Load the WOK file in WalkSwitch
-2. Modify walkable areas as needed
-3. Update surface types for new materials
-4. Adjust room boundaries if necessary
-5. Test character movement in-game
-
-### Common Issues
-- **Misaligned walkmesh**: Characters walk through walls or float
-- **Missing faces**: Characters fall through the floor
-- **Wrong surface types**: Incorrect footstep sounds
-- **Room boundary problems**: Pathfinding issues between areas
-
-## Technical Notes
-
-- All coordinates are in 3D world space
-- Face normals determine which side is walkable
-- Room adjacency is crucial for proper pathfinding
-- Surface types affect audio and visual effects
-- Face flags control special gameplay mechanics
-
-## Practical Examples
-
-### Reading a WOK File (Pseudocode)
-
-```c
-// Read header
-char signature[4];
-char version[4];
-uint32_t walkmesh_type;
-uint8_t reserved[48];
-float position[3];
-uint32_t vertex_count;
-uint32_t vertex_offset;
-// ... other header fields
-
-// Read vertices
-seek(vertex_offset);
-for (int i = 0; i < vertex_count; i++) {
-    float x = read_float32();
-    float y = read_float32();
-    float z = read_float32();
-    vertices[i] = {x, y, z};
-}
-
-// Read faces
-seek(face_offset);
-for (int i = 0; i < face_count; i++) {
-    uint32_t a = read_uint32();
-    uint32_t b = read_uint32();
-    uint32_t c = read_uint32();
-    faces[i] = {a, b, c};
-}
-
-// Read walk types
-seek(walk_types_offset);
-for (int i = 0; i < face_count; i++) {
-    uint32_t material_index = read_uint32();
-    walk_types[i] = material_index;
-}
+def find_walkable_face(vertices, faces, materials, x, y):
+    for index, face in enumerate(faces):
+        if materials[index] not in WALKABLE:
+            continue
+        a, b, c = (vertices[i] for i in face)
+        sides = [side(a, b, x, y), side(b, c, x, y), side(c, a, x, y)]
+        if min(sides) >= 0 or max(sides) <= 0:
+            return index
+    return None
 ```
 
-### Calculating Face Normals
+## Tools
 
-```c
-Vector3 calculate_face_normal(Vector3 v1, Vector3 v2, Vector3 v3) {
-    Vector3 edge1 = v2 - v1;
-    Vector3 edge2 = v3 - v1;
-    Vector3 normal = cross_product(edge1, edge2);
-    return normalize(normal);
-}
-```
+- **WalkSwitch**: walkmesh viewer and editor
+- **MDLEdit**: model compiler with walkmesh support
 
-### Checking Point Walkability
+## Related File Formats
 
-```c
-bool is_point_walkable(Vector3 point, Walkmesh* walkmesh) {
-    for (int i = 0; i < walkmesh->face_count; i++) {
-        Face face = walkmesh->faces[i];
-        Vector3 v1 = walkmesh->vertices[face.a];
-        Vector3 v2 = walkmesh->vertices[face.b];
-        Vector3 v3 = walkmesh->vertices[face.c];
-        
-        if (point_in_triangle_2d(point, v1, v2, v3)) {
-            uint32_t material_index = walkmesh->walk_types[i];
-            SurfaceMaterial* material = get_surface_material(material_index);
-            return material->walkable;
-        }
-    }
-    return false;
-}
-```
-
-
-
-## References
-
-- **KotOR Modding Community**: [DeadlyStream](https://deadlystream.com/)
-- **WalkSwitch Tool**: Collision Map Editor for WOK files
-- **MDLEdit**: Model editor with walkmesh support
-- **GFF Editor**: General file format editor
-
----
-
-*This documentation is part of the OpenKotOR project, dedicated to preserving and documenting the technical aspects of the Knights of the Old Republic games.*
+- **[MDL / MDX](mdl.md)** - Room, door and placeable models
+- **[2DA](2da.md)** - [surfacemat.2da](../odyssey-engine/2da/surfacemat.md) defines the surface materials

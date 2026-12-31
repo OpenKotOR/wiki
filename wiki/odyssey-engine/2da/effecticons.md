@@ -23,11 +23,11 @@ This 2DA file is available in KotOR I only.
 
 ### KotOR I
 - **Rows**: 107
-- **Columns**: 4
+- **Columns**: 3
 
 ## Data Tables
 
-- [KotOR I Data](effecticons-k1.md) - Complete effecticons data for KotOR I (107 rows, 4 columns)
+- [KotOR I Data](effecticons-k1.md) - Complete effecticons data for KotOR I (107 rows, 3 columns)
 
 ## Usage in Game
 
@@ -41,7 +41,7 @@ The `effecticons.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -61,4 +61,3 @@ The `effecticons.2da` file integrates with:
 - **Data Files**: effecticons-k1.md, effecticons-k2.md
 - **Game Files**: effecticons.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

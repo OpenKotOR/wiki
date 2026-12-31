@@ -1,215 +1,93 @@
-# UTI (Item Template) File Format
+# UTI (Item Template)
 
-The UTI (Item Template) file format is a [GFF-based](gff.md) template format used in *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) to define item properties, stats, and behaviors. UTI files serve as blueprints for items that can be instantiated in the game world, equipped by characters, or stored in inventories.
+A UTI file describes one item in *Star Wars: Knights of the Old Republic* (KotOR) or *The Sith Lords* (TSL): its name, type, appearance, cost and special properties. It is a [GFF](gff.md) file with the type `UTI `.
+
+A UTI doesn't contain everything about an item. Damage, range, weight, equipment slots, feat requirements and so on belong to the item's **base item**, which is a row in [`baseitems.2da`](../odyssey-engine/2da/baseitems.md). The UTI chooses the row and adds what is different about this item.
 
 ## File Structure
 
-UTI files follow the standard [GFF format](gff.md) structure with a specific set of fields for item templates. The file contains both template fields (present in the original UTI file) and runtime fields (added when the item is instantiated in the game).
+### Main Fields
 
-## Template Fields (Original UTI File)
-
-These fields are present in the original UTI template file and define the item's base properties.
-
-### Basic Information
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `TemplateResRef` | RESREF | Resource reference for the template |
-| `LocalizedName` | CExoLocString | Localized display name |
-| `Description` | CExoLocString | Item description |
-| `DescIdentified` | CExoLocString | Description when identified |
-| `BaseItem` | INT | Reference to [baseitems.2da](2da.md) entry |
-| `ItemClass` | CExoString | Item class identifier |
-
-### Visual Properties
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `ModelVariation` | BYTE | 3D model variation (1-255) |
-| `TextureVar` | BYTE | Texture variation (1-255) |
-| `PaletteID` | BYTE | Color palette identifier |
-| `EquippedRes` | RESREF | 3D model when equipped |
-| `InventoryRes` | RESREF | 2D icon when in inventory |
-
-### Item Classification
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `ItemType` | BYTE | Type of item (weapon, armor, etc.) |
-| `WeaponType` | BYTE | Weapon type classification |
-| `WeaponWield` | BYTE | How the weapon is wielded |
-| `RangedWeapon` | BYTE | Whether it's a ranged weapon |
-| `WeaponSize` | BYTE | Size category of the weapon |
-
-### Combat Properties
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `DamageFlags` | DWORD | Damage type flags |
-| `NumDice` | BYTE | Number of damage dice |
-| `DieToRoll` | BYTE | Type of dice to roll |
-| `CriticalThreat` | BYTE | Critical threat range |
-| `CriticalHitMultiplier` | BYTE | Critical hit damage multiplier |
-| `MaxAttackRange` | FLOAT | Maximum attack range |
-| `PrefAttackDist` | FLOAT | Preferred attack distance |
-| `MinRange` | FLOAT | Minimum attack range |
-| `MaxRange` | FLOAT | Maximum attack range |
-
-### Usage Restrictions
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `RequiredFeat0` | INT | Required feat 1 |
-| `RequiredFeat1` | INT | Required feat 2 |
-| `RequiredFeat2` | INT | Required feat 3 |
-| `RequiredFeat3` | INT | Required feat 4 |
-| `RequiredFeat4` | INT | Required feat 5 |
-| `RequiredClass` | BYTE | Required character class |
-| `RequiredAlign` | BYTE | Required alignment |
-| `RequiredAlignGroup` | BYTE | Required alignment group |
-
-### Script References
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `OnEquip` | RESREF | Script to run when equipped |
-| `OnUnEquip` | RESREF | Script to run when unequipped |
-| `OnActivate` | RESREF | Script to run when activated |
-| `OnUserDefined` | RESREF | User-defined script |
-
-## Runtime Fields (Added During Gameplay)
-
-When a UTI item is instantiated in the game world or saved in a save game, additional fields are added:
-
-### Instance Identification
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `ObjectId` | DWORD | Unique object identifier in the game world |
-
-### Item State
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `Identified` | BYTE | Whether the item has been identified |
-| `Stolen` | BYTE | Whether the item was stolen |
-| `Plot` | BYTE | Whether the item is plot-critical |
-| `Dropable` | BYTE | Whether the item can be dropped |
-| `Pickpocketable` | BYTE | Whether the item can be pickpocketed |
-
-### Item Properties
-| Field Name | Type | Description |
-|------------|------|-------------|
+| Field | Type | Description |
+|-------|------|-------------|
+| `TemplateResRef` | ResRef | Name of this template, the same as the file name |
+| `BaseItem` | INT | Row in `baseitems.2da` |
+| `LocalizedName` | CExoLocString | Name of the item |
+| `Description` | CExoLocString | Description before the item is identified |
+| `DescIdentified` | CExoLocString | Description after the item is identified |
+| `Tag` | CExoString | Tag that scripts use to find the item |
+| `Charges` | BYTE | Number of charges |
+| `Cost` | DWORD | Cost |
+| `AddCost` | DWORD | Extra cost added to the calculated cost |
+| `Stolen` | BYTE | 1 if the item is stolen |
 | `StackSize` | WORD | Number of items in the stack |
-| `Charges` | BYTE | Current number of charges |
-| `MaxCharges` | BYTE | Maximum number of charges |
-| `Cost` | DWORD | Base cost of the item |
-| `AddCost` | DWORD | Additional cost modifiers |
+| `Plot` | BYTE | 1 if the item is a plot item |
+| `Identified` | BYTE | 1 if the item is identified. An item with no properties always counts as identified |
+| `PropertiesList` | List | Special properties (see [Item Properties](#item-properties)) |
+| `PaletteID` | BYTE | Group in the toolset's item list |
+| `Comment` | CExoString | Toolset comment |
 
-### Visual State
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `ModelVariation` | BYTE | Current model variation |
-| `TextureVariation` | BYTE | Current texture variation |
+### Appearance Fields
 
-### Upgrade System
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `Upgrades` | DWORD | Number of upgrades applied |
-| `UpgradeLevel` | BYTE | Current upgrade level |
-| `UpgradeSlot0` | INT | Upgrade in slot 0 |
-| `UpgradeSlot1` | INT | Upgrade in slot 1 |
-| `UpgradeSlot2` | INT | Upgrade in slot 2 |
-| `UpgradeSlot3` | INT | Upgrade in slot 3 |
-| `UpgradeSlot4` | INT | Upgrade in slot 4 |
-| `UpgradeSlot5` | INT | Upgrade in slot 5 |
+| Field | Type | Description |
+|-------|------|-------------|
+| `ModelVariation` | BYTE | Number of the model and icon to use |
+| `BodyVariation` | BYTE | Armour only. The games use the `bodyvar` column of `baseitems.2da` instead |
+| `TextureVar` | BYTE | Armour only. Number of the texture to use |
+| `ModelPart1` | BYTE | Used if `ModelVariation` is missing |
 
-### Localized Text
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `Description` | CExoLocString | Current description |
-| `DescIdentified` | CExoLocString | Identified description |
-| `LocalizedName` | CExoLocString | Current display name |
+### TSL Fields
 
-### Properties List
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `PropertiesList` | LIST | List of item properties (enchantments, etc.) |
+| Field | Type | Description |
+|-------|------|-------------|
+| `UpgradeLevel` | BYTE | Upgrade level of the item |
 
-### Position and Orientation
-| Field Name | Type | Description |
-|------------|------|-------------|
-| `XPosition` | FLOAT | X coordinate in world |
-| `YPosition` | FLOAT | Y coordinate in world |
-| `ZPosition` | FLOAT | Z coordinate in world |
-| `XOrientation` | FLOAT | X rotation in radians |
-| `YOrientation` | FLOAT | Y rotation in radians |
-| `ZOrientation` | FLOAT | Z rotation in radians |
+## Item Properties
 
-## Item Properties System
+Each struct in `PropertiesList` is one special property, such as a damage bonus or a feat.
 
-Items can have various properties that modify their behavior:
+| Field | Type | Description |
+|-------|------|-------------|
+| `PropertyName` | WORD | Kind of property: a row in [`itempropdef.2da`](../odyssey-engine/2da/itempropdef.md) |
+| `Subtype` | WORD | Row in the subtype table for this property, such as which ability or damage type |
+| `CostTable` | BYTE | Which cost table to use: a row in [`iprp_costtable.2da`](../odyssey-engine/2da/iprp_costtable.md) |
+| `CostValue` | WORD | Row in the cost table: the size of the bonus |
+| `Param1` | BYTE | Which parameter table to use: a row in [`iprp_paramtable.2da`](../odyssey-engine/2da/iprp_paramtable.md), or 255 for none |
+| `Param1Value` | BYTE | Row in the parameter table |
+| `ChanceAppear` | BYTE | 100 in the games' files |
+| `UpgradeType` | BYTE | Optional. The property only applies once this upgrade is installed |
 
-### Property Types
-- **Enchantment Bonuses**: Stat bonuses, damage bonuses, etc.
-- **Special Abilities**: Cast spell, disguise, etc.
-- **Restrictions**: Class restrictions, alignment restrictions
-- **Visual Effects**: Glow effects, particle effects
+The `subtyperesref` column of `itempropdef.2da` names the subtype table for each property.
 
-### Property Structure
-Each property in the `PropertiesList` contains:
-- **Property Name**: Type of property
-- **Sub Type**: Specific variant of the property
-- **Value**: Numerical value for the property
-- **Duration**: How long the property lasts
+## Items in Save Games
 
-## File Loading Process
+A [save game](sav.md) stores a full copy of each item, not a link to its template. The copy has the fields above, except for `TemplateResRef`, `PaletteID` and `Comment`, and adds these:
 
-1. **Template Loading**: Load the UTI template file
-2. **Base Item Resolution**: Resolve the `BaseItem` reference to [baseitems.2da](2da.md)
-3. **Property Initialization**: Initialize item properties from template
-4. **Runtime Field Addition**: Add runtime fields when instantiated
-5. **Model Loading**: Load 3D models and textures
-6. **Script Compilation**: Compile associated scripts
+| Field | Type | Description |
+|-------|------|-------------|
+| `ObjectId` | DWORD | ID of the object. Not present for items in the party's inventory |
+| `MaxCharges` | BYTE | Number of charges when full |
+| `Upgrades` | DWORD | Which upgrades are installed, one bit for each |
+| `Dropable` | BYTE | 1 if a creature drops the item when it dies |
+| `Pickpocketable` | BYTE | 1 if the item can be stolen |
+| `NonEquippable` | BYTE | 1 if the item can't be equipped |
+| `NewItem` | BYTE | 1 if the item is marked as new in the inventory |
+| `XPosition`, `YPosition`, `ZPosition` | FLOAT | Position in the area |
+| `XOrientation`, `YOrientation`, `ZOrientation` | FLOAT | Direction it faces |
 
-## Usage in Game
+TSL also uses `UpgradeSlot0` to `UpgradeSlot5` (INT) for the upgrade in each slot, with -1 for an empty slot.
 
-UTI files are used for:
+## Where Templates Are Used
 
-- **Weapons**: Swords, blasters, lightsabers, etc.
-- **Armor**: Clothing, armor pieces, robes
-- **Accessories**: Belts, gloves, boots, etc.
-- **Consumables**: Medpacs, stimulants, grenades
-- **Miscellaneous**: Keys, quest items, components
-- **Upgrade Components**: Weapon and armor upgrades
+Other files refer to a UTI by name:
 
-## Item Categories
+- `EquippedRes` in a creature's equipment list
+- `InventoryRes` in the inventory lists of creatures, placeables and merchants
 
-### Weapons
-- **Melee Weapons**: Swords, staffs, vibroblades
-- **Ranged Weapons**: Blasters, rifles, pistols
-- **Lightsabers**: Single, double, short lightsabers
-- **Thrown Weapons**: Grenades, thermal detonators
-
-### Armor
-- **Light Armor**: Clothing, light protective gear
-- **Medium Armor**: Combat suits, medium protection
-- **Heavy Armor**: Heavy combat armor, power armor
-- **Robes**: Jedi robes, Sith robes, special clothing
-
-### Accessories
-- **Belts**: Utility belts, weapon belts
-- **Gloves**: Combat gloves, utility gloves
-- **Boots**: Combat boots, utility boots
-- **Implants**: Cybernetic enhancements
+Scripts create items with `CreateItemOnObject`, using the name of the template.
 
 ## Technical Notes
 
-- **GFF Format**: UTI files use the standard GFF binary format
-- **Endianness**: All multi-byte values are stored in little-endian format
-- **String Encoding**: Text fields use UTF-8 encoding
-- **Resource References**: RESREF fields are 16-byte null-padded strings
-- **Localization**: CExoLocString fields support multiple languages
-- **Template Inheritance**: Items inherit properties from their base item type
-
-## Related File Formats
-
-- **[GFF](gff.md)** - Base format for UTI files
-- **[2DA](2da.md)** - [baseitems.2da](2da.md) defines base item properties
-- **[TLK](tlk.md)** - Localized strings for item names and descriptions
-- **[MDL](mdl.md)** - 3D models for equipped items
-- **[TPC](tpc.md)** - Textures for item models and icons
-- **[ERF](erf.md)** - Archive format that contains UTI files
-- **[KEY](key.md)** - Resource index that references UTI files
+- `LocalizedName` and both descriptions normally hold a reference into [`dialog.tlk`](tlk.md) and no text of their own.
+- A UTI has no script fields. To react to an item, use the module's scripts or a property that activates a script.
+- `Description` and `DescIdentified` can both be filled in even when the item is never unidentified. Set both to be safe.

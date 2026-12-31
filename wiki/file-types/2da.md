@@ -1,190 +1,87 @@
-# 2DA (2D Array) Format
+# 2DA (Two-Dimensional Array)
 
-The 2DA (2D Array) format is a binary file format used in *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) to store tabular data in a structured format. 2DA files serve as data tables containing game information such as item properties, creature statistics, spell effects, and other structured data that can be organized in rows and columns.
+A 2DA file is a table of text values with named columns and labelled rows. *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) use them for most of their rules and settings, such as base items, classes and appearances. See the [2DA reference](../odyssey-engine/2da/index.md) for the contents of each table.
 
-## Overview
-
-2DA files contain:
-- A header with file type and version information
-- Column headers defining the data structure
-- Row data with string values organized in a grid format
-- Support for empty cells and null values
-
-2DA files are used extensively throughout KotOR for storing game data that needs to be easily accessible and modifiable.
+The 2DA files in the games' archives are all in the binary `V2.b` layout described here. All values are little-endian.
 
 ## File Structure
 
-A 2DA file consists of several sections:
+The blocks follow each other with no padding, and there are no offsets to them, so a file has to be read from start to end.
 
-### Header (8 bytes)
+| Order | Block | Size |
+|-------|-------|------|
+| 1 | Signature: `2DA V2.b` and a newline (0x0A) | 9 bytes |
+| 2 | Column names | Varies |
+| 3 | Row count | 4 bytes |
+| 4 | Row labels | Varies |
+| 5 | Cell offsets | 2 bytes for each cell |
+| 6 | Cell data size | 2 bytes |
+| 7 | Cell data | Varies |
 
-| Offset | Size | Field Name | Description |
-|--------|------|------------|-------------|
-| 0x00   | 4    | fileType | File type identifier ("2DA ") |
-| 0x04   | 4    | fileVersion | Version string ("V2.0") |
+### Column Names
 
-### Column Headers Section
+Each name is followed by a tab (0x09), including the last one. A null byte (0x00) ends the block.
 
-Contains the column names separated by tab characters and terminated by a null character:
+### Row Labels
 
-- **Format**: `column1\tcolumn2\tcolumn3\0`
-- **Separator**: Tab character (0x09)
-- **Terminator**: Null character (0x00)
+Each label is followed by a tab. There is **no null byte** after the last label, so use the row count to know when to stop.
 
-### Row Count (4 bytes)
+Labels are usually the row number, but not always: 20 of the 209 tables in KotOR and 57 of the 424 in TSL have labels that don't match. When another file refers to a row, it means the position of the row, counting from 0.
 
-| Offset | Size | Field Name | Description |
-|--------|------|------------|-------------|
-| 0x00   | 4    | rowCount | Number of data rows |
+### Cell Offsets
 
-### Row Index Section
+One 16-bit offset for each cell, row by row (`rows × columns` in total). Each is a byte offset from the start of the cell data. Cells with the same value can share an offset.
 
-Contains row labels separated by tab characters:
+### Cell Data
 
-- **Format**: `row1\trow2\trow3\0`
-- **Separator**: Tab character (0x09)
-- **Terminator**: Null character (0x00)
+Null-terminated strings. The size before this block is its length in bytes. Both this size and the cell offsets are 16-bit, so the cell data can't be larger than 65,535 bytes. Reusing the offset of a value that already exists keeps large tables under that limit.
 
-### Data Offset Table
+An empty cell is stored as an empty string. Tools and this wiki show empty cells as `****`, which is how the text version of the format writes them.
 
-Contains 16-bit offsets for each cell's data:
+## Example
 
-| Field Name | Type | Description |
-|------------|------|-------------|
-| offsets | UInt16[] | Array of offsets to cell data (rowCount × columnCount entries) |
+```python
+import struct
 
-### Data Size (2 bytes)
 
-| Field Name | Type | Description |
-|------------|------|-------------|
-| dataSize | UInt16 | Total size of string data section |
+def read_2da(data):
+    if data[:9] != b"2DA V2.b\n":
+        raise ValueError("not a binary 2DA")
+    end = data.index(b"\0", 9)
+    columns = data[9:end].decode("cp1252").split("\t")[:-1]
+    pos = end + 1
+    (rows,) = struct.unpack_from("<I", data, pos)
+    pos += 4
+    labels = []
+    for _ in range(rows):
+        end = data.index(b"\t", pos)
+        labels.append(data[pos:end].decode("cp1252"))
+        pos = end + 1
+    cells = rows * len(columns)
+    offsets = struct.unpack_from(f"<{cells}H", data, pos)
+    pos += cells * 2 + 2
+    values = [data[pos + o:data.index(b"\0", pos + o)].decode("cp1252")
+              for o in offsets]
+    width = len(columns)
+    table = [values[i * width:(i + 1) * width] for i in range(rows)]
+    return columns, labels, table
+```
 
-### String Data Section
+## Common Tables
 
-Contains the actual cell values as null-terminated strings:
+| Table | Contents |
+|-------|----------|
+| [`appearance`](../odyssey-engine/2da/appearance.md) | Creature appearances |
+| [`baseitems`](../odyssey-engine/2da/baseitems.md) | Item types |
+| [`classes`](../odyssey-engine/2da/classes.md) | Character classes |
+| [`feat`](../odyssey-engine/2da/feats.md) | Feats |
+| [`itempropdef`](../odyssey-engine/2da/itempropdef.md) | Item properties |
+| [`placeables`](../odyssey-engine/2da/placeables.md) | Placeable appearances |
+| [`skills`](../odyssey-engine/2da/skills.md) | Skills |
+| [`spells`](../odyssey-engine/2da/spells.md) | Force powers and other special abilities |
 
-- **Format**: `value1\0value2\0value3\0`
-- **Terminator**: Null character (0x00) for each value
-- **Empty Cells**: Represented as "****" when cell is empty
+## Modding Notes
 
-## File Loading Process
-
-1. **Header Parsing**: Read and validate the 2DA file header
-2. **Column Loading**: Parse column headers separated by tabs
-3. **Row Count Reading**: Read the number of data rows
-4. **Row Index Loading**: Parse row labels separated by tabs
-5. **Offset Table Loading**: Read data offsets for each cell
-6. **Data Size Reading**: Read the total size of string data
-7. **Cell Data Loading**: Read actual cell values using offsets
-
-## Common 2DA Files
-
-Some commonly used 2DA files in KotOR:
-
-### Item Data
-- `baseitems.2da` - Base item properties
-- `itempropdef.2da` - Item property definitions
-- `itemprops.2da` - Item property data
-
-### Creature Data
-- `appearance.2da` - Creature appearance data
-- `creatures.2da` - Creature statistics
-- `classes.2da` - Character class data
-
-### Spell Data
-- `spells.2da` - Spell definitions
-- `spellcosts.2da` - Spell cost data
-- `spellicons.2da` - Spell icon references
-
-### Game Systems
-- `feats.2da` - Feat definitions
-- `skills.2da` - Skill data
-- `factions.2da` - Faction information
-
-## Technical Notes
-
-- All multi-byte values are stored in little-endian format
-- String data is stored as null-terminated character arrays
-- Empty cells are represented as "****" in the data
-- Row and column counts are calculated during parsing
-- Data offsets are relative to the start of the string data section
-- Tab characters (0x09) are used as separators
-- Null characters (0x00) are used as terminators
-
-## Usage in Game
-
-2DA files are used for:
-
-- **Item Properties**: Defining weapon damage, armor values, and item effects
-- **Character Data**: Storing class abilities, skill bonuses, and progression
-- **Creature Statistics**: Defining NPC stats, abilities, and behavior
-- **Spell Systems**: Storing spell effects, costs, and requirements
-- **Game Balance**: Configuring damage values, experience rewards, and difficulty
-- **UI Data**: Providing information for tooltips and interface displays
-
-## Relationship to Other Formats
-
-2DA files work with several other file formats:
-
-### GFF Files
-- Many GFF files reference 2DA data for properties
-- 2DA provides lookup tables for GFF field values
-- Data integration: GFF → 2DA → Display values
-
-### TLK Files
-- 2DA files can contain string references
-- String references point to TLK entries for localization
-- Localized content: 2DA → TLK → Localized text
-
-### Resource System
-- 2DA files are loaded through the [KEY](key.md) and [BIF](bif.md) system
-- Resource type: 0x000F (.2da)
-- Access: ResourceLoader → 2DA Object
-
-## Usage in Modding
-
-2DA files are essential for:
-
-- **Game Balance**: Modifying damage values, costs, and statistics
-- **Content Creation**: Adding new items, spells, and creatures
-- **Data Analysis**: Understanding game mechanics and values
-- **Localization**: Updating text references and descriptions
-- **Debugging**: Investigating game behavior and values
-
-## File Naming Convention
-
-2DA files typically follow these naming patterns:
-- `{system}.2da` - System-specific data (e.g., `spells.2da`)
-- `{type}def.2da` - Definition files (e.g., `itempropdef.2da`)
-- `{type}s.2da` - Plural data files (e.g., `feats.2da`)
-
-## Data Types
-
-2DA files store various types of data:
-
-### Numeric Values
-- Integers for statistics and counts
-- Floating-point numbers for percentages and rates
-- Boolean values (0/1) for flags and toggles
-
-### String References
-- Resource references to other game files
-- TLK string references for localized text
-- File paths and resource names
-
-### Enumerated Values
-- Predefined constants and options
-- Status flags and state indicators
-- Category classifications
-
-## File Size Calculation
-
-2DA file size can be calculated as:
-- Header: 8 bytes
-- Column headers: Variable length
-- Row count: 4 bytes
-- Row indexes: Variable length
-- Data offsets: `rowCount × columnCount × 2` bytes
-- Data size: 2 bytes
-- String data: Sum of all string lengths + null terminators
-- Total: Sum of all sections
+- Other files refer to rows by position. Add new rows at the end, and don't delete or reorder rows.
+- A 2DA in the `Override` folder replaces the whole table. Two mods that each ship their own copy of a table will conflict, which is why installers such as TSLPatcher edit the table instead.
+- Many columns hold string references into [`dialog.tlk`](tlk.md) or resource names rather than text.

@@ -23,11 +23,11 @@ This 2DA file is available in KotOR II only.
 
 ### KotOR II
 - **Rows**: 1
-- **Columns**: 2
+- **Columns**: 1
 
 ## Data Tables
 
-- [KotOR II Data](packeqexdrd1-k2.md) - Complete packeqexdrd1 data for KotOR II (1 rows, 2 columns)
+- [KotOR II Data](packeqexdrd1-k2.md) - Complete packeqexdrd1 data for KotOR II (1 rows, 1 column)
 
 ## Usage in Game
 
@@ -41,7 +41,7 @@ The `packeqexdrd1.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -61,4 +61,3 @@ The `packeqexdrd1.2da` file integrates with:
 - **Data Files**: packeqexdrd1-k1.md, packeqexdrd1-k2.md
 - **Game Files**: packeqexdrd1.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

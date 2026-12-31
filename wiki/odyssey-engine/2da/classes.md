@@ -66,7 +66,7 @@ The classes.2da file is a 2D array where:
 ### Challenge Rating (K1 Only)
 | Column | Type | Description |
 |--------|------|-------------|
-| `effcrlvl01-20` | Integer | Effective challenge rating per level |
+| `effcrlvl01` to `effcrlvl20` | Integer | Effective challenge rating per level |
 
 ### Armor Class
 | Column | Type | Description |
@@ -75,73 +75,65 @@ The classes.2da file is a 2D array where:
 
 ## KotOR I Classes
 
-### Core Classes
-| ID | Class | Hit Die | Attack Table | Primary Ability | Spellcaster | Description |
-|----|-------|---------|--------------|-----------------|-------------|-------------|
-| 0 | Soldier | d10 | CLS_ATK_1 | STR | No | Heavy armor specialist, best combat progression |
-| 1 | Scout | d8 | CLS_ATK_2 | DEX | No | Light armor specialist, good skills |
-| 2 | Scoundrel | d6 | CLS_ATK_2 | DEX | No | Light armor specialist, best skills |
-| 3 | Jedi Guardian | d10 | CLS_ATK_1 | STR | Yes | Heavy armor Jedi, combat focused |
-| 4 | Jedi Consular | d6 | CLS_ATK_2 | WIS | Yes | Light armor Jedi, Force focused |
-| 5 | Jedi Sentinel | d8 | CLS_ATK_2 | WIS | Yes | Medium armor Jedi, balanced |
-
-### Droid Classes
-| ID | Class | Hit Die | Attack Table | Primary Ability | Spellcaster | Description |
-|----|-------|---------|--------------|-----------------|-------------|-------------|
-| 6 | Combat Droid | d12 | CLS_ATK_1 | CON | No | Heavy armor droid, combat focused |
-| 7 | Expert Droid | d8 | CLS_ATK_2 | DEX | No | Light armor droid, skill focused |
-
-### Special Classes
-| ID | Class | Hit Die | Attack Table | Primary Ability | Spellcaster | Description |
-|----|-------|---------|--------------|-----------------|-------------|-------------|
-| 8 | Minion | d10 | CLS_ATK_1 | STR | No | Generic NPC class |
+| ID | Class | Hit Die | Force Die | Skill Points | Primary Ability | Attack Table | Force User |
+|----|-------|---------|-----------|--------------|-----------------|--------------|------------|
+| 0 | Soldier | d10 | — | 2 | STR | CLS_ATK_1 | No |
+| 1 | Scout | d8 | — | 6 | DEX | CLS_ATK_2 | No |
+| 2 | Scoundrel | d6 | — | 8 | DEX | CLS_ATK_2 | No |
+| 3 | Jedi Guardian | d10 | 4 | 2 | STR | CLS_ATK_1 | Yes |
+| 4 | Jedi Consular | d6 | 8 | 2 | WIS | CLS_ATK_2 | Yes |
+| 5 | Jedi Sentinel | d8 | 6 | 4 | WIS | CLS_ATK_2 | Yes |
+| 6 | Combat Droid | d12 | — | 2 | CON | CLS_ATK_1 | No |
+| 7 | Expert Droid | d8 | — | 4 | DEX | CLS_ATK_2 | No |
+| 8 | Minion | d10 | — | 2 | STR | CLS_ATK_1 | No |
 
 ## KotOR II Classes
 
-### Core Classes (Same as K1)
-- Soldier, Scout, Scoundrel
-- Jedi Guardian, Jedi Consular, Jedi Sentinel
-- Combat Droid, Expert Droid, Minion
+| ID | Class | Hit Die | Force Die | Skill Points | Primary Ability | Attack Table | Force User |
+|----|-------|---------|-----------|--------------|-----------------|--------------|------------|
+| 0 | Soldier | d10 | — | 1 | CON | CLS_ATK_1 | No |
+| 1 | Scout | d8 | — | 3 | DEX | CLS_ATK_1 | No |
+| 2 | Scoundrel | d6 | — | 4 | DEX | CLS_ATK_1 | No |
+| 3 | Jedi Guardian | d10 | 4 | 1 | STR | CLS_ATK_1 | Yes |
+| 4 | Jedi Consular | d6 | 8 | 2 | WIS | CLS_ATK_1 | Yes |
+| 5 | Jedi Sentinel | d8 | 6 | 3 | DEX | CLS_ATK_1 | Yes |
+| 6 | Combat Droid | d12 | — | 1 | CON | CLS_ATK_1 | No |
+| 7 | Expert Droid | d8 | — | 1 | DEX | CLS_ATK_1 | No |
+| 8 | Minion | d10 | — | 1 | STR | CLS_ATK_1 | No |
+| 9 | Tech Specialist | d6 | — | 4 | DEX | CLS_ATK_1 | No |
+| 10 | Bounty Hunter (cut from the game) | d10 | — | 1 | STR | CLS_ATK_1 | No |
+| 11 | Jedi Weapon Master | d10 | 6 | 1 | STR | CLS_ATK_1 | Yes |
+| 12 | Jedi Master | d6 | 10 | 2 | WIS | CLS_ATK_1 | Yes |
+| 13 | Jedi Watchman | d8 | 8 | 3 | DEX | CLS_ATK_1 | Yes |
+| 14 | Sith Marauder | d10 | 6 | 1 | STR | CLS_ATK_1 | Yes |
+| 15 | Sith Lord | d6 | 10 | 2 | WIS | CLS_ATK_1 | Yes |
+| 16 | Sith Assassin | d8 | 8 | 3 | DEX | CLS_ATK_1 | Yes |
 
-### New Sith Classes
-| ID | Class | Hit Die | Attack Table | Primary Ability | Spellcaster | Description |
-|----|-------|---------|--------------|-----------------|-------------|-------------|
-| 9 | Sith Assassin | d8 | CLS_ATK_1 | DEX | No | Light armor Sith, stealth focused |
-| 10 | Sith Lord | d6 | CLS_ATK_1 | WIS | Yes | Medium armor Sith, Force focused |
-| 11 | Sith Marauder | d10 | CLS_ATK_1 | STR | No | Heavy armor Sith, combat focused |
+Every class in KotOR II uses the `CLS_ATK_1` attack table. The skill points are lower than in the first game: a Scoundrel has 4 instead of 8, for example.
 
-### New Jedi Prestige Classes
-| ID | Class | Hit Die | Attack Table | Primary Ability | Spellcaster | Description |
-|----|-------|---------|--------------|-----------------|-------------|-------------|
-| 12 | Jedi Watchman | d8 | CLS_ATK_1 | DEX | Yes | Light armor Jedi, stealth focused |
-| 13 | Jedi Master | d6 | CLS_ATK_1 | WIS | Yes | Medium armor Jedi, Force focused |
-| 14 | Jedi Weapon Master | d10 | CLS_ATK_1 | STR | Yes | Heavy armor Jedi, combat focused |
+## Class Codes
 
-### New Specialized Classes
-| ID | Class | Hit Die | Attack Table | Primary Ability | Spellcaster | Description |
-|----|-------|---------|--------------|-----------------|-------------|-------------|
-| 15 | Tech Specialist | d6 | CLS_ATK_1 | INT | No | Light armor class, technology focused |
+Other tables use short codes for the classes, in columns such as `scd_list` in [`feat.2da`](feats.md) and `scd_class` in [`skills.2da`](skills.md). The `featstable` and `skillstable` columns link a class to its code.
 
-## Class Progression Patterns
+| Code | Class |
+|------|-------|
+| `sol` | Soldier |
+| `sct` | Scout |
+| `scd` | Scoundrel |
+| `jgd` | Jedi Guardian |
+| `jcn` | Jedi Consular |
+| `jsn` | Jedi Sentinel |
+| `drc` | Combat Droid |
+| `drx` | Expert Droid |
+| `tec` | Tech Specialist |
+| `jwm` | Jedi Weapon Master |
+| `jma` | Jedi Master |
+| `jwa` | Jedi Watchman |
+| `sma` | Sith Marauder |
+| `sld` | Sith Lord |
+| `sas` | Sith Assassin |
 
-### Hit Die Progression
-- **d12**: Combat Droid (highest HP)
-- **d10**: Soldier, Jedi Guardian, Sith Marauder, Jedi Weapon Master
-- **d8**: Scout, Jedi Sentinel, Expert Droid, Sith Assassin, Jedi Watchman
-- **d6**: Scoundrel, Jedi Consular, Sith Lord, Jedi Master, Tech Specialist
-
-### Attack Bonus Tables
-- **CLS_ATK_1**: Best attack progression (Soldier, Jedi Guardian, etc.)
-- **CLS_ATK_2**: Moderate attack progression (Scout, Scoundrel, etc.)
-- **CLS_ATK_3**: Poor attack progression (rarely used)
-
-### Skill Point Progression
-- **8 points**: Scoundrel (best skills)
-- **6 points**: Scout
-- **4 points**: Scoundrel (K2), Jedi Sentinel (K2)
-- **3 points**: Scout (K2), Jedi Sentinel (K2)
-- **2 points**: Jedi Consular, Jedi Sentinel
-- **1 point**: Soldier, Jedi Guardian, Droids, Sith classes, Tech Specialist
+`sct` is the **Scout** and `scd` is the **Scoundrel**.
 
 ## Usage in Game
 

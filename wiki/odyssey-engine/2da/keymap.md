@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 79
-- **Columns**: 23
+- **Columns**: 22
 
 ### KotOR II
 - **Rows**: 81
-- **Columns**: 24
+- **Columns**: 23
 
 ## Data Tables
 
-- [KotOR I Data](keymap-k1.md) - Complete keymap data for KotOR I (79 rows, 23 columns)
-- [KotOR II Data](keymap-k2.md) - Complete keymap data for KotOR II (81 rows, 24 columns)
+- [KotOR I Data](keymap-k1.md) - Complete keymap data for KotOR I (79 rows, 22 columns)
+- [KotOR II Data](keymap-k2.md) - Complete keymap data for KotOR II (81 rows, 23 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `keymap.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `keymap.2da` file integrates with:
 - **Data Files**: keymap-k1.md, keymap-k2.md
 - **Game Files**: keymap.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

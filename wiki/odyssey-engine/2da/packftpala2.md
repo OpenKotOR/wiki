@@ -23,11 +23,11 @@ This 2DA file is available in KotOR II only.
 
 ### KotOR II
 - **Rows**: 177
-- **Columns**: 3
+- **Columns**: 2
 
 ## Data Tables
 
-- [KotOR II Data](packftpala2-k2.md) - Complete packftpala2 data for KotOR II (177 rows, 3 columns)
+- [KotOR II Data](packftpala2-k2.md) - Complete packftpala2 data for KotOR II (177 rows, 2 columns)
 
 ## Usage in Game
 
@@ -41,7 +41,7 @@ The `packftpala2.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -61,4 +61,3 @@ The `packftpala2.2da` file integrates with:
 - **Data Files**: packftpala2-k1.md, packftpala2-k2.md
 - **Game Files**: packftpala2.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

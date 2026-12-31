@@ -1,229 +1,166 @@
-# TXI (Texture Information) File Format
+# TXI (Texture Information)
 
-The TXI (Texture Information) file format is a text-based configuration format used in *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) to provide additional rendering parameters for texture files. TXI files accompany TPC texture files and contain metadata about how textures should be rendered, including blending modes, animation settings, and special effects.
+TXI is a list of text commands that tells *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) how to draw a texture: how to blend it, whether it is animated, which bump map or environment map goes with it, and so on.
+
+The text is usually at the end of a [TPC](tpc.md) texture. It can also be a separate `.txi` file with the same name as a TGA texture. KotOR uses separate files for its lightmaps.
 
 ## File Structure
 
-TXI files are plain text files that use a simple key-value format. Each line contains a command followed by one or more parameters separated by spaces.
+A TXI is plain text with one command per line. A command is a name followed by its values, separated by spaces.
 
-```
-command parameter1 parameter2 ...
-```
-
-## Basic Properties
-
-### Texture Type
-| Command | Value | Description |
-|---------|-------|-------------|
-| `isbumpmap` | 0/1 | Whether this is a bump map texture |
-| `islightmap` | - | Marks texture as a light map |
-| `cube` | - | Marks texture as an environment map (cubemap) |
-
-### Compression and Quality
-| Command | Value | Description |
-|---------|-------|-------------|
-| `compresstexture` | 0/1 | Whether the texture should be compressed |
-| `mipmap` | 0/1 | Enable/disable mipmap generation |
-| `downsamplemin` | number | Minimum downsample level |
-| `downsamplemax` | number | Maximum downsample level |
-| `decal` | 0/1 | Whether this is a decal texture |
-
-### Texture Dimensions
-| Command | Value | Description |
-|---------|-------|-------------|
-| `defaultwidth` | number | Default texture width |
-| `defaultheight` | number | Default texture height |
-| `filter` | number | Texture filtering mode |
-
-## Blending Modes
-
-The `blending` command controls how the texture is blended with other surfaces:
-
-| Value | Description | Use Case |
-|-------|-------------|----------|
-| `punchthrough` | Alpha test blending | Transparent textures with hard edges |
-| `additive` | Additive blending | Glowing effects, lights, fire |
-
-**Example:**
-```
+```text
+mipmap 0
 blending additive
 ```
 
-## Texture Types
+Leave out any command you don't need. An option that isn't given has its default value.
 
-TXI supports several texture types for different rendering purposes:
+The tables below list the commands found in the games' own textures, along with the values used there. The games may support others.
 
-| Type | Command | Description |
-|------|---------|-------------|
-| `DIFFUSE` | (default) | Standard surface texture |
-| `BUMPMAP` | `isbumpmap 1` | Height map for surface detail |
-| `NORMALMAP` | `isbumpmap 1` | Normal map for surface lighting |
-| `ENVMAP` | `cube` | Environment reflection map |
-| `LIGHTMAP` | `islightmap` | Pre-calculated lighting information |
+## Commands
 
-## Bump Mapping
+### General
 
-Bump mapping properties control surface detail rendering:
+| Command | Values used | Description |
+|---------|-------------|-------------|
+| `mipmap` | 0 | Turns mipmaps off |
+| `downsamplemin` | 0 | Minimum amount to shrink the texture on low quality settings |
+| `downsamplemax` | 0 | Maximum amount to shrink the texture on low quality settings |
+| `compresstexture` | 0 | Turns texture compression off |
+| `filter` | 0 | Turns texture filtering off |
+| `clamp` | 3 | Stops the texture from repeating. 3 covers both directions |
+| `decal` | 0, 1 | The texture is a decal |
+| `blending` | `additive`, `punchthrough`, `default` | How the texture is blended with what is behind it |
+| `defaultwidth` | 16, 32 | Default texture width |
+| `defaultheight` | 14, 16, 32 | Default texture height |
+| `xbox_downsample` | 32 to 512 | Left over from the Xbox version of TSL |
 
-| Command | Value | Description |
-|---------|-------|-------------|
-| `bumpmapscaling` | float | Scaling factor for bump map intensity |
-| `bumpmaptexture` | filename | Reference to bump map texture file |
-| `bumpyshinytexture` | filename | Reference to environment map texture |
+`blending additive` suits glows, lights and fire. `blending punchthrough` suits textures with hard-edged holes, such as grates and leaves.
 
-**Example:**
+### Lighting and Reflections
+
+| Command | Values used | Description |
+|---------|-------------|-------------|
+| `islightmap` | 1 | The texture is a lightmap |
+| `cube` | 1 | The texture is a [cube map](tpc.md#cube-maps) |
+| `envmaptexture` | Texture name | The environment map to reflect on this texture |
+
+`envmaptexture` is one of the most common commands. For example, `envmaptexture CM_Baremetal` gives a surface a metal shine. The texture's alpha channel controls how strong the reflection is.
+
+### Bump Maps
+
+These commands go on the main texture:
+
+| Command | Values used | Description |
+|---------|-------------|-------------|
+| `bumpmaptexture` | Texture name | The bump map for this texture |
+| `bumpyshinytexture` | Texture name | The environment map to use together with the bump map |
+
+These commands go on the bump map:
+
+| Command | Values used | Description |
+|---------|-------------|-------------|
+| `isbumpmap` | 1 | The texture is a bump map |
+| `isdiffusebumpmap` | 1 | The bump map affects diffuse light |
+| `isspecularbumpmap` | 0, 1 | The bump map affects specular light |
+| `bumpmapscaling` | 0.125 to 10 | Strength of the bump map |
+| `specularcolor` | Three numbers | Colour of the specular light |
+
+### Animation
+
+`proceduretype` sets the kind of animation:
+
+| Value | Description |
+|-------|-------------|
+| `cycle` | Plays a grid of frames in a loop |
+| `water` | Animated water surface |
+| `arturo` | Generated moving pattern, used for energy effects |
+| `random` | Random noise |
+| `ringtexdistort` | Ring-shaped distortion |
+| `dirty`, `dirty2`, `dirty3` | TSL only |
+
+| Command | Used with | Description |
+|---------|-----------|-------------|
+| `numx` | `cycle` | Number of frames across |
+| `numy` | `cycle` | Number of frames down |
+| `fps` | `cycle` | Frames per second |
+| `wateralpha` | Water textures | How opaque the water is, from 0 to 1 |
+| `waterwidth`, `waterheight` | `water` | Size of the generated water texture |
+| `arturowidth`, `arturoheight` | `arturo` | Size of the generated texture |
+| `speed` | Generated textures | Speed of the effect |
+| `distort`, `distortionamplitude` | Generated textures | Amount of distortion |
+| `channelscale`, `channeltranslate` | Generated textures | A count, followed by one value per line |
+
+Compressed `cycle` textures store their frames in a special way. See [Animated Textures](tpc.md#animated-textures).
+
+### Fonts
+
+Font textures use these commands to say where each character is. Sizes are **pixels divided by 100**: a 256-pixel wide texture has `texturewidth 2.56`, and a font 16 pixels high has `fontheight 0.16`.
+
+| Command | Description |
+|---------|-------------|
+| `numchars` | Number of characters |
+| `fontheight` | Height of the font |
+| `baselineheight` | Height of the baseline |
+| `texturewidth` | Width of the texture |
+| `spacingr` | Extra space to the right of each character |
+| `spacingb` | Extra space below each line |
+| `caretindent` | Position of the text cursor |
+| `upperleftcoords` | Number of characters, followed by the upper-left corner of each |
+| `lowerrightcoords` | Number of characters, followed by the lower-right corner of each |
+
+Each corner is on its own line as three numbers: the horizontal and vertical position on the texture, from 0 to 1, and a third value of 0.
+
+```text
+numchars 256
+fontheight 0.160000
+baselineheight 0.150000
+texturewidth 2.560000
+upperleftcoords 256
+0.000000 1.000000 0
 ```
-bumpmapscaling 0.5
-bumpmaptexture texture_bump
+
+## Examples
+
+### Shiny Surface
+
+```text
+envmaptexture CM_Baremetal
 ```
 
-## Water Effects
+### Animated Texture
 
-Water-specific properties for animated water surfaces:
-
-| Command | Value | Description |
-|---------|-------|-------------|
-| `wateralpha` | float | Alpha transparency for water surfaces |
-
-## Animation System
-
-TXI supports texture animation through procedural types:
-
-### Procedure Types
-
-| Command | Value | Description |
-|---------|-------|-------------|
-| `proceduretype` | `cycle` | Cyclic animation (loops continuously) |
-| `proceduretype` | `water` | Water animation effect |
-| `proceduretype` | `random` | Random frame selection |
-| `proceduretype` | `ringtexdistort` | Ring distortion effect |
-
-### Animation Parameters
-
-| Command | Value | Description |
-|---------|-------|-------------|
-| `numx` | number | Number of frames horizontally |
-| `numy` | number | Number of frames vertically |
-| `fps` | number | Frames per second for animation |
-
-**Example:**
-```
+```text
 proceduretype cycle
 numx 4
 numy 4
-fps 8
-```
-
-## Font Textures
-
-For font textures, TXI provides character mapping information:
-
-| Command | Value | Description |
-|---------|-------|-------------|
-| `numchars` | number | Total number of characters in the font |
-| `fontheight` | float | Height of the font in pixels |
-| `baselineheight` | float | Baseline height for text alignment |
-| `texturewidth` | float | Width of the texture |
-| `spacingr` | float | Right spacing between characters |
-| `spacingb` | float | Bottom spacing between characters |
-| `caretindent` | float | Caret indentation for text input |
-
-### Character Coordinates
-
-Font textures require coordinate mapping for each character:
-
-| Command | Format | Description |
-|---------|--------|-------------|
-| `upperleftcoords` | `count` followed by `x y z` per line | Upper-left coordinates for each character |
-| `lowerrightcoords` | `count` followed by `x y z` per line | Lower-right coordinates for each character |
-
-**Example:**
-```
-numchars 3
-fontheight 16.0
-upperleftcoords 3
-0.0 0.0 0.0
-0.1 0.0 0.0
-0.2 0.0 0.0
-lowerrightcoords 3
-0.1 1.0 0.0
-0.2 1.0 0.0
-0.3 1.0 0.0
-```
-
-## File Loading Process
-
-1. **Text Parsing**: Read the TXI file as plain text
-2. **Line Processing**: Split into lines and parse each command
-3. **Parameter Extraction**: Extract values based on command type
-4. **Coordinate Parsing**: Handle multi-line coordinate data
-5. **Property Assignment**: Set corresponding object properties
-
-## Usage in Game
-
-TXI files are used for:
-
-- **Surface Textures**: Standard diffuse textures with basic properties
-- **Bump Maps**: Height and normal maps for surface detail
-- **Environment Maps**: Cubemaps for reflections
-- **Light Maps**: Pre-calculated lighting information
-- **Animated Textures**: Fire, water, energy effects
-- **Font Textures**: Character mapping for UI text
-- **Special Effects**: Glowing, transparent, and decal textures
-
-## Common TXI Examples
-
-### Basic Diffuse Texture
-```
-compresstexture 1
-mipmap 1
-```
-
-### Animated Fire Texture
-```
-proceduretype cycle
-numx 4
-numy 4
-fps 12
+fps 16
 blending additive
 ```
 
-### Bump Mapped Surface
+### Bump Map
+
+On the main texture:
+
+```text
+bumpmaptexture my_bump
+bumpyshinytexture CM_Baremetal
 ```
+
+On `my_bump`:
+
+```text
 isbumpmap 1
-bumpmapscaling 0.8
-bumpmaptexture surface_bump
-```
-
-### Water Surface
-```
-proceduretype water
-wateralpha 0.7
-```
-
-### Font Texture
-```
-numchars 26
-fontheight 16.0
-baselineheight 12.0
-texturewidth 256.0
-spacingr 1.0
-spacingb 2.0
+bumpmapscaling 1
 ```
 
 ## Technical Notes
 
-- **Case Sensitivity**: All commands are case-insensitive
-- **Whitespace**: Multiple spaces are treated as single separators
-- **Comments**: TXI files do not support comment syntax
-- **Default Values**: Unspecified properties use sensible defaults
-- **File Encoding**: TXI files use UTF-8 encoding
-- **Line Endings**: Supports both Windows (CRLF) and Unix (LF) line endings
+- The games' own files mix upper and lower case in command names.
+- Unknown or misspelled commands have no effect. A few of the games' textures contain typing mistakes such as `compresstexure` and `blending addititive`.
+- A TXI has no comment syntax.
 
-## Related File Formats
+## Related Formats
 
-- **[TPC](tpc.md)** - Texture Pack Container files that TXI files accompany
-- **[TGA](tga.md)** - Alternative texture format that can use TXI files
-- **[DDS](dds.md)** - DirectDraw Surface format (similar to TPC)
-- **[ERF](erf.md)** - Archive format that contains TXI files
-- **[KEY](key.md)** - Resource index that references TXI files
+- [TPC](tpc.md): the texture format that contains TXI text
+- [ERF](erf.md): the archive format of the texture packs

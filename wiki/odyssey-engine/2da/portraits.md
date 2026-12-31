@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 41
-- **Columns**: 15
+- **Columns**: 14
 
 ### KotOR II
 - **Rows**: 63
-- **Columns**: 15
+- **Columns**: 14
 
 ## Data Tables
 
-- [KotOR I Data](portraits-k1.md) - Complete portraits data for KotOR I (41 rows, 15 columns)
-- [KotOR II Data](portraits-k2.md) - Complete portraits data for KotOR II (63 rows, 15 columns)
+- [KotOR I Data](portraits-k1.md) - Complete portraits data for KotOR I (41 rows, 14 columns)
+- [KotOR II Data](portraits-k2.md) - Complete portraits data for KotOR II (63 rows, 14 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `portraits.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `portraits.2da` file integrates with:
 - **Data Files**: portraits-k1.md, portraits-k2.md
 - **Game Files**: portraits.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

@@ -18,6 +18,7 @@ The spells.2da file is a 2D array where:
 | `name` | TLK ID | Display name (references TLK file) |
 | `spelldesc` | TLK ID | Spell description text |
 | `iconresref` | String | Icon resource reference |
+| `impactscript` | String | Script to run when the power takes effect |
 
 ### Spell Properties
 | Column | Type | Description |
@@ -102,43 +103,6 @@ The spells.2da file is a 2D array where:
 |--------|------|-------------|
 | `formmask` | Integer | Form restriction mask |
 
-## Force Power Categories
-
-### Alter Powers (0x1101)
-- **Force Jump**: Enhanced jumping ability
-- **Force Speed**: Enhanced movement speed
-- **Force Valor**: Ability score enhancement
-- **Force Armor**: Protective Force barrier
-- **Force Shield**: Defensive Force barrier
-
-### Control Powers (0x1808)
-- **Force Push**: Force push ability
-- **Force Pull**: Force pull ability
-- **Force Wave**: Area Force push
-- **Force Whirlwind**: Area Force pull
-- **Force Stun**: Stunning Force power
-
-### Sense Powers (0x1011)
-- **Force Sight**: Enhanced perception
-- **Force Sense**: Force detection ability
-- **Force Precognition**: Future sight ability
-- **Force Telepathy**: Mind reading ability
-- **Force Camouflage**: Stealth Force power
-
-### Dark Side Powers
-- **Force Lightning**: Dark side lightning attack
-- **Force Choke**: Dark side choke attack
-- **Force Storm**: Area Force lightning
-- **Force Drain**: Life-draining Force power
-- **Force Plague**: Disease-causing Force power
-
-### Light Side Powers
-- **Force Heal**: Healing Force power
-- **Force Cure**: Disease curing Force power
-- **Force Valor**: Ability score enhancement
-- **Force Aura**: Aura of Force power
-- **Force Resistance**: Force power resistance
-
 ## Usage in Game
 
 The spells.2da file is used to:
@@ -152,8 +116,8 @@ The spells.2da file is used to:
 
 ## Data Tables
 
-- [KotOR I Spells Data](spells-k1.md) - Key Force powers for K1 with 3 Jedi classes
-- [KotOR II Spells Data](spells-k2.md) - Key Force powers for K2 with 9 Force-using classes including new Sith and prestige classes
+- [KotOR I Spells Data](spells-k1.md) (132 rows)
+- [KotOR II Spells Data](spells-k2.md) (282 rows)
 
 ## Technical Notes
 

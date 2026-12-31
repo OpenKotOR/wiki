@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 20
-- **Columns**: 5
+- **Columns**: 4
 
 ### KotOR II
 - **Rows**: 50
-- **Columns**: 11
+- **Columns**: 10
 
 ## Data Tables
 
-- [KotOR I Data](classpowergain-k1.md) - Complete classpowergain data for KotOR I (20 rows, 5 columns)
-- [KotOR II Data](classpowergain-k2.md) - Complete classpowergain data for KotOR II (50 rows, 11 columns)
+- [KotOR I Data](classpowergain-k1.md) - Complete classpowergain data for KotOR I (20 rows, 4 columns)
+- [KotOR II Data](classpowergain-k2.md) - Complete classpowergain data for KotOR II (50 rows, 10 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `classpowergain.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `classpowergain.2da` file integrates with:
 - **Data Files**: classpowergain-k1.md, classpowergain-k2.md
 - **Game Files**: classpowergain.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

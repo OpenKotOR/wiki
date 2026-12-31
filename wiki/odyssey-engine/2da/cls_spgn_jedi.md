@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 20
-- **Columns**: 10
+- **Columns**: 9
 
 ### KotOR II
 - **Rows**: 50
-- **Columns**: 10
+- **Columns**: 9
 
 ## Data Tables
 
-- [KotOR I Data](cls_spgn_jedi-k1.md) - Complete cls_spgn_jedi data for KotOR I (20 rows, 10 columns)
-- [KotOR II Data](cls_spgn_jedi-k2.md) - Complete cls_spgn_jedi data for KotOR II (50 rows, 10 columns)
+- [KotOR I Data](cls_spgn_jedi-k1.md) - Complete cls_spgn_jedi data for KotOR I (20 rows, 9 columns)
+- [KotOR II Data](cls_spgn_jedi-k2.md) - Complete cls_spgn_jedi data for KotOR II (50 rows, 9 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `cls_spgn_jedi.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `cls_spgn_jedi.2da` file integrates with:
 - **Data Files**: cls_spgn_jedi-k1.md, cls_spgn_jedi-k2.md
 - **Game Files**: cls_spgn_jedi.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

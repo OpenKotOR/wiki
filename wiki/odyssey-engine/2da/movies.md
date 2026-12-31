@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 107
-- **Columns**: 5
+- **Columns**: 4
 
 ### KotOR II
 - **Rows**: 61
-- **Columns**: 5
+- **Columns**: 4
 
 ## Data Tables
 
-- [KotOR I Data](movies-k1.md) - Complete movies data for KotOR I (107 rows, 5 columns)
-- [KotOR II Data](movies-k2.md) - Complete movies data for KotOR II (61 rows, 5 columns)
+- [KotOR I Data](movies-k1.md) - Complete movies data for KotOR I (107 rows, 4 columns)
+- [KotOR II Data](movies-k2.md) - Complete movies data for KotOR II (61 rows, 4 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `movies.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `movies.2da` file integrates with:
 - **Data Files**: movies-k1.md, movies-k2.md
 - **Game Files**: movies.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

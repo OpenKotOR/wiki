@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 19
-- **Columns**: 21
+- **Columns**: 20
 
 ### KotOR II
 - **Rows**: 21
-- **Columns**: 21
+- **Columns**: 20
 
 ## Data Tables
 
-- [KotOR I Data](forceshields-k1.md) - Complete forceshields data for KotOR I (19 rows, 21 columns)
-- [KotOR II Data](forceshields-k2.md) - Complete forceshields data for KotOR II (21 rows, 21 columns)
+- [KotOR I Data](forceshields-k1.md) - Complete forceshields data for KotOR I (19 rows, 20 columns)
+- [KotOR II Data](forceshields-k2.md) - Complete forceshields data for KotOR II (21 rows, 20 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `forceshields.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `forceshields.2da` file integrates with:
 - **Data Files**: forceshields-k1.md, forceshields-k2.md
 - **Game Files**: forceshields.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

@@ -1,124 +1,89 @@
-# ERF (Encapsulated Resource File) Format
+# ERF (Encapsulated Resource File)
 
-The ERF (Encapsulated Resource File) format is a binary archive format developed by BioWare for storing multiple game resources in a single file. ERF files serve as containers for various game assets including models, textures, sounds, scripts, and other game data. This format is used extensively in *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) for organizing and packaging game content.
+An ERF file is an archive that contains resources together with their names. *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) use the same layout for several kinds of file, including `.erf`, `.mod` and `.sav`. The related [RIM](rim.md) format does the same job with a simpler layout.
 
-## Overview
-
-ERF files are structured binary archives that provide an efficient way to store and access multiple game resources. They support localization, compression, and organized resource management, making them ideal for packaging game content into manageable archives.
+All values are little-endian. Resources are not compressed.
 
 ## File Structure
 
-An ERF file consists of several distinct sections:
+### Header (160 bytes)
 
-### 1. Header (160 bytes)
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 4 | File type, such as `ERF ` or `MOD ` |
+| 0x04 | 4 | Version, `V1.0` |
+| 0x08 | 4 | Number of localized strings |
+| 0x0C | 4 | Total size of the localized strings in bytes |
+| 0x10 | 4 | Number of resources |
+| 0x14 | 4 | Offset to the localized strings |
+| 0x18 | 4 | Offset to the key list |
+| 0x1C | 4 | Offset to the resource list |
+| 0x20 | 4 | Build year, counted from 1900 |
+| 0x24 | 4 | Build day of the year |
+| 0x28 | 4 | String reference for the description |
+| 0x2C | 116 | Reserved, all zero |
 
-The ERF header contains metadata about the archive and provides offsets to other sections.
+The archives that ship with the games have no localized strings, and their description reference is often a meaningless number. Neither should be relied on.
 
-| Offset | Size | Field Name | Description |
-|--------|------|------------|-------------|
-| 0x00   | 4    | fileType | File type identifier (e.g., "ERF ", "MOD ", "SAV ") |
-| 0x04   | 4    | fileVersion | Version string (typically "V1.0") |
-| 0x08   | 4    | languageCount | Number of localized strings |
-| 0x0C   | 4    | localizedStringSize | Total size of localized string data |
-| 0x10   | 4    | entryCount | Number of resources in the archive |
-| 0x14   | 4    | offsetToLocalizedString | Offset to localized string section |
-| 0x18   | 4    | offsetToKeyList | Offset to key list section |
-| 0x1C   | 4    | offsetToResourceList | Offset to resource list section |
-| 0x20   | 4    | buildYear | Build year |
-| 0x24   | 4    | buildDay | Build day of year |
-| 0x28   | 4    | DescriptionStrRef | Description string reference |
-| 0x2C   | 116  | reserved | Reserved space (must be zero) |
+### Localized Strings
 
-### 2. Localized String Section
+Each string is a 4-byte language ID, a 4-byte size and the text.
 
-Contains localized strings for different languages.
+### Key List
 
-| Field Name | Type | Description |
-|------------|------|-------------|
-| languageId | UInt32 | Language identifier |
-| stringSize | UInt32 | Size of the string in bytes |
-| value | String | The localized string content |
+Each entry is 24 bytes.
 
-### 3. Key List Section
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 16 | Resource name, padded with zeros |
+| 0x10 | 4 | Resource ID: the entry's position in the list |
+| 0x14 | 2 | [Resource type](resource-types.md) |
+| 0x16 | 2 | Unused, always 0 |
 
-Contains resource keys that map resource names to their data.
+### Resource List
 
-| Field Name | Type | Description |
-|------------|------|-------------|
-| resRef | String (16) | Resource reference (name) |
-| resId | UInt32 | Resource ID |
-| resType | UInt32 | Resource type identifier |
-| unused | UInt32 | Unused field (must be zero) |
+One 8-byte entry for each resource, in the same order as the key list.
 
-### 4. Resource List Section
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 4 | Offset of the data from the start of the file |
+| 0x04 | 4 | Size of the data in bytes |
 
-Contains resource data offsets and sizes.
+## Where the Games Use It
 
-| Field Name | Type | Description |
-|------------|------|-------------|
-| offset | UInt32 | Offset to resource data |
-| size | UInt32 | Size of resource data |
+| Files | File type | Contents |
+|-------|-----------|----------|
+| `TexturePacks/*.erf` | `ERF ` | [Textures](tpc.md#texture-packs) |
+| `lips/*.mod` | `MOD ` | [Lip sync files](lip.md) for each module |
+| `modules/*_dlg.erf` (TSL) | `ERF ` | [Dialogue](dlg.md) for each module |
+| `modules/*.mod` | `MOD ` | Whole modules. Mods often use these |
+| `patch.erf` (KotOR) | `ERF ` | Files added by the game's patches |
+| Save games | `MOD ` in KotOR | See [SAV](sav.md) |
 
-### 5. Resource Data Section
+The games' own modules are mostly in [RIM files](rim.md). When a `.mod` with the same name exists, the game loads it instead of the RIM files.
 
-Contains the actual resource data referenced by the resource list.
+## Example
 
-## Resource Types
+```python
+import struct
 
-ERF files can contain various types of game resources as defined in the [Resource Types](resource-types.md) documentation.
 
-## Common ERF File Types
-
-### Module Files (.mod)
-- Contain module-specific content
-- Include area files, scripts, and resources
-- Used for game modules and expansions
-
-### Save Game Files (.sav)
-- Contain complete save game states
-- Include player data, world state, and module data
-- Used for game save/load functionality
-
-### Texture Archives (.erf)
-- Contain texture and image resources
-- Used for organizing graphical assets
-- Support multiple texture formats
-
-### Hak Packs (.hak)
-- Contain additional game content
-- Used for mods and custom content
-- Can override or extend base game files
-
-## File Loading Process
-
-1. **Header Parsing**: Read and validate the ERF header
-2. **String Loading**: Load localized strings if present
-3. **Key Processing**: Parse resource keys and build lookup table
-4. **Resource Indexing**: Create resource index from key and resource lists
-5. **Data Access**: Provide access to individual resources by name or ID
-
-## File Creation Process
-
-1. **Resource Collection**: Gather all resources to be included
-2. **Key Generation**: Create resource keys for each file
-3. **Offset Calculation**: Calculate data offsets for each resource
-4. **Header Creation**: Generate ERF header with metadata
-5. **Data Writing**: Write header, keys, and resource data to file
+def list_erf(path):
+    with open(path, "rb") as f:
+        header = f.read(160)
+        count, _, keys, resources = struct.unpack_from("<4I", header, 16)
+        f.seek(keys)
+        key_data = f.read(24 * count)
+        f.seek(resources)
+        res_data = f.read(8 * count)
+    for i in range(count):
+        name, _, kind, _ = struct.unpack_from("<16sI2H", key_data, 24 * i)
+        offset, size = struct.unpack_from("<2I", res_data, 8 * i)
+        yield name.split(b"\0")[0].decode("ascii"), kind, offset, size
+```
 
 ## Technical Notes
 
-- All multi-byte values are stored in little-endian format
-- Resource names are limited to 16 characters
-- Resource data is stored uncompressed
-- String data is null-terminated
-- Resource IDs must be unique within the archive
-- File size is limited by 32-bit offsets (4GB maximum)
-
-## Usage in Modding
-
-ERF files are essential for:
-- Creating custom modules and content
-- Packaging mod resources
-- Organizing game assets
-- Creating texture archives
-- Building custom save games
+- Names are up to 16 characters and are not case-sensitive. A 16-character name has no terminator.
+- Two resources can have the same name if their types are different.
+- Offsets are 32-bit, so an archive can't be larger than 4 GB.

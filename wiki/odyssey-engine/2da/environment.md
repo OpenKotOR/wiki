@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 24
-- **Columns**: 43
+- **Columns**: 42
 
 ### KotOR II
 - **Rows**: 24
-- **Columns**: 43
+- **Columns**: 42
 
 ## Data Tables
 
-- [KotOR I Data](environment-k1.md) - Complete environment data for KotOR I (24 rows, 43 columns)
-- [KotOR II Data](environment-k2.md) - Complete environment data for KotOR II (24 rows, 43 columns)
+- [KotOR I Data](environment-k1.md) - Complete environment data for KotOR I (24 rows, 42 columns)
+- [KotOR II Data](environment-k2.md) - Complete environment data for KotOR II (24 rows, 42 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `environment.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `environment.2da` file integrates with:
 - **Data Files**: environment-k1.md, environment-k2.md
 - **Game Files**: environment.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

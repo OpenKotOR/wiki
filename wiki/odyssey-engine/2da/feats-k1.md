@@ -1,6 +1,3 @@
-# feats.2da - KotOR I
+# Feats - KotOR I
 
-This table shows the key feats for Star Wars: Knights of the Old Republic.
-
-## Data Table
-
+The feat table is `feat.2da`. See [feat.2da - KotOR I](feat-k1.md) for the full table, and [Feats](feats.md) for a description of its columns.

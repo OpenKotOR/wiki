@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 21
-- **Columns**: 22
+- **Columns**: 21
 
 ### KotOR II
 - **Rows**: 24
-- **Columns**: 25
+- **Columns**: 24
 
 ## Data Tables
 
-- [KotOR I Data](repute-k1.md) - Complete repute data for KotOR I (21 rows, 22 columns)
-- [KotOR II Data](repute-k2.md) - Complete repute data for KotOR II (24 rows, 25 columns)
+- [KotOR I Data](repute-k1.md) - Complete repute data for KotOR I (21 rows, 21 columns)
+- [KotOR II Data](repute-k2.md) - Complete repute data for KotOR II (24 rows, 24 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `repute.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `repute.2da` file integrates with:
 - **Data Files**: repute-k1.md, repute-k2.md
 - **Game Files**: repute.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

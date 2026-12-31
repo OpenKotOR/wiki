@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 5
-- **Columns**: 5
+- **Columns**: 4
 
 ### KotOR II
 - **Rows**: 5
-- **Columns**: 5
+- **Columns**: 4
 
 ## Data Tables
 
-- [KotOR I Data](gender-k1.md) - Complete gender data for KotOR I (5 rows, 5 columns)
-- [KotOR II Data](gender-k2.md) - Complete gender data for KotOR II (5 rows, 5 columns)
+- [KotOR I Data](gender-k1.md) - Complete gender data for KotOR I (5 rows, 4 columns)
+- [KotOR II Data](gender-k2.md) - Complete gender data for KotOR II (5 rows, 4 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `gender.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `gender.2da` file integrates with:
 - **Data Files**: gender-k1.md, gender-k2.md
 - **Game Files**: gender.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

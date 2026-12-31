@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 14
-- **Columns**: 12
+- **Columns**: 11
 
 ### KotOR II
 - **Rows**: 27
-- **Columns**: 12
+- **Columns**: 11
 
 ## Data Tables
 
-- [KotOR I Data](traps-k1.md) - Complete traps data for KotOR I (14 rows, 12 columns)
-- [KotOR II Data](traps-k2.md) - Complete traps data for KotOR II (27 rows, 12 columns)
+- [KotOR I Data](traps-k1.md) - Complete traps data for KotOR I (14 rows, 11 columns)
+- [KotOR II Data](traps-k2.md) - Complete traps data for KotOR II (27 rows, 11 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `traps.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `traps.2da` file integrates with:
 - **Data Files**: traps-k1.md, traps-k2.md
 - **Game Files**: traps.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

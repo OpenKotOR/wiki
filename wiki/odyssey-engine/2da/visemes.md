@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 16
-- **Columns**: 4
+- **Columns**: 3
 
 ### KotOR II
 - **Rows**: 16
-- **Columns**: 4
+- **Columns**: 3
 
 ## Data Tables
 
-- [KotOR I Data](visemes-k1.md) - Complete visemes data for KotOR I (16 rows, 4 columns)
-- [KotOR II Data](visemes-k2.md) - Complete visemes data for KotOR II (16 rows, 4 columns)
+- [KotOR I Data](visemes-k1.md) - Complete visemes data for KotOR I (16 rows, 3 columns)
+- [KotOR II Data](visemes-k2.md) - Complete visemes data for KotOR II (16 rows, 3 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `visemes.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `visemes.2da` file integrates with:
 - **Data Files**: visemes-k1.md, visemes-k2.md
 - **Game Files**: visemes.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

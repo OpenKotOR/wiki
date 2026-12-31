@@ -1,102 +1,85 @@
-# KEY (Key File) Format
+# KEY (Resource Index)
 
-The KEY (Key File) format is a binary index file used in *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) to map resource names to their locations in BIF (Binary Index File) archives. KEY files serve as the master index that allows the game engine to locate and load resources from the game's data archives.
+`chitin.key`, in the game's main folder, is the index to the [BIF archives](bif.md) of *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL). It lists the BIF files, and gives the name, type and location of every resource in them.
 
-## Overview
-
-KEY files contain two main data structures:
-- A list of BIF file entries that reference the game's data archives
-- A list of key entries that map resource names to their locations within those BIF files
-
-The primary KEY file used by KotOR is `chitin.key`, which serves as the master index for all game resources.
+All values are little-endian.
 
 ## File Structure
 
-A KEY file consists of a header followed by two data tables:
+### Header (64 bytes)
 
-### Header (32 bytes)
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 4 | File type, `KEY ` |
+| 0x04 | 4 | Version, `V1  ` (two trailing spaces) |
+| 0x08 | 4 | Number of BIF files |
+| 0x0C | 4 | Number of resources |
+| 0x10 | 4 | Offset to the BIF table |
+| 0x14 | 4 | Offset to the resource table |
+| 0x18 | 4 | Build year, counted from 1900 (103 is 2003) |
+| 0x1C | 4 | Build day of the year |
+| 0x20 | 32 | Reserved, all zero |
 
-| Offset | Size | Field Name | Description |
-|--------|------|------------|-------------|
-| 0x00   | 4    | fileType | File type identifier ("KEY ") |
-| 0x04   | 4    | fileVersion | Version string ("V1  ") |
-| 0x08   | 4    | bifCount | Number of BIF file entries |
-| 0x0C   | 4    | keyCount | Number of key entries |
-| 0x10   | 4    | offsetToFileTable | Offset to BIF file table |
-| 0x14   | 4    | offsetToKeyTable | Offset to key table |
-| 0x18   | 4    | buildYear | Build year |
-| 0x1C   | 4    | buildDay | Build day of year |
-| 0x20   | 32   | reserved | Reserved space (must be zero) |
+### BIF Table
 
-### BIF File Table
+Each entry is 12 bytes.
 
-Contains entries for each BIF file referenced by the KEY file.
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 4 | Size of the BIF in bytes |
+| 0x04 | 4 | Offset of its path from the start of the KEY file |
+| 0x08 | 2 | Length of the path |
+| 0x0A | 2 | Drive flags: 1 for every BIF in KotOR, 0 in TSL |
 
-| Field Name | Type | Description |
-|------------|------|-------------|
-| fileSize | UInt32 | Size of the BIF file in bytes |
-| filenameOffset | UInt32 | Offset to filename string |
-| filenameSize | UInt16 | Size of filename string |
-| drives | UInt16 | Drive information |
-| filename | String | BIF filename (read from offset) |
+The paths are relative to the game folder and use backslashes, such as `data\models.bif`.
 
-### Key Table
+### Resource Table
 
-Contains entries that map resource names to their locations in BIF files.
+Each entry is 22 bytes, with no padding between entries.
 
-| Field Name | Type | Description |
-|------------|------|-------------|
-| resRef | String (16) | Resource reference (name) |
-| resType | UInt16 | Resource type identifier |
-| resId | UInt32 | Resource ID (index into BIF file) |
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 16 | Resource name, padded with zeros |
+| 0x10 | 2 | [Resource type](resource-types.md) |
+| 0x12 | 4 | Resource ID |
 
-## Resource Type Identifiers
+A name that uses all 16 characters has no terminator. The top 12 bits of the resource ID are the BIF's position in the BIF table, and the low 20 bits are the resource's position in that BIF. See [Resource IDs](bif.md#resource-ids).
 
-The `resType` field uses the resource type identifiers defined in the [Resource Types](resource-types.md) documentation.
+## Example
 
-## File Loading Process
+This Python code reads one resource from the games' archives:
 
-1. **Header Parsing**: Read and validate the KEY file header
-2. **BIF Table Loading**: Load BIF file entries and resolve filenames
-3. **Key Table Loading**: Load key entries that map resources to BIF files
-4. **BIF Loading**: Load the referenced BIF files into memory
-5. **Index Building**: Create lookup tables for resource access
+```python
+import struct
+from pathlib import Path
 
-## Usage in Game Initialization
 
-The KEY file is loaded during game initialization as the first step:
+def read_resource(game, name, restype):
+    key = (Path(game) / "chitin.key").read_bytes()
+    _, keys, bif_table, key_table = struct.unpack_from("<4I", key, 8)
+    for i in range(keys):
+        resref, kind, resid = struct.unpack_from("<16sHI", key, key_table + 22 * i)
+        resref = resref.split(b"\0")[0].decode("ascii")
+        if resref.lower() == name.lower() and kind == restype:
+            break
+    else:
+        return None
 
-1. **KEY Loading**: Load `chitin.key` to get the master resource index
-2. **BIF Loading**: Load all referenced BIF files
-3. **Resource Caching**: Initialize the global resource cache
-4. **Game Resources**: Load additional game-specific resources
+    entry = bif_table + 12 * (resid >> 20)
+    _, path_offset, path_size, _ = struct.unpack_from("<2I2H", key, entry)
+    path = key[path_offset:path_offset + path_size].split(b"\0")[0].decode("ascii")
 
-## Technical Notes
+    with open(Path(game) / path.replace("\\", "/"), "rb") as bif:
+        bif.seek(16)
+        (table,) = struct.unpack("<I", bif.read(4))
+        bif.seek(table + 16 * (resid & 0xFFFFF))
+        _, offset, size, _ = struct.unpack("<4I", bif.read(16))
+        bif.seek(offset)
+        return bif.read(size)
+```
 
-- All multi-byte values are stored in little-endian format
-- Resource names are limited to 16 characters
-- Filenames are null-terminated strings
-- Resource IDs are indices into the corresponding BIF file
-- The KEY file must be loaded before any resources can be accessed
-- BIF files are loaded automatically when the KEY file is processed
+For example, `read_resource(folder, "baseitems", 2017)` returns `baseitems.2da`.
 
-## Relationship to BIF Files
+## Modding Notes
 
-KEY files work in conjunction with BIF files:
-- KEY files provide the index and mapping
-- BIF files contain the actual resource data
-- Each key entry points to a specific resource within a BIF file
-- The `resId` field in key entries corresponds to the resource index in the BIF file
-
-## Usage in Modding
-
-KEY files are essential for:
-- Understanding the game's resource organization
-- Locating specific resources within BIF archives
-- Creating resource extraction tools
-- Modifying the game's resource loading system
-- Debugging resource loading issues
-
-## File Naming
-
-The primary KEY file is typically named `chitin.key` and is located in the game's root directory. This file serves as the master index for all game resources.
+Resource names are not case-sensitive. Mods don't normally change `chitin.key`: a file in the `Override` folder is used in place of the one in the archives.

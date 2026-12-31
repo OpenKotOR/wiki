@@ -1,10 +1,10 @@
-# Feats (feats.2da)
+# Feats (feat.2da)
 
-The `feats.2da` file defines all available feats in KotOR, including their requirements, effects, and class availability. Feats are special abilities that characters can learn to enhance their capabilities.
+The `feat.2da` file defines all available feats in KotOR, including their requirements, effects, and class availability. Feats are special abilities that characters can learn to enhance their capabilities.
 
 ## File Structure
 
-The feats.2da file is a 2D array where:
+The feat.2da file is a 2D array where:
 - **Rows**: Represent individual feats
 - **Columns**: Define feat properties and class availability
 - **Values**: Feat-specific data for gameplay mechanics
@@ -54,60 +54,67 @@ The feats.2da file is a 2D array where:
 ### Alternative Requirements
 | Column | Type | Description |
 |--------|------|-------------|
-| `orreqfeat0-4` | Integer | Alternative prerequisite feats |
+| `orreqfeat0` to `orreqfeat4` | Integer | Alternative prerequisite feats |
 
 ### Class Availability (K1)
 | Column | Type | Description |
 |--------|------|-------------|
-| `scd_list` | Integer | Scout class list value |
-| `scd_granted` | Integer | Scout class granted value |
-| `scd_recom` | Integer | Scout class recommended value |
+| `scd_list` | Integer | Scoundrel class list value |
+| `scd_granted` | Integer | Scoundrel class granted value |
+| `scd_recom` | Integer | Scoundrel class recommended value |
 | `sol_list` | Integer | Soldier class list value |
 | `sol_granted` | Integer | Soldier class granted value |
-| `sol_reco` | Integer | Soldier class recommended value |
-| `sct_list` | Integer | Scoundrel class list value |
-| `sct_granted` | Integer | Scoundrel class granted value |
-| `sct_reco` | Integer | Scoundrel class recommended value |
+| `sol_recom` | Integer | Soldier class recommended value |
+| `sct_list` | Integer | Scout class list value |
+| `sct_granted` | Integer | Scout class granted value |
+| `sct_recom` | Integer | Scout class recommended value |
 | `jcn_list` | Integer | Jedi Consular class list value |
 | `jcn_granted` | Integer | Jedi Consular class granted value |
-| `jcn_reco` | Integer | Jedi Consular class recommended value |
+| `jcn_recom` | Integer | Jedi Consular class recommended value |
 | `jgd_list` | Integer | Jedi Guardian class list value |
 | `jgd_granted` | Integer | Jedi Guardian class granted value |
-| `jgd_reco` | Integer | Jedi Guardian class recommended value |
+| `jgd_recom` | Integer | Jedi Guardian class recommended value |
 | `jsn_list` | Integer | Jedi Sentinel class list value |
 | `jsn_granted` | Integer | Jedi Sentinel class granted value |
-| `jsn_reco` | Integer | Jedi Sentinel class recommended value |
+| `jsn_recom` | Integer | Jedi Sentinel class recommended value |
 | `drx_list` | Integer | Expert Droid class list value |
 | `drx_granted` | Integer | Expert Droid class granted value |
-| `drx_reco` | Integer | Expert Droid class recommended value |
+| `drx_recom` | Integer | Expert Droid class recommended value |
 | `drc_list` | Integer | Combat Droid class list value |
 | `drc_granted` | Integer | Combat Droid class granted value |
-| `drc_reco` | Integer | Combat Droid class recommended value |
+| `drc_recom` | Integer | Combat Droid class recommended value |
 
 ### Class Availability (K2 Additional)
 | Column | Type | Description |
 |--------|------|-------------|
 | `sas_list` | Integer | Sith Assassin class list value |
 | `sas_granted` | Integer | Sith Assassin class granted value |
-| `sas_reco` | Integer | Sith Assassin class recommended value |
+| `sas_recom` | Integer | Sith Assassin class recommended value |
 | `sld_list` | Integer | Sith Lord class list value |
 | `sld_granted` | Integer | Sith Lord class granted value |
-| `sld_reco` | Integer | Sith Lord class recommended value |
+| `sld_recom` | Integer | Sith Lord class recommended value |
 | `sma_list` | Integer | Sith Marauder class list value |
 | `sma_granted` | Integer | Sith Marauder class granted value |
-| `sma_reco` | Integer | Sith Marauder class recommended value |
+| `sma_recom` | Integer | Sith Marauder class recommended value |
 | `jwa_list` | Integer | Jedi Watchman class list value |
 | `jwa_granted` | Integer | Jedi Watchman class granted value |
-| `jwa_reco` | Integer | Jedi Watchman class recommended value |
+| `jwa_recom` | Integer | Jedi Watchman class recommended value |
 | `jma_list` | Integer | Jedi Master class list value |
 | `jma_granted` | Integer | Jedi Master class granted value |
-| `jma_reco` | Integer | Jedi Master class recommended value |
+| `jma_recom` | Integer | Jedi Master class recommended value |
 | `jwm_list` | Integer | Jedi Weapon Master class list value |
 | `jwm_granted` | Integer | Jedi Weapon Master class granted value |
-| `jwm_reco` | Integer | Jedi Weapon Master class recommended value |
+| `jwm_recom` | Integer | Jedi Weapon Master class recommended value |
 | `tec_list` | Integer | Tech Specialist class list value |
 | `tec_granted` | Integer | Tech Specialist class granted value |
-| `tec_reco` | Integer | Tech Specialist class recommended value |
+| `tec_recom` | Integer | Tech Specialist class recommended value |
+
+### Player Character (K2)
+| Column | Type | Description |
+|--------|------|-------------|
+| `jcn_pc_granted` | Integer | Jedi Consular granted value for the player character |
+| `jgd_pc_granted` | Integer | Jedi Guardian granted value for the player character |
+| `jsn_pc_granted` | Integer | Jedi Sentinel granted value for the player character |
 
 ### Companion Availability (K2)
 | Column | Type | Description |
@@ -127,37 +134,9 @@ The feats.2da file is a 2D array where:
 | `usetype` | Integer | Use type |
 | `pips` | Integer | UI display pips |
 
-## Feat Categories
-
-### Combat Feats
-- **Weapon Proficiency**: Basic weapon training
-- **Armor Proficiency**: Armor training
-- **Two-Weapon Fighting**: Dual-wielding abilities
-- **Critical Strike**: Enhanced critical hits
-- **Power Attack**: Powerful attacks
-- **Rapid Shot**: Quick ranged attacks
-
-### Force Feats
-- **Force Powers**: Various Force abilities
-- **Jedi Defense**: Defensive Force techniques
-- **Force Focus**: Enhanced Force power usage
-- **Force Mastery**: Advanced Force techniques
-
-### Skill Feats
-- **Skill Focus**: Enhanced skill usage
-- **Stealth**: Improved stealth abilities
-- **Persuasion**: Enhanced dialogue options
-- **Repair**: Better equipment maintenance
-
-### Class-Specific Feats
-- **Jedi Feats**: Force-related abilities
-- **Sith Feats**: Dark side abilities
-- **Droid Feats**: Droid-specific abilities
-- **Tech Feats**: Technology-focused abilities
-
 ## Usage in Game
 
-The feats.2da file is used to:
+The feat.2da file is used to:
 
 1. **Character Creation**: Determines available feats for each class
 2. **Level Progression**: Controls feat selection during leveling
@@ -168,8 +147,8 @@ The feats.2da file is used to:
 
 ## Data Tables
 
-- [KotOR I Feats Data](feats-k1.md) - Key feats for K1 with 9 classes
-- [KotOR II Feats Data](feats-k2.md) - Key feats for K2 with 16 classes including new Sith and prestige classes
+- [KotOR I Feat Data](feat-k1.md) (125 feats)
+- [KotOR II Feat Data](feat-k2.md) (245 feats)
 
 ## Technical Notes
 

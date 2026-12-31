@@ -23,11 +23,11 @@ This 2DA file is available in KotOR I only.
 
 ### KotOR I
 - **Rows**: 42
-- **Columns**: 6
+- **Columns**: 5
 
 ## Data Tables
 
-- [KotOR I Data](tutorial_old-k1.md) - Complete tutorial_old data for KotOR I (42 rows, 6 columns)
+- [KotOR I Data](tutorial_old-k1.md) - Complete tutorial_old data for KotOR I (42 rows, 5 columns)
 
 ## Usage in Game
 
@@ -41,7 +41,7 @@ The `tutorial_old.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -61,4 +61,3 @@ The `tutorial_old.2da` file integrates with:
 - **Data Files**: tutorial_old-k1.md, tutorial_old-k2.md
 - **Game Files**: tutorial_old.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

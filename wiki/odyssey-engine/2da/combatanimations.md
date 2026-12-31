@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 58
-- **Columns**: 32
+- **Columns**: 31
 
 ### KotOR II
 - **Rows**: 107
-- **Columns**: 35
+- **Columns**: 34
 
 ## Data Tables
 
-- [KotOR I Data](combatanimations-k1.md) - Complete combatanimations data for KotOR I (58 rows, 32 columns)
-- [KotOR II Data](combatanimations-k2.md) - Complete combatanimations data for KotOR II (107 rows, 35 columns)
+- [KotOR I Data](combatanimations-k1.md) - Complete combatanimations data for KotOR I (58 rows, 31 columns)
+- [KotOR II Data](combatanimations-k2.md) - Complete combatanimations data for KotOR II (107 rows, 34 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `combatanimations.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `combatanimations.2da` file integrates with:
 - **Data Files**: combatanimations-k1.md, combatanimations-k2.md
 - **Game Files**: combatanimations.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

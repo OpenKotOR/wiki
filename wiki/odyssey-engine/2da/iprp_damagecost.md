@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 11
-- **Columns**: 8
+- **Columns**: 7
 
 ### KotOR II
 - **Rows**: 15
-- **Columns**: 8
+- **Columns**: 7
 
 ## Data Tables
 
-- [KotOR I Data](iprp_damagecost-k1.md) - Complete iprp_damagecost data for KotOR I (11 rows, 8 columns)
-- [KotOR II Data](iprp_damagecost-k2.md) - Complete iprp_damagecost data for KotOR II (15 rows, 8 columns)
+- [KotOR I Data](iprp_damagecost-k1.md) - Complete iprp_damagecost data for KotOR I (11 rows, 7 columns)
+- [KotOR II Data](iprp_damagecost-k2.md) - Complete iprp_damagecost data for KotOR II (15 rows, 7 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `iprp_damagecost.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `iprp_damagecost.2da` file integrates with:
 - **Data Files**: iprp_damagecost-k1.md, iprp_damagecost-k2.md
 - **Game Files**: iprp_damagecost.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

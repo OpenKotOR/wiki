@@ -23,16 +23,16 @@ This 2DA file is available in both KotOR I and KotOR II with different data sets
 
 ### KotOR I
 - **Rows**: 6
-- **Columns**: 15
+- **Columns**: 14
 
 ### KotOR II
 - **Rows**: 13
-- **Columns**: 15
+- **Columns**: 14
 
 ## Data Tables
 
-- [KotOR I Data](poison-k1.md) - Complete poison data for KotOR I (6 rows, 15 columns)
-- [KotOR II Data](poison-k2.md) - Complete poison data for KotOR II (13 rows, 15 columns)
+- [KotOR I Data](poison-k1.md) - Complete poison data for KotOR I (6 rows, 14 columns)
+- [KotOR II Data](poison-k2.md) - Complete poison data for KotOR II (13 rows, 14 columns)
 
 ## Usage in Game
 
@@ -46,7 +46,7 @@ The `poison.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -66,4 +66,3 @@ The `poison.2da` file integrates with:
 - **Data Files**: poison-k1.md, poison-k2.md
 - **Game Files**: poison.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

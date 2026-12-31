@@ -23,11 +23,11 @@ This 2DA file is available in KotOR I only.
 
 ### KotOR I
 - **Rows**: 3
-- **Columns**: 10
+- **Columns**: 9
 
 ## Data Tables
 
-- [KotOR I Data](areaeffects-k1.md) - Complete areaeffects data for KotOR I (3 rows, 10 columns)
+- [KotOR I Data](areaeffects-k1.md) - Complete areaeffects data for KotOR I (3 rows, 9 columns)
 
 ## Usage in Game
 
@@ -41,7 +41,7 @@ The `areaeffects.2da` file is used by the game engine to:
 ## Technical Notes
 
 - **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
+- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
 - **Location**: Stored in the game's data files
 - **Loading**: Loaded by the game engine during initialization
 - **Modification**: Can be modified to change game behavior
@@ -61,4 +61,3 @@ The `areaeffects.2da` file integrates with:
 - **Data Files**: areaeffects-k1.md, areaeffects-k2.md
 - **Game Files**: areaeffects.2da in game data
 - **Documentation**: This file and related 2DA documentation
-

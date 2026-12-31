@@ -60,7 +60,7 @@ The function pointers identify the game the file was built for:
 | KotOR | 4273776 | 4216096 | 4273392 | 4451552 |
 | TSL | 4285200 | 4216320 | 4284816 | 4522928 |
 
-For a model with a supermodel, the node count is normally the number of names in the model, plus the supermodel's own node count, plus 1. Do not use it as the size of the name list.
+Without a supermodel, the node count is normally the number of names in the model. With one, it is normally the number of names, plus the supermodel's own node count, plus 1. Some models, including many doors, store a lower value, so do not use it as the size of the name list.
 
 ## Model Header (196 bytes)
 
@@ -68,7 +68,7 @@ For a model with a supermodel, the node count is normally the number of names in
 |--------|------|------|-------------|
 | 0x00 | 80 | - | [Geometry header](#geometry-header-80-bytes) |
 | 0x50 | 1 | UInt8 | [Classification](#classification) |
-| 0x51 | 1 | UInt8 | Flags. Models with bit 0x02 set store animation orientations [uncompressed](#orientation-keys) |
+| 0x51 | 1 | UInt8 | 0, 2 or 4. Models with 2 store animation orientations [uncompressed](#orientation-keys). 4 is found on some placeables and doors, purpose unknown |
 | 0x52 | 1 | UInt8 | Purpose unknown, 0 in the game files |
 | 0x53 | 1 | UInt8 | Fog: 1 in nearly all models |
 | 0x54 | 4 | UInt32 | *Runtime* |
@@ -160,6 +160,8 @@ The type is a set of flags, but only these combinations are loaded:
 | 0x400 | Trigger |
 | 0x800 | Lightsaber |
 
+The games' own models have no camera, animated mesh or trigger nodes.
+
 ## Controllers
 
 A controller sets one property of a node, either to a fixed value or over time. Nodes in the main tree use controllers for fixed values. Nodes in an animation use them for keyframes.
@@ -167,7 +169,7 @@ A controller sets one property of a node, either to a fixed value or over time. 
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
 | 0x00 | 4 | Int32 | [Controller number](#controller-numbers) |
-| 0x04 | 2 | Int16 | Offset of the node field to add to each value, or -1 for none |
+| 0x04 | 2 | Int16 | Offset of the matching field in the node header, or -1 for none. See [position keys](#position-keys) |
 | 0x06 | 2 | UInt16 | Number of keys |
 | 0x08 | 2 | UInt16 | Index of the first key time in the controller data |
 | 0x0A | 2 | UInt16 | Index of the first value in the controller data |
@@ -182,7 +184,7 @@ Before the first key the first value is used, and after the last key the last va
 
 ### Position Keys
 
-In animations, position controllers have 16 (0x10) at offset 0x04, the position field of the node header. Their keys are therefore **relative to the node's position in the main tree**: add the two to get the animated position. Animated orientations are absolute and replace the node's own orientation.
+In animations, position controllers have 16 (0x10) at offset 0x04, the position field of the node header. Their keys are therefore **relative to the node's position in the main tree**: add the two to get the animated position. Animated orientations have 28 (0x1C) there, the orientation field, but they are absolute: they replace the node's own orientation and nothing is added.
 
 ### Orientation Keys
 
@@ -267,7 +269,7 @@ Names are those used in text models. The three colours have 3 columns.
 
 ## Animations
 
-Each animation has a header of 136 bytes and its own node tree. Animation nodes use only the node header, with type 0x001, and are matched to the nodes of the main tree by node number.
+Each animation has a header of 136 bytes and its own node tree. Animation nodes use only the node header, with type 0x001, and are matched to the nodes of the main tree by node number. A few animations have nodes with numbers that the main tree does not use.
 
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
@@ -307,10 +309,10 @@ Offsets count from the start of the node, so the mesh data begins at 0x50. All m
 | 0x100 | 12 | Array | Triangle list lengths (one UInt32) |
 | 0x10C | 12 | Array | Offsets of the [triangle lists](#faces) (one UInt32) |
 | 0x118 | 12 | Array | One UInt32, replaced on load |
-| 0x124 | 4 | Int32 | Extra index list offset, -1 |
+| 0x124 | 4 | Int32 | Extra index list offset. Normally -1, but can hold leftover data when there is no list |
 | 0x128 | 4 | Int32 | Extra index list, -1 = none |
 | 0x12C | 4 | UInt32 | Extra index list length, 0 |
-| 0x130 | 4 | UInt32 | Purpose unknown |
+| 0x130 | 4 | UInt32 | How the triangle list is drawn: 3 = separate triangles, 4 = triangle strip plus the extra index list. The game files use 3; lightsaber blades and empty meshes can hold leftover data |
 | 0x134 | 4 | UInt32 | *Runtime* |
 | 0x138 | 4 | UInt32 | 1 = animate the texture coordinates |
 | 0x13C | 4 | Float32 | Texture movement, X |
@@ -323,10 +325,10 @@ Offsets count from the start of the node, so the mesh data begins at 0x50. All m
 | 0x180 | 2 | UInt16 | Vertex count |
 | 0x182 | 2 | UInt16 | Texture count |
 | 0x184 | 1 | UInt8 | Has a lightmap |
-| 0x185 | 1 | UInt8 | Rotate texture |
-| 0x186 | 1 | UInt8 | Background geometry |
+| 0x185 | 1 | UInt8 | Rotate texture, 0 in the game files |
+| 0x186 | 1 | UInt8 | Background geometry, only used in TSL's files |
 | 0x187 | 1 | UInt8 | Casts a shadow |
-| 0x188 | 1 | UInt8 | Beaming |
+| 0x188 | 1 | UInt8 | Beaming, 0 in the game files |
 | 0x189 | 1 | UInt8 | Is drawn |
 
 The rest of the header depends on the game.
@@ -392,7 +394,7 @@ Each offset field is the position of the attribute within a row, or -1 if it is 
 
 Tangent space is stored for bump-mapped meshes as three vectors: one along the V texture direction, one opposite to the U direction, and the normal. The sign of the first depends on whether the texture is mirrored.
 
-Every block ends with one extra row after the last vertex. Its position is 10,000,000 on all three axes for normal meshes and 1,000,000 for skinned meshes. It is not part of the vertex count. Blocks are padded, usually to a multiple of 16 bytes, and skinned meshes come last. Always use the offset in the node to find a block.
+Every block ends with one extra row after the last vertex. Its position is 10,000,000 on all three axes for normal meshes and 1,000,000 for skinned meshes. It is not part of the vertex count. Blocks start at a multiple of 8 bytes, usually 16, and skinned meshes come last. Always use the offset in the node to find a block.
 
 ## Mesh Types
 
@@ -415,7 +417,7 @@ The tables below give offsets from the start of the node for each game.
 
 - Each vertex has 4 weights and 4 bone numbers, all stored as Float32. Unused bone numbers are -1.
 - The bone map, rotations and translations have one entry for every name in the model's name list. The bone map holds a Float32: the bone number of that node, or -1 if the mesh does not use it.
-- A mesh can use up to 17 bones.
+- A mesh can use up to 17 bones. Entries after the last used bone in the list of 17 can hold leftover data, so take the number of bones from the bone map.
 - The rotation and translation convert a vertex from the space of the mesh to the space of the bone in the bind pose: rotate first, then translate.
 
 ### Dangly Mesh
@@ -483,15 +485,25 @@ The game can load this type, but none of the game models checked use it.
 | 0x6C | 12 | Array | Flare positions (Float32 each) |
 | 0x78 | 12 | Array | Flare colour shifts (Float32[3] each) |
 | 0x84 | 12 | Array | Offsets of the flare texture names (UInt32 each) |
-| 0x90 | 4 | UInt32 | Light priority |
+| 0x90 | 4 | Int32 | Priority, normally 1 to 5. A lower number is more important when the game picks the light that casts shadows |
 | 0x94 | 4 | UInt32 | Ambient only |
-| 0x98 | 4 | UInt32 | Dynamic type |
-| 0x9C | 4 | UInt32 | Affects dynamic objects |
+| 0x98 | 4 | UInt32 | [Dynamic type](#dynamic-type) |
+| 0x9C | 4 | UInt32 | Affects dynamic objects, even when the dynamic type is 0 |
 | 0xA0 | 4 | UInt32 | Casts shadows |
-| 0xA4 | 4 | UInt32 | Generates a flare |
-| 0xA8 | 4 | UInt32 | Fading light |
+| 0xA4 | 4 | UInt32 | Generates a flare. 0 in all the game files, even for lights with flare textures |
+| 0xA8 | 4 | UInt32 | Fading light: 1 = fades in when it comes into use, 0 = appears at full brightness |
 
 Colour, radius and brightness are set by [controllers](#lights).
+
+Flares are drawn only while the camera is within the flare radius, and get smaller and dimmer towards its edge. The size, position, colour shift and texture lists have one entry per flare.
+
+### Dynamic Type
+
+| Value | Meaning |
+|-------|---------|
+| 0 | Static light |
+| 1 | Dynamic. When the game limits lighting to these lights, all others are left out |
+| 2 | Dynamic. Used by nearly all lights in the game files |
 
 ## Emitter Nodes
 
@@ -507,17 +519,20 @@ Colour, radius and brightness are set by [controllers](#lights).
 | 0x6C | 4 | UInt32 | Spawn type |
 | 0x70 | 32 | Char[32] | Update: `Fountain`, `Single`, `Explosion` or `Lightning` |
 | 0x90 | 32 | Char[32] | Render, see below |
-| 0xB0 | 32 | Char[32] | Blend: `Normal`, `Lighten` or `Punch-Through` |
+| 0xB0 | 32 | Char[32] | Blend, see below |
 | 0xD0 | 32 | Char[32] | Texture name |
 | 0xF0 | 16 | Char[16] | Name of a model to use as the particle, empty if none |
 | 0x100 | 4 | UInt32 | Two-sided texture |
 | 0x104 | 4 | UInt32 | Loop |
 | 0x108 | 2 | UInt16 | Render order |
 | 0x10A | 1 | UInt8 | Frame blending |
-| 0x10B | 33 | Char[] | Depth texture name, or `NULL`, with padding |
+| 0x10B | 32 | Char[32] | Depth texture name, `NULL` or empty |
+| 0x12B | 1 | - | Padding, can hold leftover data |
 | 0x12C | 4 | UInt32 | [Emitter flags](#emitter-flags) |
 
-Render values found in the game files are `Normal`, `Linked`, `Motion_Blur`, `Billboard_to_Local_Z`, `Billboard_to_World_Z`, `Aligned_to_World_Z` and `Aligned_to_Particle_Dir`.
+Render values found in the game files are `Normal`, `Linked`, `Motion_Blur`, `Billboard_to_Local_Z`, `Billboard_to_World_Z`, `Aligned_to_World_Z` and `Aligned_to_Particle_Dir`. The case must match exactly.
+
+Blend values are `Normal`, `Punch-Through` (also written `PunchThrough`) and `Lighten`, in any case. The game treats every other value as `Lighten`.
 
 ### Emitter Flags
 
@@ -534,7 +549,7 @@ Render values found in the game files are `Normal`, `Linked`, `Motion_Blur`, `Bi
 | 0x0100 | Inherit local |
 | 0x0200 | Splat |
 | 0x0400 | Inherit part |
-| 0x0800 | Uses the depth texture |
+| 0x0800 | Uses the depth texture, not set in the game files |
 | 0x1000 | Random order |
 
 In text models, `random` sets two flags: a value of 1 is random, 2 is random order and 3 is both.

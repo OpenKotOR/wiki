@@ -75,7 +75,7 @@ TSL only draws bump maps on skinned models, such as characters. On other models,
 
 `wateralpha` goes on a main texture that has both `bumpmaptexture` and `bumpyshinytexture`. In KotOR it sets how opaque the surface is, from 0 to 1. The default is 1.
 
-With a value below 1, KotOR draws the see-through reflection in place of the usual lit texture. TSL turns the bump map and reflection off for that surface and draws the plain texture.
+With a value below 1, KotOR draws the see-through reflection in place of the usual lit texture. On models that aren't skinned, TSL turns the reflection off and draws the plain texture. On skinned models, `wateralpha` has no effect in TSL.
 
 ### Animation
 

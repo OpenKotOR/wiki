@@ -41,7 +41,7 @@ Both games work out prices in the same way:
 - **Buying:** item cost × (`MarkUp` + bonus mark-up) ÷ 100
 - **Selling:** item cost × (`MarkDown` + bonus mark-down) ÷ 100
 
-The item cost is the `AddCost` of the [item](uti.md), or 1 if that is 0. Prices are rounded down. The bonuses are 0 unless the script that opens the shop sets them (see [Scripts](#scripts)).
+The item cost is the `AddCost` of the [item](uti.md), or 1 if that is 0. A script can [change the cost](#changing-item-costs) of a whole type of item. Prices are rounded down. The bonuses are 0 unless the script that opens the shop sets them (see [Scripts](#scripts)).
 
 For example, take an item that costs 500 credits in a shop with a `MarkUp` of 110 and a `MarkDown` of 25. The player buys it for 550 credits and sells it for 125.
 
@@ -109,6 +109,20 @@ void main()
 The game pauses while the shop is open. `OnOpenStore` runs with the shop as `OBJECT_SELF`.
 
 `CreateObject` can create a shop from a template, with the object type `OBJECT_TYPE_STORE`. None of the games' scripts do this.
+
+### Changing Item Costs
+
+`ChangeItemCost` multiplies the cost of a type of item, in every shop:
+
+```c
+void ChangeItemCost(string sItem, float fCostMultiplier);
+```
+
+`sItem` is the name of an item template. The change isn't limited to that item: it covers every item with the same `BaseItem`. The multiplier replaces the last one that was set, so 1.0 brings back the normal cost. It changes the prices for both buying and selling.
+
+The multiplier isn't stored in saved games. It lasts until the player closes the game, even if they load a different save, and then goes back to 1.
+
+KotOR uses this once. When the player destroys the kolto machine on Manaan, medical items cost three times as much. TSL's scripts never use it.
 
 ## Merchants in Areas
 

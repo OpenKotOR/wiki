@@ -25,6 +25,16 @@ All values are little-endian. Resources are not compressed.
 
 The archives that ship with the games have no localized strings, and their description reference is often a meaningless number. Neither should be relied on.
 
+The file type must match the file's extension, or the games don't load the archive:
+
+| Extension | File type |
+|-----------|-----------|
+| `.erf` | `ERF ` |
+| `.mod`, `.sav`, `.nwm` | `MOD ` |
+| `.hak` | `HAK ` |
+
+An archive with a different version, or with no resources, isn't loaded either. Neither game comes with `.nwm` or `.hak` files.
+
 ### Localized Strings
 
 Each string is a 4-byte language ID, a 4-byte size and the text.
@@ -58,9 +68,19 @@ One 8-byte entry for each resource, in the same order as the key list.
 | `modules/*_dlg.erf` (TSL) | `ERF ` | [Dialogue](dlg.md) for each module |
 | `modules/*.mod` | `MOD ` | Whole modules. Mods often use these |
 | `patch.erf` (KotOR) | `ERF ` | Files added by the game's patches |
-| Save games | `MOD ` in KotOR | See [SAV](sav.md) |
+| Save games (`.sav`) | `MOD ` | See [SAV](sav.md) |
 
-The games' own modules are mostly in [RIM files](rim.md). When a `.mod` with the same name exists, the game loads it instead of the RIM files.
+The games' own modules are mostly in [RIM files](rim.md). When a `.mod` with the same name exists, the game loads it instead of the module's RIM files and, in TSL, its `_dlg.erf`.
+
+## Load Order
+
+When the same resource is in several places, the games use the first one found:
+
+1. Loose files, such as those in the `Override` folder
+2. `patch.erf` in the game's main folder
+3. [RIM files](rim.md)
+4. The module's `.mod`, or its `_dlg.erf` in TSL
+5. The [BIF archives](bif.md)
 
 ## Example
 

@@ -24,6 +24,8 @@ A LIP file has the same name as the voice-over file it belongs to. *Star Wars: K
 
 The keyframes follow the header with no padding between them. In the games' files they are in time order, the first is always shape 0 at time 0, and the last is at the length given in the header.
 
+The first and last times matter. If the first keyframe is not at exactly 0, or the last is not at the header's length (within about 0.001%), the games ignore the whole file and the mouth doesn't move.
+
 ## Mouth Shapes
 
 The shapes are the same as in `visemes.2da` ([KotOR](../odyssey-engine/2da/visemes-k1.md), [TSL](../odyssey-engine/2da/visemes-k2.md)), which gives an example word for each.
@@ -46,6 +48,10 @@ The shapes are the same as in `visemes.2da` ([KotOR](../odyssey-engine/2da/visem
 | 13 | **R**oar | "r" |
 | 14 | **C**a**g**e | "k", "g" |
 | 15 | **Ear**th | "er" |
+
+## Lip Delay
+
+In TSL, `Lip Delay` in the `[Sound Options]` section of `swkotor2.ini` shifts all lip sync. It is a number of seconds added to every keyframe's time except the last. The game reads it once, the first time a character speaks. KotOR has no such setting.
 
 ## Example
 

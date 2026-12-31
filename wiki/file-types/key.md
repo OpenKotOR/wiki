@@ -31,7 +31,9 @@ Each entry is 12 bytes.
 | 0x08 | 2 | Length of the path |
 | 0x0A | 2 | Drive flags: 1 for every BIF in KotOR, 0 in TSL |
 
-The paths are relative to the game folder and use backslashes, such as `data\models.bif`.
+The paths are relative to the game folder and use backslashes, such as `data\models.bif`. The games ignore the extension and always look for a `.bif`.
+
+The paths must be between the BIF table and the resource table, because the games read that part of the file as one block.
 
 ### Resource Table
 

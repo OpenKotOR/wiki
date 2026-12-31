@@ -13,8 +13,10 @@ All values are little-endian. Resources are not compressed.
 | 0x00 | 4 | File type, `BIFF` |
 | 0x04 | 4 | Version, `V1  ` (two trailing spaces) |
 | 0x08 | 4 | Number of variable resources |
-| 0x0C | 4 | Number of fixed resources. Always 0 in the games' files |
+| 0x0C | 4 | Number of fixed resources. Always 0 in the games' files, and not used by the games |
 | 0x10 | 4 | Offset to the variable resource table |
+
+The games refuse a BIF with a different file type or version, or with no variable resources.
 
 ### Variable Resource Table
 

@@ -63,4 +63,6 @@ def list_rim(path):
 
 ## Modding Notes
 
-To change a module without editing its RIM files, put all of its resources in one `<module>.mod` file, which is in the [ERF](erf.md) layout. The game loads the `.mod` instead of the RIM files.
+To change a module without editing its RIM files, put all of its resources in one `<module>.mod` file, which is in the [ERF](erf.md) layout. The game loads the `.mod` instead of the RIM files. In TSL it also skips `<module>_dlg.erf`, so include the dialogue.
+
+See [Load Order](erf.md#load-order) for which copy is used when a resource is in more than one place.

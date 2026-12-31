@@ -51,7 +51,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2033 | 0x07F1 | `.dds` | DDS image |  |
 | 2034 | 0x07F2 | `.bts` | Sound template (old) |  |
 | 2035 | 0x07F3 | `.uts` | [Sound template](./uts.md) | Yes |
-| 2036 | 0x07F4 | `.ltr` | Letter data for random names | Yes |
+| 2036 | 0x07F4 | `.ltr` | [Letter data for random names](./ltr.md) | Yes |
 | 2037 | 0x07F5 | `.gff` | [Generic file format](./gff.md) |  |
 | 2038 | 0x07F6 | `.fac` | [Factions](./fac.md) | Yes |
 | 2039 | 0x07F7 | `.bte` | Encounter template (old) |  |
@@ -79,8 +79,8 @@ This is the list of types that both games know. The **In archives** column marks
 | 2061 | 0x080D | `.hak` | Hak pack |  |
 | 2062 | 0x080E | `.nwm` | Module archive |  |
 | 2063 | 0x080F | `.bik` | Bink video |  |
-| 3000 | 0x0BB8 | `.lyt` | Area layout | Yes |
-| 3001 | 0x0BB9 | `.vis` | Room visibility | Yes |
+| 3000 | 0x0BB8 | `.lyt` | [Area layout](./lyt.md) | Yes |
+| 3001 | 0x0BB9 | `.vis` | [Room visibility](./vis.md) | Yes |
 | 3002 | 0x0BBA | `.rim` | [RIM archive](./rim.md) |  |
 | 3003 | 0x0BBB | `.pth` | [Path points](./pth.md) | Yes |
 | 3004 | 0x0BBC | `.lip` | [Lip sync](./lip.md) | Yes |

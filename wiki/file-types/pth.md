@@ -46,6 +46,8 @@ A link only goes one way. For creatures to walk in both directions, each of the 
 3. It then follows links to get from the first point to the second.
 4. The finished path is smoothed, so a creature doesn't always walk over each point exactly.
 
+If there is no way to get there, the creature normally walks straight towards the destination and stops where something blocks it. The games also give up on a path that takes more than 100 attempts to work out.
+
 An area with no points is searched in small steps instead, going around obstacles as they are found.
 
 While following links, the games check what is in the way:

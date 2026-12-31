@@ -289,10 +289,10 @@ GFF field names can't be longer than 16 characters, so the third formula is stor
 | `CameraViewAngle` | FLOAT | Viewing angle of the camera. 65 if missing |
 | `MovementPerSec` | FLOAT | How fast the player moves. If missing, 6 in a race and 90 in a turret game |
 | `LateralAccel` | FLOAT | Sideways acceleration. 60 if missing |
-| `UseInertia` | BYTE | 1 to keep moving after the player lets go |
-| `DoBumping` | BYTE | 1 if vehicles can bump each other |
-| `Bump_Plane` | DWORD | Direction of bumps: 0 for none, 1 for X, 2 for Y and 3 for Z |
-| `DOF` | DWORD | Directions the player can move in, from 0 to 7. Each bit is one axis |
+| `UseInertia` | BYTE | In KotOR, 1 pushes the player sideways when the track bends, as in a real turn. Both games set it to 1 in every race and 0 in turret games |
+| `DoBumping` | BYTE | 1 if the player and enemies can [bump each other](#touching-an-enemy) |
+| `Bump_Plane` | DWORD | In KotOR, the axis that inertia and bumps can't push the player along: 0 for none, 1 for X, 2 for Y and 3 for Z. In TSL, bumps can push in any direction |
+| `DOF` | DWORD | Meant to be the directions that the player can move in, from 0 to 7. KotOR loads it but never uses it. The `Tunnel` fields set the limits |
 | `Music` | ResRef | Music to play |
 | `Mouse` | Struct | `AxisX` and `AxisY` choose the axes that the mouse controls. `FlipAxisX` and `FlipAxisY` reverse them |
 | `Player` | Struct | The player's vehicle or turret |
@@ -316,7 +316,7 @@ The player and each enemy have these fields:
 | `Gun_Banks` | List | Guns. See [Guns](#guns) |
 | `Scripts` | Struct | Scripts. See [Minigame Scripts](#minigame-scripts) |
 
-Enemies also have `Trigger` (BYTE). The player also has these:
+Enemies also have `Trigger` (BYTE). See [Touching an Enemy](#touching-an-enemy). The player also has these:
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -330,6 +330,17 @@ Enemies also have `Trigger` (BYTE). The player also has these:
 | `TunnelInfinite` | Vector | Axes on which the player has no limit |
 
 The games won't create a player without at least one model and a track.
+
+### Touching an Enemy
+
+`Trigger` decides what happens when the player touches an enemy:
+
+| `Trigger` | What happens |
+|-----------|--------------|
+| 1 | The player passes through, and `OnHitFollower` runs for both. This works even if `DoBumping` is 0. Accelerator pads and mines in races use it |
+| 0 | If `DoBumping` is 1, the player is pushed away, both take damage and `OnHitFollower` runs for both. If `DoBumping` is 0, nothing happens |
+
+In a bump, the enemy loses the player's `Bump_Damage`, and the player loses the enemy's. Neither is hurt again until its `Invince_Period` is over.
 
 ### Guns
 

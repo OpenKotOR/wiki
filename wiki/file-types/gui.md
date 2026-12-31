@@ -214,6 +214,8 @@ File names end in `_p` for PC or `_x` for Xbox. **The PC version only uses the `
 
 Only one file is used for each screen at every resolution: `mainmenu8x6_p` for the main menu, `mipc28x6_p` for the in-game interface and `tooltip8x6_p` for tooltips. The versions for other sizes are never used.
 
+On a wide screen, the in-game interface isn't stretched sideways. Each control keeps its shape and its distance from the nearest side of the screen. Some controls in the middle stay centered instead. Other screens that are scaled are stretched to fit.
+
 In TSL, a label with `LBL_BAR` in its `TAG` always has its `FILL` stretched.
 
 ## Editing a GUI File

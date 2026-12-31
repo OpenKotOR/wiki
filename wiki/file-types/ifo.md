@@ -52,7 +52,7 @@ Each field is a ResRef that holds the name of a script. Leave it empty for no sc
 |-------|--------------|
 | `Mod_OnModLoad` | The module has loaded. This includes loading a saved game |
 | `Mod_OnClientEntr` | The player's character has loaded into the module |
-| `Mod_OnHeartbeat` | Repeatedly, while the module is running |
+| `Mod_OnHeartbeat` | Every 6 seconds, while the module is running |
 | `Mod_OnAcquirItem` | A creature gets an item |
 | `Mod_OnUnAqreItem` | A creature loses an item |
 | `Mod_OnActvtItem` | An item is activated, such as by a script that calls `EventActivateItem` |
@@ -82,7 +82,7 @@ These are in the games' files but don't need to be changed:
 | `Mod_Creator_ID` | INT | Always 2 |
 | `Mod_Version` | DWORD | Always 3 |
 | `Mod_Description` | CExoLocString | Description of the module |
-| `Mod_StartMovie` | ResRef | Movie name. Always empty |
+| `Mod_StartMovie` | ResRef | Movie name. Always empty. It isn't one of the movies that the games play before a module loads. Use `StartNewModule` in a script for those |
 | `Mod_XPScale` | BYTE | Always 10. Has no effect on experience |
 | `Mod_VO_ID` | CExoString | Short code for the module, such as `m45aa`. Not read |
 | `Mod_Hak` | CExoString | Always empty. Not read |

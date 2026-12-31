@@ -3,6 +3,7 @@
 - [2DA](./2da.md)
 - [ARE](./are.md)
 - [Audio Files](./audio-files.md)
+- [BIC](./bic.md)
 - [BIF](./bif.md)
 - [DLG](./dlg.md)
 - [ERF](./erf.md)

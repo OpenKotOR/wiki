@@ -20,6 +20,7 @@
 - [TXI](./txi.md)
 - [UTC](./utc.md)
 - [UTD](./utd.md)
+- [UTE](./ute.md)
 - [UTI](./uti.md)
 - [UTP](./utp.md)
 - [UTT](./utt.md)

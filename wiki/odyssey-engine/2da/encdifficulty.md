@@ -1,6 +1,6 @@
 # encdifficulty.2da
 
-Difficulty levels for encounters. `value` is the difficulty number.
+Difficulty levels for [encounters](../../file-types/ute.md). `value` is the difficulty number. KotOR adds it to the level it uses to choose creatures, and TSL doesn't use it.
 
 ## Contents
 

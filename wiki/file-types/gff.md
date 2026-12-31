@@ -153,7 +153,7 @@ Three floats: X, Y, Z.
 | PTH | Path points |
 | [UTC](utc.md) | Creature template |
 | [UTD](utd.md) | Door template |
-| UTE | Encounter template |
+| [UTE](ute.md) | Encounter template |
 | [UTI](uti.md) | Item template |
 | UTM | Merchant template |
 | [UTP](utp.md) | Placeable template |

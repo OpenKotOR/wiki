@@ -1,6 +1,6 @@
 # genericdoors.2da
 
-The door models that areas can use. The `GenericType` field of a door chooses a row.
+The door models that areas can use. The `GenericType` field of a [door](../../file-types/utd.md) chooses a row.
 
 ## Contents
 

@@ -57,7 +57,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2039 | 0x07F7 | `.bte` | Encounter template (old) |  |
 | 2040 | 0x07F8 | `.ute` | Encounter template | Yes |
 | 2041 | 0x07F9 | `.btd` | Door template (old) |  |
-| 2042 | 0x07FA | `.utd` | Door template | Yes |
+| 2042 | 0x07FA | `.utd` | [Door template](./utd.md) | Yes |
 | 2043 | 0x07FB | `.btp` | Placeable template (old) |  |
 | 2044 | 0x07FC | `.utp` | Placeable template | Yes |
 | 2045 | 0x07FD | `.dft` | Default values |  |

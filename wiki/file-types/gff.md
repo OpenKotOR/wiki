@@ -152,7 +152,7 @@ Three floats: X, Y, Z.
 | JRL | Journal |
 | PTH | Path points |
 | [UTC](utc.md) | Creature template |
-| UTD | Door template |
+| [UTD](utd.md) | Door template |
 | UTE | Encounter template |
 | [UTI](uti.md) | Item template |
 | UTM | Merchant template |

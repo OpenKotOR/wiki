@@ -19,6 +19,7 @@
 - [TPC](./tpc.md)
 - [TXI](./txi.md)
 - [UTC](./utc.md)
+- [UTD](./utd.md)
 - [UTI](./uti.md)
 - [VIS](./vis.md)
 - [WOK](./wok.md)

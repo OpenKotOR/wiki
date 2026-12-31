@@ -1,10 +1,6 @@
 # aiscripts.2da - KotOR II
 
-This table shows the complete aiscripts data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-AI script definitions
+This is the full contents of `aiscripts.2da` in KotOR II. For what the table is used for, see [aiscripts.2da](aiscripts.md).
 
 ## Data Table
 
@@ -15,14 +11,3 @@ AI script definitions
 | 2 | RangedSupport | 123705 | 11 |
 | 3 | Stationary | 123706 | 12 |
 | 4 | Support | 126013 | 13 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for ai script definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: AI script definitions
-

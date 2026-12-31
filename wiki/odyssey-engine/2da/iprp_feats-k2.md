@@ -1,10 +1,6 @@
-# iprp_feats.2da - KotOR II
+# iprp\_feats.2da - KotOR II
 
-This table shows the complete iprp_feats data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property feats
+This is the full contents of `iprp_feats.2da` in KotOR II. For what the table is used for, see [iprp\_feats.2da](iprp_feats.md).
 
 ## Data Table
 
@@ -31,14 +27,3 @@ Item property feats
 | 18 | **** | WeapSpeUnArm | 1 | **** |
 | 19 | **** | WeapFinesse | 1.2 | **** |
 | 20 | **** | ImpCritUnArm | 1 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property feats.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property feats
-

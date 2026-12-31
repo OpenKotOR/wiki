@@ -1,63 +1,19 @@
 # tcn01doors.2da
 
-Game data definitions
+Door models for the `tcn01` tileset.
 
-## Overview
+KotOR II does not appear to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `tcn01doors.2da` file is a 2D array (2DA) that defines game data definitions in KotOR. This file is essential for game data and configuration.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR II | 1 | 3 | [Full table](tcn01doors-k2.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | General |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Game data and configuration |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in KotOR II only.
-
-## Data Statistics
-
-### KotOR II
-- **Rows**: 1
-- **Columns**: 3
-
-## Data Tables
-
-- [KotOR II Data](tcn01doors-k2.md) - Complete tcn01doors data for KotOR II (1 rows, 3 columns)
-
-## Usage in Game
-
-The `tcn01doors.2da` file is used by the game engine to:
-
-1. **General**: Game data and configuration
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `tcn01doors.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: tcn01doors-k1.md, tcn01doors-k2.md
-- **Game Files**: tcn01doors.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `type0` | Text, such as `TCN01_DOOR00` |
+| `type1` | Text, such as `TCN01_DOOR01` |
+| `type2` | Text, such as `TCN01_DOOR02` |

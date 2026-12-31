@@ -1,10 +1,6 @@
-# tutorial_old.2da - KotOR I
+# tutorial\_old.2da - KotOR I
 
-This table shows the complete tutorial_old data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Game data definitions
+This is the full contents of `tutorial_old.2da` in KotOR. For what the table is used for, see [tutorial\_old.2da](tutorial_old.md).
 
 ## Data Table
 
@@ -52,14 +48,3 @@ Game data definitions
 | 39 | Return_To_Base_Button | 41888 | **** | **** | **** |
 | 40 | Return_To_Base | 42622 | 42623 | 42624 | **** |
 | 41 | Party_Selection | 47886 | 47887 | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Game data definitions
-

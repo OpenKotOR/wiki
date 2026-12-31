@@ -1,10 +1,6 @@
 # baseitems.2da - KotOR I
 
-This table shows the complete baseitems data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Base item definitions and properties
+This is the full contents of `baseitems.2da` in KotOR. For what the table is used for, see [baseitems.2da](baseitems.md).
 
 ## Data Table
 
@@ -102,14 +98,3 @@ Base item definitions and properties
 | 89 | **** | Revan_Armor | 0x00002 | **** | 1 | a_revan | 0 | 1 | I_Null | ia_revan | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 40 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 14 | 8 | 0 | 6 | **** | **** | **** | **** | **** | 0 | 0 | 8 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 38 | J | **** | **** | 1 | 0x00000000 | **** | **** |
 | 90 | 41856 | Disguise_Item | 0x00002 | **** | 0 | a_disguise | 0 | 1 | I_Null | ia_armor | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 40 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 11 | 8 | 0 | 6 | **** | **** | **** | **** | **** | 0 | 0 | 8 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 37 | B | **** | **** | 1 | 0x00000002 | leather | 4 |
 | 91 | 48521 | Squad_Recovery_kit | **** | **** | 0 | I_MedEqpmnt | 0 | 0 | I_Null | ii_device | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 40 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 18 | 8 | 0 | 8 | **** | **** | **** | **** | **** | 0 | 0 | -1 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 47 | **** | **** | **** | 1 | 0x00000000 | **** | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for base item definitions and properties.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Base item definitions and properties
-

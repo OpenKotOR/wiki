@@ -1,10 +1,6 @@
 # swoopupgrade.2da - KotOR II
 
-This table shows the complete swoopupgrade data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `swoopupgrade.2da` in KotOR II. For what the table is used for, see [swoopupgrade.2da](swoopupgrade.md).
 
 ## Data Table
 
@@ -23,14 +19,3 @@ Game data definitions
 | 10 | SwoopFrame02 | s_f_bonded | 2 | 2 | 48571 |
 | 11 | SwoopFrame03 | s_f_advance | 3 | 2 | 48571 |
 | 12 | SwoopFrame04 | s_f_experiment | 4 | 2 | 48571 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

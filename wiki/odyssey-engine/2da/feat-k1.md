@@ -1,10 +1,6 @@
 # feat.2da - KotOR I
 
-This table shows the complete feat data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Feat definitions
+This is the full contents of `feat.2da` in KotOR. For what the table is used for, see [feat.2da](feat.md).
 
 ## Data Table
 
@@ -135,14 +131,3 @@ Feat definitions
 | 122 | MASTER__EMPATHY | 41996 | 41998 | I_empathy03 | 8 | **** | **** | **** | **** | **** | **** | 10 | 121 | 0 | 0 | 1 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | FEAT_EMPATHY_3 | 6 | 0 | 1 | -1 | **** | 0 | -1 | **** | 1 | -1 | **** | 1 | -1 | 10 | 1 | -1 | **** | 1 | -1 | **** | 4 | -1 | **** | 4 | -1 | **** | 0x00 | **** | 1 |
 | 123 | IMPROVED_TOUGHNESS | 41986 | 41989 | I_toughn02 | 4 | **** | **** | **** | **** | **** | **** | 84 | **** | 0 | 0 | 1 | **** | **** | **** | 124 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | FEAT_IMPROVED_TOUGHNESS | 6 | 0 | 0 | -1 | **** | 1 | -1 | 10 | 1 | -1 | 14 | 1 | -1 | **** | 1 | -1 | 14 | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 0x00 | **** | 1 |
 | 124 | MASTER_TOUGHNESS | 41987 | 41992 | I_toughn03 | 8 | **** | **** | **** | **** | **** | **** | 84 | 123 | 0 | 0 | 1 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | FEAT_MASTER_TOUGHNESS | 6 | 0 | 0 | -1 | **** | 1 | -1 | 14 | 1 | -1 | 15 | 1 | -1 | **** | 1 | -1 | 15 | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 0x00 | **** | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for feat definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Feat definitions
-

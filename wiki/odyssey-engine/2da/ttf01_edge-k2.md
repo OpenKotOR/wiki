@@ -1,10 +1,6 @@
-# ttf01_edge.2da - KotOR II
+# ttf01\_edge.2da - KotOR II
 
-This table shows the complete ttf01_edge data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `ttf01_edge.2da` in KotOR II. For what the table is used for, see [ttf01\_edge.2da](ttf01_edge.md).
 
 ## Data Table
 
@@ -23,14 +19,3 @@ Game data definitions
 | 10 | Forest | **** | **** | 0 | TTF01_Z01_01 |
 | 11 | Pit | **** | **** | 0 | TTF01_Z13_01 |
 | 12 | Cliff | **** | **** | 0 | TTF01_Z11_01 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

@@ -1,10 +1,6 @@
-# iprp_aligngrp.2da - KotOR I
+# iprp\_aligngrp.2da - KotOR I
 
-This table shows the complete iprp_aligngrp data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property alignment group
+This is the full contents of `iprp_aligngrp.2da` in KotOR. For what the table is used for, see [iprp\_aligngrp.2da](iprp_aligngrp.md).
 
 ## Data Table
 
@@ -14,14 +10,3 @@ Item property alignment group
 | 1 | 726 | Neutral |
 | 2 | 727 | Light_Side |
 | 3 | 728 | Dark_Side |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property alignment group.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property alignment group
-

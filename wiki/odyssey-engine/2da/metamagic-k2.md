@@ -1,10 +1,6 @@
 # metamagic.2da - KotOR II
 
-This table shows the complete metamagic data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Metamagic definitions
+This is the full contents of `metamagic.2da` in KotOR II. For what the table is used for, see [metamagic.2da](metamagic.md).
 
 ## Data Table
 
@@ -17,14 +13,3 @@ Metamagic definitions
 | 4 | **** | Maximize | 3 | **** |
 | 5 | **** | Silent | 1 | **** |
 | 6 | **** | Still | 1 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for metamagic definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Metamagic definitions
-

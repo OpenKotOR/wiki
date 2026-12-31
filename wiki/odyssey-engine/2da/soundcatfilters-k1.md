@@ -1,10 +1,6 @@
 # soundcatfilters.2da - KotOR I
 
-This table shows the complete soundcatfilters data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Sound category filters
+This is the full contents of `soundcatfilters.2da` in KotOR. For what the table is used for, see [soundcatfilters.2da](soundcatfilters.md).
 
 ## Data Table
 
@@ -24,14 +20,3 @@ Sound category filters
 | 11 | switches | 7 |
 | 12 | magical | 8 |
 | 13 | civilization | 9 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for sound category filters.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Sound category filters
-

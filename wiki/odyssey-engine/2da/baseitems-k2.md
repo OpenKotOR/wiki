@@ -1,10 +1,6 @@
 # baseitems.2da - KotOR II
 
-This table shows the complete baseitems data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Base item definitions and properties
+This is the full contents of `baseitems.2da` in KotOR II. For what the table is used for, see [baseitems.2da](baseitems.md).
 
 ## Data Table
 
@@ -114,14 +110,3 @@ Base item definitions and properties
 | 101 | 48426 | Upgrade_Items | **** | **** | 0 | I_upgrade | 0 | 0 | I_Null | ii_upgrade | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 300 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 19 | 8 | 0 | 15 | **** | **** | **** | **** | **** | 0 | 0 | -1 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 30 | **** | **** | **** | 0 | 0x00000000 | **** | 95 |
 | 102 | 132462 | Armor_Zeison_Sha | 0x00002 | **** | 1 | a_ClassZS | 0 | 1 | I_Null | ia_armor | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 40 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 11 | 8 | 0 | 6 | 5 | **** | **** | **** | **** | 0 | 3 | 4 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 38 | M | **** | **** | 1 | 0x00000002 | leather | 5 |
 | 103 | 128548 | Miner_Uniform | 0x00002 | **** | 1 | a_class4 | 0 | 1 | I_Null | ia_armor | 0 | **** | **** | **** | **** | **** | **** | 0.5 | 0 | 40 | **** | **** | **** | **** | **** | 1 | 99 | 1 | **** | 11 | 8 | 0 | 6 | **** | **** | **** | **** | **** | 0 | 1 | -1 | 0 | 0 | **** | 0 | 0 | 1 | **** | **** | 0 | **** | **** | **** | 37 | C | **** | **** | 1 | 0x00000002 | leather | 4 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for base item definitions and properties.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Base item definitions and properties
-

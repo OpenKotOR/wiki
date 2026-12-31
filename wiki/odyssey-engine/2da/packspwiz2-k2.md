@@ -1,10 +1,6 @@
 # packspwiz2.2da - KotOR II
 
-This table shows the complete packspwiz2 data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `packspwiz2.2da` in KotOR II. For what the table is used for, see [packspwiz2.2da](packspwiz2.md).
 
 ## Data Table
 
@@ -58,14 +54,3 @@ Game data definitions
 | 45 | 151 | Resistance |
 | 46 | 100 | Light |
 | 47 | 37 | Daze |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

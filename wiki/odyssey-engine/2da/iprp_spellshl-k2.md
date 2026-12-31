@@ -1,10 +1,6 @@
-# iprp_spellshl.2da - KotOR II
+# iprp\_spellshl.2da - KotOR II
 
-This table shows the complete iprp_spellshl data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property spell shield
+This is the full contents of `iprp_spellshl.2da` in KotOR II. For what the table is used for, see [iprp\_spellshl.2da](iprp_spellshl.md).
 
 ## Data Table
 
@@ -18,14 +14,3 @@ Item property spell shield
 | 5 | **** | Illusion | 3 | I |
 | 6 | **** | Necromancy | 2 | N |
 | 7 | **** | Transmutation | 3 | T |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property spell shield.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property spell shield
-

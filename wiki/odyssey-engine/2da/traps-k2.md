@@ -1,10 +1,6 @@
 # traps.2da - KotOR II
 
-This table shows the complete traps data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Trap definitions
+This is the full contents of `traps.2da` in KotOR II. For what the table is used for, see [traps.2da](traps.md).
 
 ## Data Table
 
@@ -37,14 +33,3 @@ Trap definitions
 | 24 | TRAP_POISON_GAS_DEVASTATING | k_trp_generic | 30 | 30 | 35 | 48588 | g_i_trapkit023 | **** | 48588 | v_mngas | cb_gr_poison |
 | 25 | TRAP_SONIC_STRONG | k_trp_generic | 20 | 20 | 25 | 48589 | g_i_trapkit024 | **** | 48589 | v_mnstun | cb_gr_sonic |
 | 26 | TRAP_SONIC_DEVASTATING | k_trp_generic | 30 | 30 | 35 | 48590 | g_i_trapkit025 | **** | 48590 | v_mnstun | cb_gr_sonic |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for trap definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Trap definitions
-

@@ -1,10 +1,6 @@
-# iprp_redcost.2da - KotOR I
+# iprp\_redcost.2da - KotOR I
 
-This table shows the complete iprp_redcost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property reduction cost
+This is the full contents of `iprp_redcost.2da` in KotOR. For what the table is used for, see [iprp\_redcost.2da](iprp_redcost.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Item property reduction cost
 | 3 | 941 | -60% | 1 | 0.6 |
 | 4 | 942 | -80% | 1.25 | 0.8 |
 | 5 | 943 | -100% | 1.5 | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property reduction cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property reduction cost
-

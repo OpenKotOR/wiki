@@ -1,10 +1,6 @@
 # classes.2da - KotOR I
 
-This table shows the complete classes data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Character class definitions
+This is the full contents of `classes.2da` in KotOR. For what the table is used for, see [classes.2da](classes.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Character class definitions
 | 6 | CombatDroid | 356 | **** | **** | 1314 | IR_COMBATDRD | 12 | CLS_ATK_1 | DRC | CLS_ST_CM_DRD | DRC | 2 | **** | **** | 0 | 0 | 14 | 14 | 16 | 8 | 8 | 8 | CON | 0x00 | 0x0 | CCLASS_SOLDIER | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | SCD | DRC |
 | 7 | ExpertDroid | 357 | **** | **** | 1315 | IR_EXPERTDRD | 8 | CLS_ATK_2 | DRX | CLS_ST_EX_DRD | DRX | 4 | **** | **** | 0 | 0 | 10 | 14 | 10 | 16 | 16 | 8 | DEX | 0x00 | 0x0 | CCLASS_SOLDIER | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | SCD | DRX |
 | 8 | Minion | 41906 | **** | **** | 1308 | IR_SOLDIER | 10 | CLS_ATK_1 | SOL | CLS_ST_MINION | SOL | 2 | **** | **** | 1 | 0 | 16 | 14 | 14 | 12 | 10 | 10 | STR | 0x00 | 0x0 | CCLASS_SOLDIER | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | SOL | SOL |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for character class definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Character class definitions
-

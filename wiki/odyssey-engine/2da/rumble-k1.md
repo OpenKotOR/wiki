@@ -1,10 +1,6 @@
 # rumble.2da - KotOR I
 
-This table shows the complete rumble data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Rumble definitions
+This is the full contents of `rumble.2da` in KotOR. For what the table is used for, see [rumble.2da](rumble.md).
 
 ## Data Table
 
@@ -32,14 +28,3 @@ Rumble definitions
 | 19 | Krayt_dying | 0 | 4 | 3 | 0 | 2.5 | 0 | 2.5 | 0.8 | 3 | 0.6 | 2.8 | 0.3 | 3.5 | 0.2 | 4 | 0.8 | 4 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 20 | Critical_hit | 0 | 2 | 0 | 0.6 | 0 | **** | **** | 0.2 | 0.5 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 21 | Whirlwind | 1 | 7 | 7 | 0.3 | 0 | 0.3 | 0.75 | 0 | 0.75 | 0 | 1.5 | 0.3 | 1.5 | 0.3 | 2.25 | 0 | 2.25 | 0 | 3 | 0.3 | 3 | 0.3 | 3.75 | 0 | 3.75 | 0 | 4.5 | 0.3 | 4.5 | 0.3 | 5.25 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for rumble definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Rumble definitions
-

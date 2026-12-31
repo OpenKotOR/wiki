@@ -1,10 +1,6 @@
 # footstepsounds.2da - KotOR I
 
-This table shows the complete footstepsounds data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Footstep sound definitions
+This is the full contents of `footstepsounds.2da` in KotOR. For what the table is used for, see [footstepsounds.2da](footstepsounds.md).
 
 ## Data Table
 
@@ -21,14 +17,3 @@ Footstep sound definitions
 | 8 | Rolling_Droid | **** | **** | 0.3 | fs_wheel_drdslow | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 9 | Floating_Droid | **** | **** | 0.3 | fs_floatdroid | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 10 | Stomp | 17 | 20 | -0.3 | **** | fs_dirt1 | fs_dirt2 | fs_dirt3 | fs_grass1 | fs_grass2 | fs_grass3 | fs_stone_soft1 | fs_stone_soft2 | fs_stone_soft3 | fs_stone_soft1 | fs_stone_soft2 | fs_stone_soft3 | fs_water1 | fs_water2 | fs_water3 | fs_carpet1 | fs_carpet2 | fs_carpet3 | fs_metal_soft1 | fs_metal_soft2 | fs_metal_soft3 | fs_puddle1 | fs_puddle2 | fs_puddle3 | fs_leaf1 | fs_leaf2 | fs_leaf3 | fs_force1 | fs_force2 | fs_force3 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for footstep sound definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Footstep sound definitions
-

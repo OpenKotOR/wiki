@@ -1,10 +1,6 @@
 # alienvo.2da - KotOR II
 
-This table shows the complete alienvo data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `alienvo.2da` in KotOR II. For what the table is used for, see [alienvo.2da](alienvo.md).
 
 ## Data Table
 
@@ -53,14 +49,3 @@ Game data definitions
 | 40 | Generic_Alien | AVO_GenAlnAngL | AVO_GenAlnAngM | AVO_GenAlnAngS | AVO_GenAlnCmntL | AVO_GenAlnCmntM | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | AVO_GenAlnQuesL | AVO_GenAlnQuesM | AVO_GenAlnQuesS | **** | **** | **** | **** | **** | **** | **** | **** | **** | AVO_GenAlnCmntS | **** | AVO_GenAlnWounS | AVO_GenAlnWounM | AVO_GenAlnScrmS | AVO_GenAlnScrmM | **** | **** |
 | 41 | Sith_Assassin | AVO_SithAsAngL | AVO_SithAsAngM | AVO_SithAsAngS | AVO_SithAsCmntL | AVO_SithAsCmntM | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | AVO_SithAsQuesL | AVO_SithAsQuesM | AVO_SithAsQuesS | **** | **** | **** | **** | **** | **** | **** | **** | **** | AVO_SithAsCmntS | **** | **** | **** | **** | **** | **** | **** |
 | 42 | Sith_Holocron | AVO_SithHoAngL | AVO_SithHoAngM | AVO_SithHoAngS | AVO_SithHoCmntL | AVO_SithHoCmntM | **** | **** | **** | **** | **** | **** | AVO_SithHoMockM | AVO_SithHoMockS | AVO_SithHoPledM | AVO_SithHoPledS | **** | AVO_SithHoQuesM | AVO_SithHoQuesS | **** | **** | **** | **** | AVO_SithHoScarM | AVO_SithHoScarS | AVO_SithHoSeduL | AVO_SithHoSeduM | AVO_SithHoSeduS | AVO_SithHoCmntS | **** | AVO_SithHoWounS | AVO_SithHoWounM | AVO_SithHoScrmS | AVO_SithHoScrmM | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

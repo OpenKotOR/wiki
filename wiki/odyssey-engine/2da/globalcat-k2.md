@@ -1,10 +1,6 @@
 # globalcat.2da - KotOR II
 
-This table shows the complete globalcat data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Global variable declarations
+This is the full contents of `globalcat.2da` in KotOR II. For what the table is used for, see [globalcat.2da](globalcat.md).
 
 ## Data Table
 
@@ -1009,14 +1005,3 @@ Global variable declarations
 | 996 | 404DXN_RECEIVED_DATA | Boolean |
 | 997 | 106PER_Hangar_Door | Number |
 | 998 | 904MAL_Lightsaber | Number |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for global category definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Global variable declarations
-

@@ -1,10 +1,6 @@
 # placeableobjsnds.2da - KotOR II
 
-This table shows the complete placeableobjsnds data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Placeable object sounds
+This is the full contents of `placeableobjsnds.2da` in KotOR II. For what the table is used for, see [placeableobjsnds.2da](placeableobjsnds.md).
 
 ## Data Table
 
@@ -98,14 +94,3 @@ Placeable object sounds
 | 85 | DOOR_PER04 | **** | dr_PER04 | **** | **** | **** | **** |
 | 86 | DOOR_TEL14 | metal | dr_TEL14 | dr_TEL14_cls | **** | **** | dr_metal_lock |
 | 87 | DOOR_TELA01 | metal | dr_TELA01 | **** | **** | **** | dr_metal_lock |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for placeable object sounds.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Placeable object sounds
-

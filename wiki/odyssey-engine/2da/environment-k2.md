@@ -1,10 +1,6 @@
 # environment.2da - KotOR II
 
-This table shows the complete environment data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Environment definitions
+This is the full contents of `environment.2da` in KotOR II. For what the table is used for, see [environment.2da](environment.md).
 
 ## Data Table
 
@@ -34,14 +30,3 @@ Environment definitions
 | 22 | InteriorTorchLit | **** | night | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 3 | 3 | 2 | 2 | 0 | 0 | 0 | 0 | 0.6 |
 | 23 | ResetToBlack | **** | cycle | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.5 |
 | 24 | ExteriorRedFog | **** | night | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 180 | 20 | 20 | 0 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for environment definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Environment definitions
-

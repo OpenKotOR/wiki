@@ -1,10 +1,6 @@
 # acbonus.2da - KotOR II
 
-This table shows the complete acbonus data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Armor Class bonus progression per level
+This is the full contents of `acbonus.2da` in KotOR II. For what the table is used for, see [acbonus.2da](acbonus.md).
 
 ## Data Table
 
@@ -61,14 +57,3 @@ Armor Class bonus progression per level
 | 48 | 18 | 16 | 0 | 18 | 18 | 18 | 20 | 14 | 20 | 20 | 14 | 20 | 0 |
 | 49 | 18 | 16 | 0 | 18 | 18 | 18 | 20 | 14 | 20 | 20 | 14 | 20 | 0 |
 | 50 | 18 | 16 | 0 | 18 | 18 | 18 | 22 | 22 | 14 | 22 | 14 | 22 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for armor class bonus progression per level.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Armor Class bonus progression per level
-

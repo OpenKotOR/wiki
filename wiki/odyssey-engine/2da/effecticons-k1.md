@@ -1,10 +1,6 @@
 # effecticons.2da - KotOR I
 
-This table shows the complete effecticons data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Effect icon definitions
+This is the full contents of `effecticons.2da` in KotOR. For what the table is used for, see [effecticons.2da](effecticons.md).
 
 ## Data Table
 
@@ -117,14 +113,3 @@ Effect icon definitions
 | 104 | WILL_SAVE_INCREASED | ief_SaveIncr | **** |
 | 105 | TAUNTED | ief_taunted | **** |
 | 106 | SPELLIMMUNITY | ief_Immunity | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for effect icon definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Effect icon definitions
-

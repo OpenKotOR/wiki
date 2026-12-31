@@ -1,10 +1,6 @@
 # xptable.2da - KotOR II
 
-This table shows the complete xptable data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Experience point table
+This is the full contents of `xptable.2da` in KotOR II. For what the table is used for, see [xptable.2da](xptable.md).
 
 ## Data Table
 
@@ -60,14 +56,3 @@ Experience point table
 | 47 | 48 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 75 | 75 | 100 | 150 | 200 | 225 | 300 | 375 | 450 | 525 |
 | 48 | 49 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 75 | 75 | 100 | 150 | 200 | 225 | 300 | 375 | 450 |
 | 49 | 50 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 75 | 75 | 100 | 150 | 200 | 225 | 300 | 375 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for experience point table.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Experience point table
-

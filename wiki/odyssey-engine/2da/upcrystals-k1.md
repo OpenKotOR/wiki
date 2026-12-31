@@ -1,10 +1,6 @@
 # upcrystals.2da - KotOR I
 
-This table shows the complete upcrystals data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Upgrade crystal definitions
+This is the full contents of `upcrystals.2da` in KotOR. For what the table is used for, see [upcrystals.2da](upcrystals.md).
 
 ## Data Table
 
@@ -17,14 +13,3 @@ Upgrade crystal definitions
 | 4 | RED | G_W_SBRCRSTL18 | g_w_shortsbr02 | g_w_lghtsbr02 | G_W_DBLSBR002 |
 | 5 | Heart | G1_W_SBRCRSTL20 | g1_w_shortsbr01 | g1_w_lghtsbr01 | G1_W_DBLSBR001 |
 | 6 | Mantle | G1_W_SBRCRSTL21 | g1_w_shortsbr02 | g1_w_lghtsbr02 | G1_W_DBLSBR002 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for upgrade crystal definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Upgrade crystal definitions
-

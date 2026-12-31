@@ -1,68 +1,21 @@
 # texpacks.2da
 
-Texture pack definitions
+Texture packs for each texture quality setting and the amount of video memory it is meant for.
 
-## Overview
+## Contents
 
-The `texpacks.2da` file is a 2D array (2DA) that defines texture pack definitions in KotOR. This file is essential for texture pack configurations.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 3 | 6 | [Full table](texpacks-k1.md) |
+| KotOR II | 3 | 6 | [Full table](texpacks-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Visual Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Texture pack configurations |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 3
-- **Columns**: 6
-
-### KotOR II
-- **Rows**: 3
-- **Columns**: 6
-
-## Data Tables
-
-- [KotOR I Data](texpacks-k1.md) - Complete texpacks data for KotOR I (3 rows, 6 columns)
-- [KotOR II Data](texpacks-k2.md) - Complete texpacks data for KotOR II (3 rows, 6 columns)
-
-## Usage in Game
-
-The `texpacks.2da` file is used by the game engine to:
-
-1. **Visual Systems**: Texture pack configurations
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `texpacks.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: texpacks-k1.md, texpacks-k2.md
-- **Game Files**: texpacks.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `desc` | Text, such as `32MB_32BIT` |
+| `texture` | Text, such as `swpc_tex_tpc` |
+| `gui` | Text, such as `swpc_tex_gui` |
+| `strrefname` | String reference |
+| `dynmemratio` | Always `0.75` |
+| `mem` | Whole number, 31457280 to 134217728 |

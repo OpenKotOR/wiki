@@ -1,10 +1,6 @@
 # dialoganimations.2da - KotOR I
 
-This table shows the complete dialoganimations data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Dialog animation definitions
+This is the full contents of `dialoganimations.2da` in KotOR. For what the table is used for, see [dialoganimations.2da](dialoganimations.md).
 
 ## Data Table
 
@@ -237,14 +233,3 @@ Dialog animation definitions
 | 224 | **** | 0 | 1 | 1 | 0 | 0 |
 | 225 | **** | 0 | 1 | 1 | 0 | 0 |
 | 226 | **** | 0 | 1 | 1 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for dialog animation definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Dialog animation definitions
-

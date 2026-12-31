@@ -1,10 +1,6 @@
 # guisounds.2da - KotOR I
 
-This table shows the complete guisounds data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-GUI sound definitions
+This is the full contents of `guisounds.2da` in KotOR. For what the table is used for, see [guisounds.2da](guisounds.md).
 
 ## Data Table
 
@@ -27,14 +23,3 @@ GUI sound definitions
 | 14 | Quest_Complete_Notify | gui_complete |
 | 15 | Prompt | gui_prompt |
 | 16 | Upgrade | gui_upgrade |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for gui sound definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: GUI sound definitions
-

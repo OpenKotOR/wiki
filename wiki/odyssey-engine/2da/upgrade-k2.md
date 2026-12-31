@@ -1,10 +1,6 @@
 # upgrade.2da - KotOR II
 
-This table shows the complete upgrade data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Upgrade definitions
+This is the full contents of `upgrade.2da` in KotOR II. For what the table is used for, see [upgrade.2da](upgrade.md).
 
 ## Data Table
 
@@ -379,14 +375,3 @@ Upgrade definitions
 | 366 | u_m_cell_15 | u_m_cell_15 | 9 |
 | 367 | Qixoni_Crystal | u_l_crys_21x | 0 |
 | 368 | Hurrikaine_C | u_l_crys_x23 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for upgrade definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Upgrade definitions
-

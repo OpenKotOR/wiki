@@ -1,10 +1,6 @@
 # plot.2da - KotOR II
 
-This table shows the complete plot data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Plot definitions
+This is the full contents of `plot.2da` in KotOR II. For what the table is used for, see [plot.2da](plot.md).
 
 ## Data Table
 
@@ -94,14 +90,3 @@ Plot definitions
 | tat_sandworthy | 250 | tat_sandworthy |
 | tat_signingnico | 250 | tat_signingnico |
 | tat_ambush | 250 | tat_ambush |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for plot definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Plot definitions
-

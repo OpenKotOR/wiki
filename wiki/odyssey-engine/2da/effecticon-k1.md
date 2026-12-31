@@ -1,10 +1,6 @@
 # effecticon.2da - KotOR I
 
-This table shows the complete effecticon data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Effect icon definitions
+This is the full contents of `effecticon.2da` in KotOR. For what the table is used for, see [effecticon.2da](effecticon.md).
 
 ## Data Table
 
@@ -72,14 +68,3 @@ Effect icon definitions
 | 63 | TRAP_FLASH_MINE | ii_TrapKit_001 | 0 | **** | 49 |
 | 63 | MAX_GOOD_ICON | i_goodfull | **** | **** | 2 |
 | 63 | MAX_EVIL_ICON | i_evilfull | **** | **** | 2 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for effect icon definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Effect icon definitions
-

@@ -1,10 +1,6 @@
-# iprp_soakcost.2da - KotOR II
+# iprp\_soakcost.2da - KotOR II
 
-This table shows the complete iprp_soakcost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property soak cost
+This is the full contents of `iprp_soakcost.2da` in KotOR II. For what the table is used for, see [iprp\_soakcost.2da](iprp_soakcost.md).
 
 ## Data Table
 
@@ -17,14 +13,3 @@ Item property soak cost
 | 4 | 957 | Soak20 | 20 | 3.2 |
 | 5 | 958 | Soak25 | 25 | 3.6 |
 | 6 | 959 | Soak30 | 30 | 4 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property soak cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property soak cost
-

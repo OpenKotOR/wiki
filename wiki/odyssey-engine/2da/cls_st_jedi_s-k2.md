@@ -1,10 +1,6 @@
-# cls_st_jedi_s.2da - KotOR II
+# cls\_st\_jedi\_s.2da - KotOR II
 
-This table shows the complete cls_st_jedi_s data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Jedi Sentinel saving throws
+This is the full contents of `cls_st_jedi_s.2da` in KotOR II. For what the table is used for, see [cls\_st\_jedi\_s.2da](cls_st_jedi_s.md).
 
 ## Data Table
 
@@ -60,14 +56,3 @@ Jedi Sentinel saving throws
 | 47 | 48 | 26 | 26 | 20 |
 | 48 | 49 | 26 | 26 | 20 |
 | 49 | 50 | 27 | 27 | 21 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for jedi sentinel saving throws.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Jedi Sentinel saving throws
-

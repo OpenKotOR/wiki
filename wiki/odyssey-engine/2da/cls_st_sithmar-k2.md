@@ -1,10 +1,6 @@
-# cls_st_sithmar.2da - KotOR II
+# cls\_st\_sithmar.2da - KotOR II
 
-This table shows the complete cls_st_sithmar data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `cls_st_sithmar.2da` in KotOR II. For what the table is used for, see [cls\_st\_sithmar.2da](cls_st_sithmar.md).
 
 ## Data Table
 
@@ -60,14 +56,3 @@ Game data definitions
 | 47 | 48 | 26 | 20 | 16 |
 | 48 | 49 | 26 | 20 | 16 |
 | 49 | 50 | 27 | 21 | 16 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

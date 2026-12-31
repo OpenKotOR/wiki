@@ -1,10 +1,6 @@
 # namefilter.2da - KotOR II
 
-This table shows the complete namefilter data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Name filter definitions
+This is the full contents of `namefilter.2da` in KotOR II. For what the table is used for, see [namefilter.2da](namefilter.md).
 
 ## Data Table
 
@@ -54,14 +50,3 @@ Name filter definitions
 | 41 | urine |
 | 42 | voraskin |
 | 43 | wenton |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for name filter definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Name filter definitions
-

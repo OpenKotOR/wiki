@@ -1,10 +1,6 @@
-# iprp_damagetype.2da - KotOR I
+# iprp\_damagetype.2da - KotOR I
 
-This table shows the complete iprp_damagetype data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property damage type
+This is the full contents of `iprp_damagetype.2da` in KotOR. For what the table is used for, see [iprp\_damagetype.2da](iprp_damagetype.md).
 
 ## Data Table
 
@@ -23,14 +19,3 @@ Item property damage type
 | 10 | 738 | Sonic | 0.5 |
 | 11 | 739 | Ion | 0.75 |
 | 12 | 1385 | Energy | 0.75 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property damage type.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property damage type
-

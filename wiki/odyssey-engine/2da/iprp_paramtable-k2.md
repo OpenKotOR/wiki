@@ -1,10 +1,6 @@
-# iprp_paramtable.2da - KotOR II
+# iprp\_paramtable.2da - KotOR II
 
-This table shows the complete iprp_paramtable data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property parameter table
+This is the full contents of `iprp_paramtable.2da` in KotOR II. For what the table is used for, see [iprp\_paramtable.2da](iprp_paramtable.md).
 
 ## Data Table
 
@@ -22,14 +18,3 @@ Item property parameter table
 | 9 | 926 | Color | IPRP_COLOR |
 | 10 | 924 | Amount | POISON |
 | 11 | 927 | Weight | IPRP_WEIGHTINC |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property parameter table.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property parameter table
-

@@ -1,10 +1,6 @@
 # dialogtokens.2da - KotOR I
 
-This table shows the complete dialogtokens data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Dialog token definitions
+This is the full contents of `dialogtokens.2da` in KotOR. For what the table is used for, see [dialogtokens.2da](dialogtokens.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Dialog token definitions
 | <ybutton> | 19 |
 | <blbutton> | 20 |
 | <whbutton> | 21 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for dialog token definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Dialog token definitions
-

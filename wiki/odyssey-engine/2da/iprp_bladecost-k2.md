@@ -1,10 +1,6 @@
-# iprp_bladecost.2da - KotOR II
+# iprp\_bladecost.2da - KotOR II
 
-This table shows the complete iprp_bladecost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property blade cost
+This is the full contents of `iprp_bladecost.2da` in KotOR II. For what the table is used for, see [iprp\_bladecost.2da](iprp_bladecost.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Item property blade cost
 | 3 | 769 | 3 | 5 |
 | 4 | 770 | 4 | 6 |
 | 5 | 771 | 5 | 7 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property blade cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property blade cost
-

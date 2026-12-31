@@ -1,10 +1,6 @@
-# iprp_spellcost.2da - KotOR I
+# iprp\_spellcost.2da - KotOR I
 
-This table shows the complete iprp_spellcost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property spell cost
+This is the full contents of `iprp_spellcost.2da` in KotOR. For what the table is used for, see [iprp\_spellcost.2da](iprp_spellcost.md).
 
 ## Data Table
 
@@ -198,14 +194,3 @@ Item property spell cost
 | 186 | Evards_Black_Tentacles | **** | 374 | 4 |
 | 187 | Legend_Lore | **** | 375 | 5 |
 | 188 | Find_Traps | **** | 376 | 2 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property spell cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property spell cost
-

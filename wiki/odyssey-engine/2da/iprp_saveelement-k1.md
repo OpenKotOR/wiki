@@ -1,10 +1,6 @@
-# iprp_saveelement.2da - KotOR I
+# iprp\_saveelement.2da - KotOR I
 
-This table shows the complete iprp_saveelement data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property save element
+This is the full contents of `iprp_saveelement.2da` in KotOR. For what the table is used for, see [iprp\_saveelement.2da](iprp_saveelement.md).
 
 ## Data Table
 
@@ -29,14 +25,3 @@ Item property save element
 | 16 | 739 | Ion | **** |
 | 17 | 436 | Blaster | **** |
 | 18 | 1095 | Paralysis | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property save element.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property save element
-

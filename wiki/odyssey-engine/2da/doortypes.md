@@ -1,68 +1,23 @@
 # doortypes.2da
 
-Door type definitions
+Door models that belong to a particular tileset. For the doors used by most areas, see [`genericdoors.2da`](genericdoors.md).
 
-## Overview
+## Contents
 
-The `doortypes.2da` file is a 2D array (2DA) that defines door type definitions in KotOR. This file is essential for different types of doors and their properties.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 69 | 8 | [Full table](doortypes-k1.md) |
+| KotOR II | 69 | 8 | [Full table](doortypes-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Environment Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Different types of doors and their properties |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 69
-- **Columns**: 8
-
-### KotOR II
-- **Rows**: 69
-- **Columns**: 8
-
-## Data Tables
-
-- [KotOR I Data](doortypes-k1.md) - Complete doortypes data for KotOR I (69 rows, 8 columns)
-- [KotOR II Data](doortypes-k2.md) - Complete doortypes data for KotOR II (69 rows, 8 columns)
-
-## Usage in Game
-
-The `doortypes.2da` file is used by the game engine to:
-
-1. **Environment Systems**: Different types of doors and their properties
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `doortypes.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: doortypes-k1.md, doortypes-k2.md
-- **Game Files**: doortypes.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `Generic` |
+| `model` | Text, such as `TTR_UDoor_01` |
+| `tileset` | Text, such as `TTR01` |
+| `templateresref` | Text, such as `nw_door_ttr_01` |
+| `stringrefgame` | String reference |
+| `blocksight` | `0` or `1`, or empty |
+| `visiblemodel` | `0` or `1`, or empty |
+| `soundapptype` | Whole number, 0 to 11 |

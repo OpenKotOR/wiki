@@ -1,10 +1,6 @@
-# iprp_chargecost.2da - KotOR I
+# iprp\_chargecost.2da - KotOR I
 
-This table shows the complete iprp_chargecost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property charge cost
+This is the full contents of `iprp_chargecost.2da` in KotOR. For what the table is used for, see [iprp\_chargecost.2da](iprp_chargecost.md).
 
 ## Data Table
 
@@ -29,14 +25,3 @@ Item property charge cost
 | 16 | 1344 | 1_3_Minute | 0 | 0 | 0 |
 | 17 | 1345 | 1_4_Minute | 0 | 0 | 0 |
 | 18 | 1346 | 1_5_Minute | 0 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property charge cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property charge cost
-

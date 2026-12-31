@@ -1,10 +1,6 @@
-# parts_foot.2da - KotOR II
+# parts\_foot.2da - KotOR II
 
-This table shows the complete parts_foot data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `parts_foot.2da` in KotOR II. For what the table is used for, see [parts\_foot.2da](parts_foot.md).
 
 ## Data Table
 
@@ -23,14 +19,3 @@ Game data definitions
 | 10 | 0 | 0.00 |
 | 11 | 0 | 0.00 |
 | 12 | 0 | 0.00 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

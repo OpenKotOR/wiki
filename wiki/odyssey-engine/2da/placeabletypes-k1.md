@@ -1,10 +1,6 @@
 # placeabletypes.2da - KotOR I
 
-This table shows the complete placeabletypes data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Placeable type definitions
+This is the full contents of `placeabletypes.2da` in KotOR. For what the table is used for, see [placeabletypes.2da](placeabletypes.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Placeable type definitions
 | 6 | Penants_Signs | **** |
 | 7 | Trades_Academic | **** |
 | 8 | Visual_Effects | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for placeable type definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Placeable type definitions
-

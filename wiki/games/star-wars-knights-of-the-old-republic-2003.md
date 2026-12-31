@@ -1,142 +1,93 @@
 # Star Wars: Knights of the Old Republic
 
-*Star Wars: Knights of the Old Republic* (commonly abbreviated as KotOR) is a role-playing video game developed by BioWare and published by LucasArts in 2003. Set in the Star Wars universe approximately 4,000 years before the events of the original film trilogy, KotOR is widely regarded as one of the greatest Star Wars games ever created and a landmark title in the RPG genre.
+*Star Wars: Knights of the Old Republic* (KotOR) is a role-playing game developed by BioWare and published by LucasArts in 2003 for Xbox and Windows. It is set about 4,000 years before the films.
 
-## Game Overview
+## Technical Details
 
-### Gameplay
-KotOR combines traditional RPG mechanics with real-time combat that can be paused for tactical decisions. Players can:
-- Create and customize their character
-- Choose from multiple character classes (Scout, Scoundrel, Soldier)
-- Select Jedi classes upon becoming a Force user (Guardian, Consular, Sentinel)
-- Recruit and manage a party of companions
-- Make dialogue choices that affect the story and character alignment
-- Engage in turn-based combat with pause functionality
-- Explore detailed environments and interact with NPCs
-
-## Technical Specifications
-
-### Engine
-- Built on the Odyssey Engine (modified Aurora Engine)
-- 3D graphics with real-time lighting
-- Support for both Windows and Xbox platforms
+The game runs on the Odyssey Engine, which BioWare developed from the Aurora Engine of *Neverwinter Nights*.
 
 ### File Formats
-The game uses several proprietary file formats for storing game data:
-- **GFF** - Generic File Format for structured data
-- **2DA** - Two-dimensional arrays for game tables
-- **TGA** - Texture files for graphics
-- **WAV** - Audio files for sound and music
-- **MDL/MDX** - 3D model files
-- **TXI** - Texture information files
-- **LIP** - Lip-sync animation files
+
+| Files | Contents |
+|-------|----------|
+| [KEY](../file-types/key.md), [BIF](../file-types/bif.md) | Main game archives and their index |
+| [ERF, MOD](../file-types/erf.md), [RIM](../file-types/rim.md) | Texture packs, modules and other archives |
+| [GFF](../file-types/gff.md) | Areas, creatures, items, dialogs and most other game data |
+| [2DA](../file-types/2da.md) | Tables of rules and settings |
+| [TLK](../file-types/tlk.md) | Text of the game |
+| [MDL, MDX](../file-types/mdl.md), [WOK](../file-types/wok.md) | Models, animations and walkable surfaces |
+| [TPC](../file-types/tpc.md), TGA, [TXI](../file-types/txi.md) | Textures and their settings |
+| [WAV, MP3](../file-types/audio-files.md), [LIP](../file-types/lip.md), [SSF](../file-types/ssf.md) | Sound, lip movement and sound sets |
+| [SAV](../file-types/sav.md) | Saved games |
 
 ### System Requirements
-**Minimum:**
-- Windows 98/ME/2000/XP
-- 1.0 GHz processor
-- 256 MB RAM
-- 3.5 GB hard drive space
-- 32 MB DirectX 8.1 compatible video card
 
-**Recommended:**
-- Windows XP
-- 1.5 GHz processor
-- 512 MB RAM
-- 4 GB hard drive space
-- 64 MB DirectX 9.0 compatible video card
+These are the requirements that the Windows version checks for.
+
+| | Required | Recommended |
+|--|----------|-------------|
+| Windows | 98, ME, 2000 or XP | 98, ME, 2000 or XP |
+| Processor | 1 GHz | 1.6 GHz |
+| Memory | 256 MB (128 MB on Windows 98 and ME) | 512 MB |
+| Disk space | 4 GB | 4 GB |
+| Graphics | 32 MB, OpenGL 1.4, hardware T&L | 128 MB, Radeon 9200 or GeForce4 Ti |
+
+## Gameplay
+
+- **Classes**: The player starts as a Soldier, Scout or Scoundrel, and later becomes a Jedi Guardian, Jedi Consular or Jedi Sentinel. See [classes.2da](../odyssey-engine/2da/classes.md).
+- **Combat**: Fights run in rounds based on the d20 rules, and can be paused to queue actions. Up to three characters are in the active party.
+- **Skills**: Computer Use, Demolitions, Stealth, Awareness, Persuade, Repair, Security and Treat Injury. See [skills.2da](../odyssey-engine/2da/skills.md).
+- **Alignment**: Choices move characters toward the light side or the dark side.
+- **Upgrades**: Some weapons and armor can be upgraded at a workbench.
 
 ## Characters
 
-### Main Characters
-- **Bastila Shan** - Jedi Padawan with Battle Meditation
+### Companions
+
+- **Bastila Shan** - Jedi Padawan with the Battle Meditation power
 - **Carth Onasi** - Republic pilot and war veteran
-- **Mission Vao** - Young Twi'lek street-smart companion
-- **Zaalbar** - Wookiee warrior and Mission's friend
+- **Mission Vao** - Young Twi'lek from Taris
+- **Zaalbar** - Wookiee and Mission's friend
 - **Canderous Ordo** - Mandalorian mercenary
-- **Jolee Bindo** - Eccentric old Jedi
-- **Juhani** - Cathar Jedi with a troubled past
-- **HK-47** - Assassin droid with a sardonic personality
-- **T3-M4** - Astromech droid
+- **Jolee Bindo** - Old Jedi living on Kashyyyk
+- **Juhani** - Cathar Jedi
+- **HK-47** - Assassin droid
+- **T3-M4** - Utility droid
 
 ### Antagonists
-- **Darth Malak** - Sith Lord and primary antagonist
-- **Saul Karath** - Admiral who betrayed the Republic
+
+- **Darth Malak** - Sith Lord and main antagonist
+- **Darth Bandon** - Malak's apprentice
+- **Saul Karath** - Sith admiral who betrayed the Republic
 - **Calo Nord** - Bounty hunter
-- **Darth Bandon** - Sith apprentice
 
-## Worlds and Locations
+## Locations
 
-### Major Planets
-1. **Taris** - Urban planet under Sith occupation
-2. **Dantooine** - Rural world with Jedi Enclave
-3. **Tatooine** - Desert planet with moisture farms
-4. **Kashyyyk** - Forest world home to the Wookiees
-5. **Manaan** - Ocean world with underwater cities
-6. **Korriban** - Ancient Sith world with tombs and academies
-7. **Rakata Prime** - Mysterious world of the Rakata
+### Planets
 
-### Space Stations
+1. **Taris** - City planet under Sith occupation
+2. **Dantooine** - Rural world with a Jedi enclave
+3. **Tatooine** - Desert planet
+4. **Kashyyyk** - Forest home world of the Wookiees
+5. **Manaan** - Ocean world with a neutral city
+6. **Korriban** - Sith world with tombs and an academy
+7. **Unknown World** - Home world of the Rakata
+
+### Ships and Stations
+
 - **Endar Spire** - Republic ship where the game begins
-- **Ebon Hawk** - Player's personal ship
-- **Leviathan** - Sith flagship
+- **Ebon Hawk** - The player's ship
+- **Leviathan** - Saul Karath's flagship
 - **Star Forge** - Ancient space station and final location
 
-## Gameplay Features
+## Technical Documentation
 
-### Character Development
-- **Attributes**: Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma
-- **Skills**: Computer Use, Demolitions, Stealth, Awareness, Persuade, Repair, Security, Treat Injury
-- **Feats**: Combat abilities, Force powers, and special talents
-- **Force Powers**: Light and dark side abilities for Jedi characters
-
-### Combat System
-- Real-time with pause functionality
-- Turn-based mechanics under the hood
-- Party-based combat with up to 3 active members
-- Weapon and armor customization
-- Force power usage in combat
-
-### Dialogue System
-- Extensive branching dialogue trees
-- Influence system affecting companion relationships
-- Moral choices affecting character alignment
-- Persuasion options for different outcomes
-
-## Legacy and Impact
-
-### Critical Reception
-- **Metacritic Score**: 93/100 (PC), 95/100 (Xbox)
-- **GameSpot**: 9.3/10
-- **IGN**: 9.5/10
-- **PC Gamer**: 94/100
-
-### Awards
-- Game of the Year (2003) - Multiple publications
-- Best RPG (2003) - Various gaming awards
-- Best Story (2003) - Multiple awards
-- Hall of Fame induction - Multiple gaming sites
-
-### Influence on Gaming
-- Established BioWare as a leading RPG developer
-- Influenced subsequent Star Wars games
-- Set standards for story-driven RPGs
-- Popularized the pause-and-play combat system
-- Demonstrated the potential of licensed IP games
-
-### Popular Mods
-- **Restored Content Mod** - Adds cut content
-- **Character appearance mods** - New character models
-- **Gameplay enhancement mods** - Improved mechanics
-- **New quest mods** - Additional story content
-- **Graphics improvement mods** - Enhanced visuals
+- [File Types](../file-types/index.md)
+- [2DA Reference](../odyssey-engine/2da/index.md)
+- [Script Variables](../odyssey-engine/script-variables/index.md)
+- [List of installed files](./k1-filesystem.md)
 
 ## Related Games
 
-- **Star Wars: Knights of the Old Republic II - The Sith Lords** (2004) - Sequel developed by Obsidian Entertainment
-- **Star Wars: The Old Republic** (2011) - MMORPG set in the same era
-- **Star Wars: Jedi Knight series** - Other Star Wars RPGs
-
----
-
-*This documentation is part of the OpenKotOR project, dedicated to preserving and documenting the technical aspects of the Knights of the Old Republic games.*
+- [Star Wars: Knights of the Old Republic II - The Sith Lords](./star-wars-knights-of-the-old-republic-the-sith-lords-2004.md) (2004) - Sequel developed by Obsidian Entertainment
+- **Star Wars: The Old Republic** (2011) - Online role-playing game by BioWare, set about 300 years later

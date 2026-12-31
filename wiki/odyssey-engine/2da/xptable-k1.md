@@ -1,10 +1,6 @@
 # xptable.2da - KotOR I
 
-This table shows the complete xptable data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Experience point table
+This is the full contents of `xptable.2da` in KotOR. For what the table is used for, see [xptable.2da](xptable.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Experience point table
 | 17 | 18 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 50 | 50 | 75 | 150 | 250 | 350 | 450 | 550 | 650 | 750 | 850 | 950 | 1050 | 1150 |
 | 18 | 19 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 50 | 50 | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1000 | 1100 |
 | 19 | 20 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 50 | 50 | 50 | 75 | 150 | 250 | 350 | 450 | 550 | 650 | 750 | 850 | 950 | 1050 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for experience point table.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Experience point table
-

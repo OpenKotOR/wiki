@@ -1,10 +1,6 @@
 # surfacemat.2da - KotOR I
 
-This table shows the complete surfacemat data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Surface material definitions
+This is the full contents of `surfacemat.2da` in KotOR. For what the table is used for, see [surfacemat.2da](surfacemat.md).
 
 ## Data Table
 
@@ -41,14 +37,3 @@ Surface material definitions
 | 28 | CRAP | 0 | 0 | 0 | 0 | **** | **** |
 | 29 | CRAP | 0 | 0 | 0 | 0 | **** | **** |
 | 30 | Trigger | 1 | 1 | 0 | 0 | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for surface material definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Surface material definitions
-

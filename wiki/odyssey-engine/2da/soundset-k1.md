@@ -1,10 +1,6 @@
 # soundset.2da - KotOR I
 
-This table shows the complete soundset data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Sound set definitions
+This is the full contents of `soundset.2da` in KotOR. For what the table is used for, see [soundset.2da](soundset.md).
 
 ## Data Table
 
@@ -100,14 +96,3 @@ Sound set definitions
 | 87 | Zaalbar | p_zaalbar | 38442 | 0 | **** |
 | 88 | Terantanak | c_terantank | 42368 | 0 | **** |
 | 89 | Trandoshan | n_trandoshan | 48988 | 0 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for sound set definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Sound set definitions
-

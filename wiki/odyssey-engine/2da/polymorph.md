@@ -1,68 +1,33 @@
 # polymorph.2da
 
-Polymorph definitions
+Forms that a creature can be changed into, with the ability scores and appearance of each one.
 
-## Overview
+Neither game appears to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `polymorph.2da` file is a 2D array (2DA) that defines polymorph definitions in KotOR. This file is essential for polymorph effects and transformations.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 1 | 16 | [Full table](polymorph-k1.md) |
+| KotOR II | 1 | 16 | [Full table](polymorph-k2.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | Status Effects |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Polymorph effects and transformations |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 1
-- **Columns**: 16
-
-### KotOR II
-- **Rows**: 1
-- **Columns**: 16
-
-## Data Tables
-
-- [KotOR I Data](polymorph-k1.md) - Complete polymorph data for KotOR I (1 rows, 16 columns)
-- [KotOR II Data](polymorph-k2.md) - Complete polymorph data for KotOR II (1 rows, 16 columns)
-
-## Usage in Game
-
-The `polymorph.2da` file is used by the game engine to:
-
-1. **Status Effects**: Polymorph effects and transformations
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `polymorph.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: polymorph-k1.md, polymorph-k2.md
-- **Game Files**: polymorph.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `name` | Text, such as `POLYMORPH_TYPE_SITHSOLDIER` |
+| `appearancetype` | Always `28` |
+| `racialtype` | Always `1` |
+| `portraitid` | Always `14` |
+| `portrait` | Text, such as `Carth` |
+| `creatureweapon1` | Always empty |
+| `creatureweapon2` | Always empty |
+| `creatureweapon3` | Always empty |
+| `hideitem` | Always empty |
+| `equipped` | Always empty |
+| `str` | Always `18` |
+| `con` | Always `18` |
+| `dex` | Always `18` |
+| `naturalacbonus` | Always `5` |
+| `hpbonus` | Always `20` |
+| `soundset` | Always empty |

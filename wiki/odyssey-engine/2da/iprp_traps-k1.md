@@ -1,10 +1,6 @@
-# iprp_traps.2da - KotOR I
+# iprp\_traps.2da - KotOR I
 
-This table shows the complete iprp_traps data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property traps
+This is the full contents of `iprp_traps.2da` in KotOR. For what the table is used for, see [iprp\_traps.2da](iprp_traps.md).
 
 ## Data Table
 
@@ -14,14 +10,3 @@ Item property traps
 | 1 | **** | Average | 0.7 |
 | 2 | **** | Strong | 0.9 |
 | 3 | **** | Deadly | 1.4 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property traps.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property traps
-

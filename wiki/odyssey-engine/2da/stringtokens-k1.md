@@ -1,10 +1,6 @@
 # stringtokens.2da - KotOR I
 
-This table shows the complete stringtokens data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-String token definitions
+This is the full contents of `stringtokens.2da` in KotOR. For what the table is used for, see [stringtokens.2da](stringtokens.md).
 
 ## Data Table
 
@@ -137,14 +133,3 @@ String token definitions
 | 125 | R_CAPMouseButton | 26 | 0 | -1 | -1 | -1 | -1 | **** |
 | 126 | L_MouseButton | 26 | 3 | -1 | -1 | -1 | -1 | **** |
 | 127 | R_MouseButton | 26 | 2 | -1 | -1 | -1 | -1 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for string token definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: String token definitions
-

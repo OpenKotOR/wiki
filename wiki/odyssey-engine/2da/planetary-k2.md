@@ -1,10 +1,6 @@
 # planetary.2da - KotOR II
 
-This table shows the complete planetary data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Planetary definitions
+This is the full contents of `planetary.2da` in KotOR II. For what the table is used for, see [planetary.2da](planetary.md).
 
 ## Data Table
 
@@ -26,14 +22,3 @@ Planetary definitions
 | 13 | Live_Planet_04 | **** | **** | **** | **** | **** | **** |
 | 14 | Live_Planet_05 | **** | **** | **** | **** | **** | **** |
 | 15 | Live_Planet_06 | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for planetary definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Planetary definitions
-

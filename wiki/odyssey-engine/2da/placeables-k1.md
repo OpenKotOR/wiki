@@ -1,10 +1,6 @@
 # placeables.2da - KotOR I
 
-This table shows the complete placeables data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Placeable object definitions
+This is the full contents of `placeables.2da` in KotOR. For what the table is used for, see [placeables.2da](placeables.md).
 
 ## Data Table
 
@@ -242,14 +238,3 @@ Placeable object definitions
 | 229 | RingOfHanoi3 | 42163 | PLC_Ring03 | **** | **** | **** | **** | **** | 1 | 0 | **** | 0 | 0 | 1.5 | 0 | 0 | 0 |
 | 230 | RingOfHanoi4 | 42164 | PLC_Ring04 | **** | **** | **** | **** | **** | 1 | 0 | **** | 0 | 0 | 1.5 | 0 | 0 | 0 |
 | 231 | RedSteamBurst | 636 | PLC_Stmtrap | **** | **** | **** | **** | **** | 1 | 0 | **** | 0 | 0 | 1.5 | 0 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for placeable object definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Placeable object definitions
-

@@ -1,10 +1,6 @@
-# iprp_damvulcost.2da - KotOR II
+# iprp\_damvulcost.2da - KotOR II
 
-This table shows the complete iprp_damvulcost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property damage vulnerability cost
+This is the full contents of `iprp_damvulcost.2da` in KotOR II. For what the table is used for, see [iprp\_damvulcost.2da](iprp_damvulcost.md).
 
 ## Data Table
 
@@ -18,14 +14,3 @@ Item property damage vulnerability cost
 | 5 | 810 | 75% | 75 | 4 |
 | 6 | 811 | 90% | 90 | 5 |
 | 7 | 812 | 100% | 100 | 5.5 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property damage vulnerability cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property damage vulnerability cost
-

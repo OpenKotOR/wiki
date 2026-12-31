@@ -1,10 +1,6 @@
 # droiddischarge.2da - KotOR I
 
-This table shows the complete droiddischarge data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Droid discharge effects
+This is the full contents of `droiddischarge.2da` in KotOR. For what the table is used for, see [droiddischarge.2da](droiddischarge.md).
 
 ## Data Table
 
@@ -25,14 +21,3 @@ Droid discharge effects
 | c_turret02 | 183 | **** | **** |
 | n_selkath | 40 | 40 | **** |
 | n_selkathcr | 40 | 40 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for droid discharge effects.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Droid discharge effects
-

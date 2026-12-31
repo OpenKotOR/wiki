@@ -1,10 +1,6 @@
-# parts_shin.2da - KotOR II
+# parts\_shin.2da - KotOR II
 
-This table shows the complete parts_shin data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `parts_shin.2da` in KotOR II. For what the table is used for, see [parts\_shin.2da](parts_shin.md).
 
 ## Data Table
 
@@ -28,14 +24,3 @@ Game data definitions
 | 15 | 0 | 0.10 |
 | 16 | 0 | 0.02 |
 | 17 | 0 | 0.10 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

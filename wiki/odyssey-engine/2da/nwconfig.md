@@ -1,68 +1,30 @@
 # nwconfig.2da
 
-NWN configuration
+Checks for the computer's hardware and drivers.
 
-## Overview
+Neither game appears to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `nwconfig.2da` file is a 2D array (2DA) that defines nwn configuration in KotOR. This file is essential for neverwinter nights engine configuration.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 7 | 13 | [Full table](nwconfig-k1.md) |
+| KotOR II | 7 | 13 | [Full table](nwconfig-k2.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | Engine Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Neverwinter Nights engine configuration |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 7
-- **Columns**: 13
-
-### KotOR II
-- **Rows**: 7
-- **Columns**: 13
-
-## Data Tables
-
-- [KotOR I Data](nwconfig-k1.md) - Complete nwconfig data for KotOR I (7 rows, 13 columns)
-- [KotOR II Data](nwconfig-k2.md) - Complete nwconfig data for KotOR II (7 rows, 13 columns)
-
-## Usage in Game
-
-The `nwconfig.2da` file is used by the game engine to:
-
-1. **Engine Systems**: Neverwinter Nights engine configuration
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `nwconfig.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: nwconfig-k1.md, nwconfig-k2.md
-- **Game Files**: nwconfig.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `RAM` |
+| `type` | Text, such as `NUMBER` |
+| `titlestrref` | Always empty |
+| `image` | Always `0` |
+| `passval` | Text or number, such as `Win98,WinME,WinNT2000,WinXP` |
+| `passstrref` | Always empty |
+| `failval` | Number, such as `63` |
+| `failstrref` | Always empty |
+| `warnval` | Text or number, such as `Win98,WinME,WinNT2000,WinXP` |
+| `warnstrref` | Always empty |
+| `shortwarnstrref` | Always empty |
+| `skipstrref` | Always empty |
+| `errorstrref` | Always empty |

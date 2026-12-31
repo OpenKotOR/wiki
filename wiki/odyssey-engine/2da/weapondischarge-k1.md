@@ -1,10 +1,6 @@
 # weapondischarge.2da - KotOR I
 
-This table shows the complete weapondischarge data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Weapon discharge effects
+This is the full contents of `weapondischarge.2da` in KotOR. For what the table is used for, see [weapondischarge.2da](weapondischarge.md).
 
 ## Data Table
 
@@ -74,14 +70,3 @@ Weapon discharge effects
 | 183_288 | **** | 1 | 1 | **** | 0 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 183_289 | **** | 1 | 1 | **** | 0 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 183_351 | **** | 1 | 1 | **** | 1033 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for weapon discharge effects.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Weapon discharge effects
-

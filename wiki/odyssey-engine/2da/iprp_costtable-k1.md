@@ -1,10 +1,6 @@
-# iprp_costtable.2da - KotOR I
+# iprp\_costtable.2da - KotOR I
 
-This table shows the complete iprp_costtable data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property cost table
+This is the full contents of `iprp_costtable.2da` in KotOR. For what the table is used for, see [iprp\_costtable.2da](iprp_costtable.md).
 
 ## Data Table
 
@@ -36,14 +32,3 @@ Item property cost table
 | 23 | IPRP_SPELLLVLIMM | Spell_Level_Immunity | 0 |
 | 24 | IPRP_ONHITCOST | OnHitCosts | 0 |
 | 25 | IPRP_ONHITDC | OnHitDC_saves | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property cost table.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property cost table
-

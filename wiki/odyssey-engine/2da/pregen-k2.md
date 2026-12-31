@@ -1,10 +1,6 @@
 # pregen.2da - KotOR II
 
-This table shows the complete pregen data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Pre-generated character definitions
+This is the full contents of `pregen.2da` in KotOR II. For what the table is used for, see [pregen.2da](pregen.md).
 
 ## Data Table
 
@@ -33,14 +29,3 @@ Pre-generated character definitions
 | 20 | FemSorceror | kerith |
 | 21 | FemWizard | aluviandarkstar |
 | 22 | DungeonMaster | dungeonmaster |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for pre-generated character definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Pre-generated character definitions
-

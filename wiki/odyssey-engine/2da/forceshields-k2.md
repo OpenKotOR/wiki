@@ -1,10 +1,6 @@
 # forceshields.2da - KotOR II
 
-This table shows the complete forceshields data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Force shield definitions
+This is the full contents of `forceshields.2da` in KotOR II. For what the table is used for, see [forceshields.2da](forceshields.md).
 
 ## Data Table
 
@@ -31,14 +27,3 @@ Force shield definitions
 | 18 | SHIELD_PLOT_MAN_M28aa | 2045 | -1 | 6272 | 2048 | 300 | 300 | 0 | 60 | 2032 | 1.5 | 61 | 2034 | 1 | 59 | 2035 | 2.5 | 65 | 2034 | 1.5 |
 | 19 | SHIELD_HEAT | 2045 | -1 | 6400 | 2048 | 300 | 20 | 0 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 20 | SHIELD_DREXL | 2046 | -1 | 16383 | 2048 | 300 | 90 | 0 | 60 | 2062 | 2.5 | 61 | 2053 | 1 | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for force shield definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Force shield definitions
-

@@ -1,10 +1,6 @@
 # loadscreens.2da - KotOR II
 
-This table shows the complete loadscreens data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Loading screen definitions
+This is the full contents of `loadscreens.2da` in KotOR II. For what the table is used for, see [loadscreens.2da](loadscreens.md).
 
 ## Data Table
 
@@ -97,14 +93,3 @@ Loading screen definitions
 | 906mal | LOAD_906MAL | MUS_A_900 |
 | 907mal | LOAD_907MAL | MUS_A_900 |
 | 950cor | LOAD_DEFAULT | MUS_MAIN |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for loading screen definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Loading screen definitions
-

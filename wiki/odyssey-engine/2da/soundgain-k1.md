@@ -1,10 +1,6 @@
 # soundgain.2da - KotOR I
 
-This table shows the complete soundgain data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Sound gain definitions
+This is the full contents of `soundgain.2da` in KotOR. For what the table is used for, see [soundgain.2da](soundgain.md).
 
 ## Data Table
 
@@ -25,14 +21,3 @@ Sound gain definitions
 | 12 | spellconjure | 127 | 45.0 | 100.0 |
 | 13 | gui | 50 | **** | **** |
 | 14 | voiceover | 127 | 40.0 | 100.5 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for sound gain definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Sound gain definitions
-

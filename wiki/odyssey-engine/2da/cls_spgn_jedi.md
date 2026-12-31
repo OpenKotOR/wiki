@@ -1,68 +1,24 @@
-# cls_spgn_jedi.2da
+# cls\_spgn\_jedi.2da
 
-Jedi spell gain table
+Number of spells of each spell level that a Jedi gets at each class level.
 
-## Overview
+## Contents
 
-The `cls_spgn_jedi.2da` file is a 2D array (2DA) that defines jedi spell gain table in KotOR. This file is essential for force power progression for jedi classes.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 20 | 9 | [Full table](cls_spgn_jedi-k1.md) |
+| KotOR II | 50 | 9 | [Full table](cls_spgn_jedi-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Force Systems |
-| **Importance** | High |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Force power progression for Jedi classes |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 20
-- **Columns**: 9
-
-### KotOR II
-- **Rows**: 50
-- **Columns**: 9
-
-## Data Tables
-
-- [KotOR I Data](cls_spgn_jedi-k1.md) - Complete cls_spgn_jedi data for KotOR I (20 rows, 9 columns)
-- [KotOR II Data](cls_spgn_jedi-k2.md) - Complete cls_spgn_jedi data for KotOR II (50 rows, 9 columns)
-
-## Usage in Game
-
-The `cls_spgn_jedi.2da` file is used by the game engine to:
-
-1. **Force Systems**: Force power progression for Jedi classes
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `cls_spgn_jedi.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: cls_spgn_jedi-k1.md, cls_spgn_jedi-k2.md
-- **Game Files**: cls_spgn_jedi.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `level` | Whole number, 1 to 50 |
+| `numspelllevels` | Always `1` |
+| `spelllevel0` | Whole number, 2 to 51 |
+| `spelllevel1` | Always empty |
+| `spelllevel2` | Always empty |
+| `spelllevel3` | Always empty |
+| `spelllevel4` | Always empty |
+| `spelllevel5` | Always empty |
+| `spelllevel6` | Always empty |

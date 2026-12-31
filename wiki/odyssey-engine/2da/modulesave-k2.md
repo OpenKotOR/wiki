@@ -1,10 +1,6 @@
 # modulesave.2da - KotOR II
 
-This table shows the complete modulesave data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Module save definitions
+This is the full contents of `modulesave.2da` in KotOR II. For what the table is used for, see [modulesave.2da](modulesave.md).
 
 ## Data Table
 
@@ -100,14 +96,3 @@ Module save definitions
 | 906mal | 906mal | 1 | yes | 130383 | **** | **** |
 | 907mal | 907mal | 1 | yes | 101628 | **** | **** |
 | 950cor | 950cor | 0 | yes | 130592 | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for module save definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Module save definitions
-

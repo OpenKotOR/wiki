@@ -1,10 +1,6 @@
 # itemprops.2da - KotOR I
 
-This table shows the complete itemprops data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item properties
+This is the full contents of `itemprops.2da` in KotOR. For what the table is used for, see [itemprops.2da](itemprops.md).
 
 ## Data Table
 
@@ -70,14 +66,3 @@ Item properties
 | 57 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1055 | Use_Limitation:_Feat |
 | 58 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | 1 | 1102 | Droid_Repair |
 | 59 | 1 | 1 | 1 | 1 | **** | **** | 1 | 1 | **** | **** | **** | **** | **** | 1 | **** | **** | 1 | **** | **** | **** | **** | 1 | **** | 1 | **** | 32229 | Disguise |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item properties.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item properties
-

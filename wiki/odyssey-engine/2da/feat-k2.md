@@ -1,10 +1,6 @@
 # feat.2da - KotOR II
 
-This table shows the complete feat data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Feat definitions
+This is the full contents of `feat.2da` in KotOR II. For what the table is used for, see [feat.2da](feat.md).
 
 ## Data Table
 
@@ -255,14 +251,3 @@ Feat definitions
 | 242 | PRECISE_SHOT_III | 48084 | 48087 | if_preshot03 | 12 | **** | **** | **** | **** | **** | **** | 240 | 241 | 0 | 0 | 1 | **** | **** | **** | 243 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | FEAT_MASTER_PRECISE_SHOT | 2 | 0 | 1 | -1 | **** | 1 | -1 | 33 | 3 | 12 | **** | 1 | -1 | -1 | **** | 1 | -1 | -1 | **** | 1 | -1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 4 | -1 | **** | 1 | -1 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0x00 | **** | 3 |
 | 243 | PRECISE_SHOT_IV | 121916 | 121917 | if_preshot04 | 16 | **** | **** | **** | **** | **** | **** | **** | 242 | 0 | 0 | 1 | **** | **** | **** | 244 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | FEAT_PRECISE_SHOT_IV | 2 | 0 | 1 | -1 | **** | 1 | -1 | 36 | 3 | 16 | **** | 1 | -1 | -1 | **** | 1 | -1 | -1 | **** | 1 | -1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 4 | -1 | **** | 1 | -1 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0x00 | **** | 1 |
 | 244 | PRECISE_SHOT_V | 121918 | 121919 | if_preshot05 | 20 | **** | **** | **** | **** | **** | **** | 243 | **** | 0 | 0 | 1 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | FEAT_PRECISE_SHOT_V | 2 | 0 | 1 | -1 | **** | 1 | -1 | 37 | 3 | 20 | **** | 1 | -1 | -1 | **** | 1 | -1 | -1 | **** | 1 | -1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 1 | -1 | **** | 4 | -1 | **** | 1 | -1 | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0x00 | **** | 2 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for feat definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Feat definitions
-

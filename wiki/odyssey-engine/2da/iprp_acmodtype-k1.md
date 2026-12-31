@@ -1,10 +1,6 @@
-# iprp_acmodtype.2da - KotOR I
+# iprp\_acmodtype.2da - KotOR I
 
-This table shows the complete iprp_acmodtype data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property AC modifier type
+This is the full contents of `iprp_acmodtype.2da` in KotOR. For what the table is used for, see [iprp\_acmodtype.2da](iprp_acmodtype.md).
 
 ## Data Table
 
@@ -15,14 +11,3 @@ Item property AC modifier type
 | 2 | 758 | AC_Armor |
 | 3 | 759 | AC_Shield |
 | 4 | 760 | AC_Deflection |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property ac modifier type.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property AC modifier type
-

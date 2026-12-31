@@ -1,10 +1,6 @@
 # heads.2da - KotOR I
 
-This table shows the complete heads data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Head appearance definitions
+This is the full contents of `heads.2da` in KotOR. For what the table is used for, see [heads.2da](heads.md).
 
 ## Data Table
 
@@ -117,14 +113,3 @@ Head appearance definitions
 | 104 | old_b_m2 | **** | **** | **** | **** | **** | **** |
 | 105 | old_w_f2 | **** | **** | **** | **** | **** | **** |
 | 106 | old_w_m2 | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for head appearance definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Head appearance definitions
-

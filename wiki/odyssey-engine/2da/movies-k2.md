@@ -1,10 +1,6 @@
 # movies.2da - KotOR II
 
-This table shows the complete movies data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Movie definitions
+This is the full contents of `movies.2da` in KotOR II. For what the table is used for, see [movies.2da](movies.md).
 
 ## Data Table
 
@@ -71,14 +67,3 @@ Movie definitions
 | malmov14 | 114722 | **** | 0 | 59 |
 | kremov01 | 134038 | **** | 0 | 60 |
 | scnmov01 | 131353 | **** | 0 | 61 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for movie definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Movie definitions
-

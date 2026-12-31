@@ -1,10 +1,6 @@
-# cls_atk_1.2da - KotOR II
+# cls\_atk\_1.2da - KotOR II
 
-This table shows the complete cls_atk_1 data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Attack bonus table 1
+This is the full contents of `cls_atk_1.2da` in KotOR II. For what the table is used for, see [cls\_atk\_1.2da](cls_atk_1.md).
 
 ## Data Table
 
@@ -60,14 +56,3 @@ Attack bonus table 1
 | 47 | 48 |
 | 48 | 49 |
 | 49 | 50 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for attack bonus table 1.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Attack bonus table 1
-

@@ -1,10 +1,6 @@
 # packftdruid1.2da - KotOR II
 
-This table shows the complete packftdruid1 data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `packftdruid1.2da` in KotOR II. For what the table is used for, see [packftdruid1.2da](packftdruid1.md).
 
 ## Data Table
 
@@ -123,14 +119,3 @@ Game data definitions
 | 110 | 1 | Ambidex |
 | 111 | 13 | ExtTurn |
 | 112 | 41 | TwoWeap |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

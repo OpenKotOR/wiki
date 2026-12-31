@@ -1,10 +1,6 @@
-# iprp_spells.2da - KotOR II
+# iprp\_spells.2da - KotOR II
 
-This table shows the complete iprp_spells data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property spells
+This is the full contents of `iprp_spells.2da` in KotOR II. For what the table is used for, see [iprp\_spells.2da](iprp_spells.md).
 
 ## Data Table
 
@@ -346,14 +342,3 @@ Item property spells
 | 333 | Special_Herb_Belladonna | **** | 1 | 1 | 2 | 409 | 1 | 0 | 1 | **** |
 | 334 | Special_Herb_Garlic | **** | 1 | 1 | 2 | 410 | 1 | 0 | 1 | **** |
 | 335 | ACTIVATE_ITEM_SELF | **** | 1 | 1 | 1 | 413 | 1 | 1 | 1 | iss_ActItem01 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property spells.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property spells
-

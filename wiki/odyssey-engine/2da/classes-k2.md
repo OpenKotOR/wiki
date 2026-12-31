@@ -1,10 +1,6 @@
 # classes.2da - KotOR II
 
-This table shows the complete classes data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Character class definitions
+This is the full contents of `classes.2da` in KotOR II. For what the table is used for, see [classes.2da](classes.md).
 
 ## Data Table
 
@@ -27,14 +23,3 @@ Character class definitions
 | 14 | SithMarauder | 48001 | **** | **** | **** | IR_SITHMAR | 10 | CLS_ATK_1 | SMA | CLS_ST_SITHMAR | SMA | 1 | SMA | **** | 1 | 1 | 14 | 14 | 14 | 14 | 12 | 10 | STR | 0x00 | 0x0 | CCLASS_SOLDIER | 6 | SMA | SMA |
 | 15 | SithLord | 48002 | **** | **** | **** | IR_SITHLORD | 6 | CLS_ATK_1 | SLD | CLS_ST_SITHLORD | SLD | 2 | SLD | **** | 1 | 1 | 10 | 16 | 10 | 14 | 14 | 12 | WIS | 0x00 | 0x0 | CCLASS_SOLDIER | 10 | SLD | SLD |
 | 16 | SithAssassin | 48003 | **** | **** | **** | IR_SITHASS | 8 | CLS_ATK_1 | SAS | CLS_ST_SITHASS | SAS | 3 | SAS | **** | 1 | 1 | 12 | 14 | 14 | 10 | 14 | 12 | DEX | 0x00 | 0x0 | CCLASS_SOLDIER | 8 | SAS | SAS |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for character class definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Character class definitions
-

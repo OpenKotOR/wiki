@@ -1,10 +1,6 @@
-# vfx_persistent.2da - KotOR II
+# vfx\_persistent.2da - KotOR II
 
-This table shows the complete vfx_persistent data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Persistent visual effects
+This is the full contents of `vfx_persistent.2da` in KotOR II. For what the table is used for, see [vfx\_persistent.2da](vfx_persistent.md).
 
 ## Data Table
 
@@ -13,14 +9,3 @@ Persistent visual effects
 | 0 | VFX_PLOT_AOE_KOR_HEAT | R | **** | 10 | 20 | **** | **** | **** | 0 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 1 | VFX_PLOT_AOE_KOR_COLD | R | **** | 10 | 20 | **** | **** | **** | 0 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 2 | VFX_PLOT_AOE_KOR_ELECTRICITY | R | **** | 10 | 20 | **** | **** | **** | 0 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for persistent visual effects.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Persistent visual effects
-

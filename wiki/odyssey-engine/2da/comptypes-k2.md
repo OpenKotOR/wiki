@@ -1,10 +1,6 @@
 # comptypes.2da - KotOR II
 
-This table shows the complete comptypes data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Component type definitions
+This is the full contents of `comptypes.2da` in KotOR II. For what the table is used for, see [comptypes.2da](comptypes.md).
 
 ## Data Table
 
@@ -12,14 +8,3 @@ Component type definitions
 |---|---|---|
 | 0 | Standard | pnl_compold |
 | 1 | Rakata | panel02 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for component type definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Component type definitions
-

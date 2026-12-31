@@ -1,10 +1,6 @@
 # inventorysnds.2da - KotOR II
 
-This table shows the complete inventorysnds data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Inventory sound definitions
+This is the full contents of `inventorysnds.2da` in KotOR II. For what the table is used for, see [inventorysnds.2da](inventorysnds.md).
 
 ## Data Table
 
@@ -43,14 +39,3 @@ Inventory sound definitions
 | 30 | Leather_hide | it_leather |
 | 31 | Small_glass_vial | it_vial |
 | 32 | Cystals_gems | it_crystalsaber |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for inventory sound definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Inventory sound definitions
-

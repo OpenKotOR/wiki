@@ -1,10 +1,6 @@
 # weaponsounds.2da - KotOR I
 
-This table shows the complete weaponsounds data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Weapon sound definitions
+This is the full contents of `weaponsounds.2da` in KotOR. For what the table is used for, see [weaponsounds.2da](weaponsounds.md).
 
 ## Data Table
 
@@ -14,14 +10,3 @@ Weapon sound definitions
 | 1 | Lightsaber | **** | cb_ls_hitsoft1 | cb_ls_hitsoft1 | cb_ls_hitsoft1 | cb_ls_hitsoft1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_ls_hithard1 | cb_pa_saber1 | cb_pa_saber1 | cb_ls_swingshrt1 | cb_ls_swingshrt2 | cb_ls_swingshrt3 | cb_ls_swinglong1 | cb_ls_swinglong2 | cb_ls_swinglong3 | cb_ls_twirl1 | cb_ls_twirl2 | cb_ls_twirl2 | cb_ls_clash1 | cb_ls_clash2 |
 | 2 | Blade | **** | cb_ht_bladeleth1 | cb_ht_bladeleth1 | cb_ht_bladeleth1 | cb_ht_bladeleth1 | cb_ht_bladearm1 | cb_ht_bladearm1 | cb_ht_bladefrce1 | cb_ht_bladefrce1 | cb_ht_blademetal | cb_ht_blademetal | cb_ht_bladewood | cb_ht_bladewood | cb_ht_bladestne | cb_ht_bladestne | cb_pa_blade1 | cb_pa_blade1 | cb_sw_blade1 | cb_sw_blade1 | cb_sw_blade1 | cb_sw_blade1 | cb_sw_blade1 | cb_sw_blade1 | cb_sw_blade1 | cb_sw_blade1 | cb_sw_blade1 | cb_pa_blade1 | cb_pa_blade1 |
 | 3 | Large_Blade | **** | cb_ht_bllrgleth1 | cb_ht_bllrgleth1 | cb_ht_bllrgleth1 | cb_ht_bllrgleth1 | cb_ht_bllrgarm1 | cb_ht_bllrgarm1 | cb_ht_bllrgfrce1 | cb_ht_bllrgfrce1 | cb_ht_bllrgmetal | cb_ht_bllrgmetal | cb_ht_bllrgwood | cb_ht_bllrgwood | cb_ht_bllrgstne | cb_ht_bllrgstne | cb_pa_bldlrg1 | cb_pa_bldlrg1 | cb_sw_bldlrg1 | cb_sw_bldlrg1 | cb_sw_bldlrg1 | cb_sw_bldlrg1 | cb_sw_bldlrg1 | cb_sw_bldlrg1 | cb_sw_bldlrg1 | cb_sw_bldlrg1 | cb_sw_bldlrg1 | cb_pa_bldlrg1 | cb_pa_bldlrg1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for weapon sound definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Weapon sound definitions
-

@@ -1,10 +1,6 @@
 # waypoint.2da - KotOR I
 
-This table shows the complete waypoint data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Waypoint definitions
+This is the full contents of `waypoint.2da` in KotOR. For what the table is used for, see [waypoint.2da](waypoint.md).
 
 ## Data Table
 
@@ -15,14 +11,3 @@ Waypoint definitions
 | 2 | red | gi_waypoint02 | **** |
 | 3 | green | gi_waypoint03 | **** |
 | 4 | yellow | gi_waypoint04 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for waypoint definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Waypoint definitions
-

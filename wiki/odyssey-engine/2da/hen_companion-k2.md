@@ -1,10 +1,6 @@
-# hen_companion.2da - KotOR II
+# hen\_companion.2da - KotOR II
 
-This table shows the complete hen_companion data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Companion definitions
+This is the full contents of `hen_companion.2da` in KotOR II. For what the table is used for, see [hen\_companion.2da](hen_companion.md).
 
 ## Data Table
 
@@ -18,14 +14,3 @@ Companion definitions
 | 5 | Panther | NW_AC_PANT | **** | **** |
 | 6 | Spider | NW_AC_SPID | **** | **** |
 | 7 | Direwolf | NW_AC_DWLF | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for companion definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Companion definitions
-

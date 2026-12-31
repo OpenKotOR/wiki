@@ -1,10 +1,6 @@
 # movies.2da - KotOR I
 
-This table shows the complete movies data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Movie definitions
+This is the full contents of `movies.2da` in KotOR. For what the table is used for, see [movies.2da](movies.md).
 
 ## Data Table
 
@@ -117,14 +113,3 @@ Movie definitions
 | live_53 | 42617 | **** | 0 | **** |
 | live_54 | 42618 | **** | 0 | **** |
 | live_55 | 42619 | **** | 0 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for movie definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Movie definitions
-

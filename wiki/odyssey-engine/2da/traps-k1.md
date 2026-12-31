@@ -1,10 +1,6 @@
 # traps.2da - KotOR I
 
-This table shows the complete traps data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Trap definitions
+This is the full contents of `traps.2da` in KotOR. For what the table is used for, see [traps.2da](traps.md).
 
 ## Data Table
 
@@ -24,14 +20,3 @@ Trap definitions
 | 11 | TRAP_POISON_GAS_DEADLY | k_trp_generic | 25 | 40 | 30 | 1289 | g_i_trapkit012 | **** | 1289 | v_mngas | cb_gr_poison |
 | 12 | TRAP_ROCK_FALL_2 | k_kor_rocks02 | 125 | 140 | 130 | 41892 | **** | **** | 41892 | v_mndeadfall_2 | pl_rooffall |
 | 13 | TRAP_ROCK_FALL_1 | k_kor_rocks01 | 125 | 140 | 130 | 38488 | **** | **** | 38488 | v_mndeadfall_1 | pl_rooffall |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for trap definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Trap definitions
-

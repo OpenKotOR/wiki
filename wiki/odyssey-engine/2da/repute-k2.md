@@ -1,10 +1,6 @@
 # repute.2da - KotOR II
 
-This table shows the complete repute data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Reputation definitions
+This is the full contents of `repute.2da` in KotOR II. For what the table is used for, see [repute.2da](repute.md).
 
 ## Data Table
 
@@ -34,14 +30,3 @@ Reputation definitions
 | 21 | Self_Loathing | 50 | 0 | 50 | 0 | 50 | 0 | 50 | 0 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 0 | 100 | 50 | 0 | 50 | 50 |
 | 22 | One_On_One | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 0 | 50 |
 | 23 | PartyPuppet | 50 | 100 | 50 | 100 | 50 | 50 | 50 | 100 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for reputation definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Reputation definitions
-

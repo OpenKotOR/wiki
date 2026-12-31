@@ -1,10 +1,6 @@
 # poison.2da - KotOR II
 
-This table shows the complete poison data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Poison definitions
+This is the full contents of `poison.2da` in KotOR II. For what the table is used for, see [poison.2da](poison.md).
 
 ## Data Table
 
@@ -23,14 +19,3 @@ Poison definitions
 | 10 | POISON_DAMAGE_KYBER_DART | 100 | 18 | 6 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 49135 | **** |
 | 11 | POISON_DAMAGE_KYBER_DART_HALF | 100 | 18 | 6 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 49135 | **** |
 | 12 | POISON_DAMAGE_TURRET_MINIGAME | 100 | 60 | 2 | 20 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | **** | 60 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for poison definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Poison definitions
-

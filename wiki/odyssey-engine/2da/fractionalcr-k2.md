@@ -1,10 +1,6 @@
 # fractionalcr.2da - KotOR II
 
-This table shows the complete fractionalcr data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Fractional challenge rating
+This is the full contents of `fractionalcr.2da` in KotOR II. For what the table is used for, see [fractionalcr.2da](fractionalcr.md).
 
 ## Data Table
 
@@ -15,14 +11,3 @@ Fractional challenge rating
 | 2 | 1/4 | **** | 4 | 0.20 |
 | 3 | 1/6 | **** | 6 | 0.15 |
 | 4 | 1/8 | **** | 8 | -99999 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for fractional challenge rating.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Fractional challenge rating
-

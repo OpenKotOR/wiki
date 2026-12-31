@@ -1,10 +1,6 @@
 # encdifficulty.2da - KotOR II
 
-This table shows the complete encdifficulty data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Encounter difficulty
+This is the full contents of `encdifficulty.2da` in KotOR II. For what the table is used for, see [encdifficulty.2da](encdifficulty.md).
 
 ## Data Table
 
@@ -15,14 +11,3 @@ Encounter difficulty
 | 2 | Normal | 1324 | 2 |
 | 3 | Hard | 1321 | 5 |
 | 4 | Impossible | 1322 | 9 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for encounter difficulty.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Encounter difficulty
-

@@ -1,68 +1,21 @@
 # modulesave.2da
 
-Module save definitions
+Settings for saving each module, such as whether it goes into saved games and whether the game saves when the player enters.
 
-## Overview
+## Contents
 
-The `modulesave.2da` file is a 2D array (2DA) that defines module save definitions in KotOR. This file is essential for module-specific save data.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 123 | 6 | [Full table](modulesave-k1.md) |
+| KotOR II | 90 | 6 | [Full table](modulesave-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Save Systems |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Module-specific save data |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 123
-- **Columns**: 6
-
-### KotOR II
-- **Rows**: 90
-- **Columns**: 6
-
-## Data Tables
-
-- [KotOR I Data](modulesave-k1.md) - Complete modulesave data for KotOR I (123 rows, 6 columns)
-- [KotOR II Data](modulesave-k2.md) - Complete modulesave data for KotOR II (90 rows, 6 columns)
-
-## Usage in Game
-
-The `modulesave.2da` file is used by the game engine to:
-
-1. **Save Systems**: Module-specific save data
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `modulesave.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: modulesave-k1.md, modulesave-k2.md
-- **Game Files**: modulesave.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `modulename` | Text, such as `danm13` |
+| `includeinsave` | `0` or `1` |
+| `autosaveonenter` | Text, such as `force` |
+| `areaname` | Text or number, such as `XXXXX` |
+| `savegroup` | Whole number, 1 to 99 |
+| `deletesavegrouponenter` | Whole number, 1 to 99 |

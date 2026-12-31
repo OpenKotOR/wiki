@@ -1,10 +1,6 @@
 # bodybag.2da - KotOR I
 
-This table shows the complete bodybag data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Body bag definitions
+This is the full contents of `bodybag.2da` in KotOR. For what the table is used for, see [bodybag.2da](bodybag.md).
 
 ## Data Table
 
@@ -20,14 +16,3 @@ Body bag definitions
 | 7 | Tuskan_Rag_Pile | 38151 | 178 | 0 |
 | 8 | RancorCorpse | 38151 | 217 | 1 |
 | 9 | KraytCorpse | 38151 | 218 | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for body bag definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Body bag definitions
-

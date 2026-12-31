@@ -1,77 +1,52 @@
 # Character Classes (classes.2da)
 
-The `classes.2da` file defines all available character classes in KotOR, including their base statistics, progression tables, and gameplay mechanics. This file is fundamental to character creation and class-based progression.
+Each row of `classes.2da` is a character class. The row number is the class ID used in creature templates, saved games and scripts.
 
-## File Structure
+## Columns
 
-The classes.2da file is a 2D array where:
-- **Rows**: Represent individual character classes
-- **Columns**: Define class properties and statistics
-- **Values**: Class-specific data for gameplay mechanics
+Several columns hold a short code instead of a number. The code is a table name (`CLS_ATK_1`), or the prefix of the columns to read in another table (`SOL` means `sol_list` in `feat.2da`).
 
-## Column Definitions
+### Name and Icon
 
-### Basic Information
-| Column | Type | Description |
-|--------|------|-------------|
-| `label` | String | Internal class identifier |
-| `name` | TLK ID | Display name (references TLK file) |
-| `plural` | TLK ID | Plural form of class name |
-| `lower` | TLK ID | Lowercase form of class name |
-| `description` | TLK ID | Class description text |
-| `icon` | String | Icon resource reference |
+| Column | Description |
+|--------|-------------|
+| `label` | Internal name. Not shown in the game. |
+| `name`, `description` | Row in the [talk table](../../file-types/tlk.md) for each text |
+| `plural`, `lower` | Empty in both games |
+| `icon` | Icon image |
+| `constant` | `CCLASS_SOLDIER` for every class |
 
-### Combat Statistics
-| Column | Type | Description |
-|--------|------|-------------|
-| `hitdie` | Integer | Hit die size (d6, d8, d10, d12) |
-| `attackbonustable` | String | Reference to attack bonus progression table |
-| `forcedie` | Integer | Force point die size (Jedi classes only) |
+### Hit Points, Force Points and Skills
 
-### Progression Tables
-| Column | Type | Description |
-|--------|------|-------------|
-| `featstable` | String | Reference to feat progression table |
-| `savingthrowtable` | String | Reference to saving throw progression table |
-| `skillstable` | String | Reference to skill progression table |
-| `spellgaintable` | String | Reference to spell point progression table |
-| `spellknowntable` | String | Reference to known spells table |
+| Column | Description |
+|--------|-------------|
+| `hitdie` | Hit points gained per level, before the Constitution modifier |
+| `forcedie` | Force points gained per level. `0` for classes without the Force. |
+| `skillpointbase` | Base number of skill points per level |
 
-### Skill System
-| Column | Type | Description |
-|--------|------|-------------|
-| `skillpointbase` | Integer | Base skill points per level |
-| `featgain` | String | Reference to feat gain table |
+### Linked Tables
 
-### Ability Scores
-| Column | Type | Description |
-|--------|------|-------------|
-| `str` | Integer | Base Strength score |
-| `dex` | Integer | Base Dexterity score |
-| `con` | Integer | Base Constitution score |
-| `wis` | Integer | Base Wisdom score |
-| `int` | Integer | Base Intelligence score |
-| `cha` | Integer | Base Charisma score |
-| `primaryabil` | String | Primary ability for the class |
+| Column | Description |
+|--------|-------------|
+| `attackbonustable` | Table with the base attack bonus per level: [cls_atk_1](cls_atk_1.md) or [cls_atk_2](cls_atk_2.md) |
+| `savingthrowtable` | Table with the saving throws per level, such as `CLS_ST_SOLDIER` |
+| `featstable` | Column prefix in [feat.2da](feats.md) |
+| `skillstable` | Column prefix in [skills.2da](skills.md) |
+| `featgain` | Column prefix in [featgain.2da](featgain.md), which holds the number of feats gained per level |
+| `spellgaintable` | Column in [classpowergain.2da](classpowergain.md), which holds the number of Force powers gained per level |
+| `spellknowntable` | Empty in both games |
+| `armorclasscolumn` | Column in [acbonus.2da](acbonus.md), which holds the defense bonus per level |
 
-### Class Properties
-| Column | Type | Description |
-|--------|------|-------------|
-| `playerclass` | Boolean | Can be selected by players |
-| `spellcaster` | Boolean | Can cast spells/use Force powers |
-| `alignrestrict` | Integer | Alignment restrictions (hex) |
-| `alignrstrcttype` | Integer | Type of alignment restriction |
-| `constant` | String | Class constant identifier |
+### Other
 
-### Challenge Rating (K1 Only)
-| Column | Type | Description |
-|--------|------|-------------|
-| `effcrlvl01` to `effcrlvl20` | Integer | Effective challenge rating per level |
-
-### Armor Class
-| Column | Type | Description |
-|--------|------|-------------|
-| `armorclasscolumn` | String | Reference to AC bonus table column |
+| Column | Description |
+|--------|-------------|
+| `str`, `dex`, `con`, `wis`, `int`, `cha` | Recommended ability scores, used when the game picks the scores for the player |
+| `primaryabil` | Main ability of the class |
+| `playerclass` | `1` for player classes. Only the two droid classes in KotOR have `0`. |
+| `spellcaster` | `1` if the class uses the Force |
+| `alignrestrict`, `alignrstrcttype` | Alignment limits. `0` for every class in both games. |
+| `effcrlvl01` to `effcrlvl20` | Effective challenge rating per level. `1` for every class and level. KotOR only. |
 
 ## KotOR I Classes
 
@@ -135,36 +110,9 @@ Other tables use short codes for the classes, in columns such as `scd_list` in [
 
 `sct` is the **Scout** and `scd` is the **Scoundrel**.
 
-## Usage in Game
-
-The classes.2da file is used to:
-
-1. **Character Creation**: Defines available classes for player selection
-2. **Class Progression**: Determines hit points, attack bonuses, and skill points
-3. **Ability Scores**: Sets base ability scores for each class
-4. **Table References**: Links to other progression tables (feats, skills, spells)
-5. **Combat Calculations**: Determines attack bonuses and hit points
-6. **Skill System**: Controls skill point allocation per level
+In KotOR, only the Soldier, Jedi Guardian, Combat Droid and Minion use `CLS_ATK_1`, which gives +1 attack bonus per level. The other classes use the slower `CLS_ATK_2`.
 
 ## Data Tables
 
-- [KotOR I Classes Data](classes-k1.md) - Complete class data for K1 with 9 classes
-- [KotOR II Classes Data](classes-k2.md) - Complete class data for K2 with 17 classes including new Sith and prestige classes
-
-## Technical Notes
-
-- Each row represents a unique character class
-- TLK IDs reference the talk table for localized text
-- Boolean values are stored as 0/1 in the 2DA format
-- Empty cells are represented as "****" in the 2DA format
-- Class constants are used in scripting and game logic
-- Alignment restrictions control class availability based on character alignment
-
-## Integration with Other Systems
-
-- **Character Creation**: Referenced during class selection
-- **Level Progression**: Used to determine class benefits per level
-- **Combat System**: Provides attack bonus and hit point calculations
-- **Skill System**: Controls skill point allocation and class skills
-- **Spell System**: Determines Force power availability and progression
-- **Equipment System**: Influences armor and weapon proficiency
+- [KotOR table](classes-k1.md) (9 classes)
+- [KotOR II table](classes-k2.md) (17 classes)

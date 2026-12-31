@@ -1,10 +1,6 @@
-# iprp_ammocost.2da - KotOR II
+# iprp\_ammocost.2da - KotOR II
 
-This table shows the complete iprp_ammocost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property ammo cost
+This is the full contents of `iprp_ammocost.2da` in KotOR II. For what the table is used for, see [iprp\_ammocost.2da](iprp_ammocost.md).
 
 ## Data Table
 
@@ -26,14 +22,3 @@ Item property ammo cost
 | 13 | **** | 3 | 7 | NW_WAMMAR006 | NW_WAMMBO006 | NW_WAMMBU006 |
 | 14 | **** | **** | **** | **** | **** | **** |
 | 15 | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property ammo cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property ammo cost
-

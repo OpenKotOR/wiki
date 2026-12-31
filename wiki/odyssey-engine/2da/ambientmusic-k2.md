@@ -1,10 +1,6 @@
 # ambientmusic.2da - KotOR II
 
-This table shows the complete ambientmusic data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Ambient music tracks
+This is the full contents of `ambientmusic.2da` in KotOR II. For what the table is used for, see [ambientmusic.2da](ambientmusic.md).
 
 ## Data Table
 
@@ -69,14 +65,3 @@ Ambient music tracks
 | 56 | 131346 | mus_a_800b | **** | **** | **** |
 | 57 | 131347 | mus_a_800core | **** | **** | **** |
 | 58 | 131348 | mus_a_900alt | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for ambient music tracks.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Ambient music tracks
-

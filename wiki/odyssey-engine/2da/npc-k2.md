@@ -1,10 +1,6 @@
 # npc.2da - KotOR II
 
-This table shows the complete npc data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-NPC definitions
+This is the full contents of `npc.2da` in KotOR II. For what the table is used for, see [npc.2da](npc.md).
 
 ## Data Table
 
@@ -25,14 +21,3 @@ NPC definitions
 | 12 | Remote | 0 |
 | 13 | GAME_XP_General | 100 |
 | 14 | PER_NPC_Bonus | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for npc definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: NPC definitions
-

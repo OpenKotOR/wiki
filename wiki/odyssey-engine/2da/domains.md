@@ -1,63 +1,31 @@
 # domains.2da
 
-Domain definitions
+Cleric domains and the spells and feats that they give.
 
-## Overview
+KotOR does not appear to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `domains.2da` file is a 2D array (2DA) that defines domain definitions in KotOR. This file is essential for force domains and specializations.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 22 | 15 | [Full table](domains-k1.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | Force Systems |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Force domains and specializations |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in KotOR I only.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 22
-- **Columns**: 15
-
-## Data Tables
-
-- [KotOR I Data](domains-k1.md) - Complete domains data for KotOR I (22 rows, 15 columns)
-
-## Usage in Game
-
-The `domains.2da` file is used by the game engine to:
-
-1. **Force Systems**: Force domains and specializations
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `domains.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: domains-k1.md, domains-k2.md
-- **Game Files**: domains.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `AIR` |
+| `name` | Always empty |
+| `description` | Always empty |
+| `icon` | Text, such as `ID_AIR` |
+| `level_1` | Whole number, 53 to 371 |
+| `level_2` | Whole number, 3 to 192 |
+| `level_3` | Whole number, 11 to 370 |
+| `level_4` | Whole number, 119 to 191 |
+| `level_5` | Whole number, 52 to 369 |
+| `level_6` | Whole number, 0 to 376 |
+| `level_7` | Whole number, 183 to 372 |
+| `level_8` | Always empty |
+| `level_9` | Always empty |
+| `grantedfeat` | Always empty |
+| `castablefeat` | `0` or `1`, or empty |

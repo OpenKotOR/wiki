@@ -1,10 +1,6 @@
 # credits.2da - KotOR I
 
-This table shows the complete credits data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Credit definitions
+This is the full contents of `credits.2da` in KotOR. For what the table is used for, see [credits.2da](credits.md).
 
 ## Data Table
 
@@ -26,14 +22,3 @@ Credit definitions
 | 13 | Quality_Assurance_Lead | 47870 |
 | 14 | Assistant_Producer | 42253 |
 | 15 | Drones | 42190 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for credit definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Credit definitions
-

@@ -1,10 +1,6 @@
 # upgradetypes.2da - KotOR II
 
-This table shows the complete upgradetypes data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Upgrade type definitions
+This is the full contents of `upgradetypes.2da` in KotOR II. For what the table is used for, see [upgradetypes.2da](upgradetypes.md).
 
 ## Data Table
 
@@ -22,14 +18,3 @@ Upgrade type definitions
 | 9 | Melee_Energy_Cell |
 | 10 | Armor_Overlay |
 | 11 | Armor_Underlay |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for upgrade type definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Upgrade type definitions
-

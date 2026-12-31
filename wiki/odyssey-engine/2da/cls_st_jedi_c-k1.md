@@ -1,10 +1,6 @@
-# cls_st_jedi_c.2da - KotOR I
+# cls\_st\_jedi\_c.2da - KotOR I
 
-This table shows the complete cls_st_jedi_c data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Jedi Consular saving throws
+This is the full contents of `cls_st_jedi_c.2da` in KotOR. For what the table is used for, see [cls\_st\_jedi\_c.2da](cls_st_jedi_c.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Jedi Consular saving throws
 | 17 | 18 | 11 | 8 | 11 |
 | 18 | 19 | 11 | 8 | 11 |
 | 19 | 20 | 12 | 9 | 12 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for jedi consular saving throws.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Jedi Consular saving throws
-

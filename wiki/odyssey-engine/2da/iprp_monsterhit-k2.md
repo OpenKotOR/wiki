@@ -1,10 +1,6 @@
-# iprp_monsterhit.2da - KotOR II
+# iprp\_monsterhit.2da - KotOR II
 
-This table shows the complete iprp_monsterhit data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property monster hit
+This is the full contents of `iprp_monsterhit.2da` in KotOR II. For what the table is used for, see [iprp\_monsterhit.2da](iprp_monsterhit.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Item property monster hit
 | 6 | 1087 | Instant_Kill | **** | **** | **** |
 | 7 | 885 | Sleep | **** | **** | **** |
 | 8 | 887 | Paralyze | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property monster hit.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property monster hit
-

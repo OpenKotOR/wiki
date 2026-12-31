@@ -1,10 +1,6 @@
-# iprp_abilities.2da - KotOR I
+# iprp\_abilities.2da - KotOR I
 
-This table shows the complete iprp_abilities data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property abilities
+This is the full contents of `iprp_abilities.2da` in KotOR. For what the table is used for, see [iprp\_abilities.2da](iprp_abilities.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Item property abilities
 | 3 | 722 | Intelligence |
 | 4 | 723 | Wisdom |
 | 5 | 724 | Charisma |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property abilities.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property abilities
-

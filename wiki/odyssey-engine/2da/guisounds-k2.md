@@ -1,10 +1,6 @@
 # guisounds.2da - KotOR II
 
-This table shows the complete guisounds data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-GUI sound definitions
+This is the full contents of `guisounds.2da` in KotOR II. For what the table is used for, see [guisounds.2da](guisounds.md).
 
 ## Data Table
 
@@ -29,14 +25,3 @@ GUI sound definitions
 | 16 | Upgrade | gui_upgrade |
 | 17 | DarkSide | mus_s_darkshort |
 | 18 | LightSide | mus_s_lightshort |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for gui sound definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: GUI sound definitions
-

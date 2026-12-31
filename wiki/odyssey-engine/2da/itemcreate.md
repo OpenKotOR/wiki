@@ -1,63 +1,22 @@
 # itemcreate.2da
 
-Game data definitions
+Items that can be made at a workbench. `skill` is the skill level needed and `base_skill` is the skill used, as a row of [`skills.2da`](skills.md).
 
-## Overview
+## Contents
 
-The `itemcreate.2da` file is a 2D array (2DA) that defines game data definitions in KotOR. This file is essential for game data and configuration.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR II | 209 | 8 | [Full table](itemcreate-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | General |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Game data and configuration |
-
-## Game Availability
-
-This 2DA file is available in KotOR II only.
-
-## Data Statistics
-
-### KotOR II
-- **Rows**: 209
-- **Columns**: 8
-
-## Data Tables
-
-- [KotOR II Data](itemcreate-k2.md) - Complete itemcreate data for KotOR II (209 rows, 8 columns)
-
-## Usage in Game
-
-The `itemcreate.2da` file is used by the game engine to:
-
-1. **General**: Game data and configuration
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `itemcreate.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: itemcreate-k1.md, itemcreate-k2.md
-- **Game Files**: itemcreate.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `u_r_targ_01` |
+| `skill` | Whole number, 1 to 32 |
+| `group` | Whole number, 0 to 4 |
+| `level` | Always `0` |
+| `align` | Always `0` |
+| `base_skill` | Whole number, 0 to 7 |
+| `dunno` | Always `0` |
+| `overridetag` | Text, such as `K_COMPUTER_SPIKE` |

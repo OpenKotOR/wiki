@@ -1,10 +1,6 @@
 # tilecolor.2da - KotOR I
 
-This table shows the complete tilecolor data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Tile color definitions
+This is the full contents of `tilecolor.2da` in KotOR. For what the table is used for, see [tilecolor.2da](tilecolor.md).
 
 ## Data Table
 
@@ -26,14 +22,3 @@ Tile color definitions
 | 13 | 0.35 | 0.35 | 0.35 |
 | 14 | 0.00 | 0.00 | 0.00 |
 | 15 | 1.00 | 1.00 | 1.00 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for tile color definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Tile color definitions
-

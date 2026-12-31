@@ -1,10 +1,6 @@
 # categories.2da - KotOR I
 
-This table shows the complete categories data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item categories
+This is the full contents of `categories.2da` in KotOR. For what the table is used for, see [categories.2da](categories.md).
 
 ## Data Table
 
@@ -25,14 +21,3 @@ Item categories
 | 13 | TALENT_CATEGORY_BENEFICIAL_PROTECTION_SINGLE |
 | 14 | TALENT_CATEGORY_BENEFICIAL_PROTECTION_AOE |
 | 15 | TALENT_CATEGORY_BENEFICIAL_SUMMON |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item categories.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item categories
-

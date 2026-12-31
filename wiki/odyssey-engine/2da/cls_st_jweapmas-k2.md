@@ -1,10 +1,6 @@
-# cls_st_jweapmas.2da - KotOR II
+# cls\_st\_jweapmas.2da - KotOR II
 
-This table shows the complete cls_st_jweapmas data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `cls_st_jweapmas.2da` in KotOR II. For what the table is used for, see [cls\_st\_jweapmas.2da](cls_st_jweapmas.md).
 
 ## Data Table
 
@@ -60,14 +56,3 @@ Game data definitions
 | 47 | 48 | 26 | 20 | 20 |
 | 48 | 49 | 26 | 20 | 20 |
 | 49 | 50 | 27 | 21 | 21 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

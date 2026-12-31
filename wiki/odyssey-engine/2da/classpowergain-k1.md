@@ -1,10 +1,6 @@
 # classpowergain.2da - KotOR I
 
-This table shows the complete classpowergain data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Class power gain progression
+This is the full contents of `classpowergain.2da` in KotOR. For what the table is used for, see [classpowergain.2da](classpowergain.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Class power gain progression
 | 17 | 18 | 1 | 1 | 1 |
 | 18 | 19 | 1 | 1 | 1 |
 | 19 | 20 | 1 | 1 | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for class power gain progression.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Class power gain progression
-

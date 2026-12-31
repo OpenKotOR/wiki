@@ -1,10 +1,6 @@
 # visemes.2da - KotOR II
 
-This table shows the complete visemes data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Viseme definitions
+This is the full contents of `visemes.2da` in KotOR II. For what the table is used for, see [visemes.2da](visemes.md).
 
 ## Data Table
 
@@ -26,14 +22,3 @@ Viseme definitions
 | 14 | Roar | **** | 13 |
 | 15 | Cage | **** | 14 |
 | 16 | Earth | **** | 15 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for viseme definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Viseme definitions
-

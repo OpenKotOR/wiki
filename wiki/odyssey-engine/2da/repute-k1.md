@@ -1,10 +1,6 @@
 # repute.2da - KotOR I
 
-This table shows the complete repute data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Reputation definitions
+This is the full contents of `repute.2da` in KotOR. For what the table is used for, see [repute.2da](repute.md).
 
 ## Data Table
 
@@ -31,14 +27,3 @@ Reputation definitions
 | 18 | Czerka | 0 | 50 | 0 | 50 | 50 | 0 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 100 | 100 | 0 |
 | 19 | Zone_Controller | 100 | 0 | 100 | 0 | 50 | 100 | 100 | 100 | 50 | 50 | 100 | 50 | 50 | 50 | 50 | 50 | 50 | 100 | 100 | 100 |
 | 20 | Sacrifice | 50 | 0 | 50 | 0 | 50 | 0 | 50 | 0 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 50 | 0 | 100 | 50 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for reputation definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Reputation definitions
-

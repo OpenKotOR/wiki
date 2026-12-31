@@ -1,10 +1,6 @@
 # itemvalue.2da - KotOR I
 
-This table shows the complete itemvalue data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item value definitions
+This is the full contents of `itemvalue.2da` in KotOR. For what the table is used for, see [itemvalue.2da](itemvalue.md).
 
 ## Data Table
 
@@ -70,14 +66,3 @@ Item value definitions
 | 57 | 58 | 0 | 13500000 | 13500000 |
 | 58 | 59 | 0 | 13500000 | 13500000 |
 | 59 | 60 | 0 | 13500000 | 13500000 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item value definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item value definitions
-

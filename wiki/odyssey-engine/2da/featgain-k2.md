@@ -1,10 +1,6 @@
 # featgain.2da - KotOR II
 
-This table shows the complete featgain data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Feat gain progression
+This is the full contents of `featgain.2da` in KotOR II. For what the table is used for, see [featgain.2da](featgain.md).
 
 ## Data Table
 
@@ -60,14 +56,3 @@ Feat gain progression
 | 47 | 48 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
 | 48 | 49 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 49 | 50 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for feat gain progression.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Feat gain progression
-

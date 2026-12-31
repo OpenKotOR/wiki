@@ -1,10 +1,6 @@
 # ranges.2da - KotOR II
 
-This table shows the complete ranges data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Range definitions
+This is the full contents of `ranges.2da` in KotOR II. For what the table is used for, see [ranges.2da](ranges.md).
 
 ## Data Table
 
@@ -31,14 +27,3 @@ Range definitions
 | 18 | PartyCombat | 35 | 20 | **** |
 | 19 | SpellRngThrow | 15 | 5 | **** |
 | 20 | DebugPolyRadius | 30.0 | 2.0 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for range definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Range definitions
-

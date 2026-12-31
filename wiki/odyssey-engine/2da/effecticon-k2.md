@@ -1,10 +1,6 @@
 # effecticon.2da - KotOR II
 
-This table shows the complete effecticon data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Effect icon definitions
+This is the full contents of `effecticon.2da` in KotOR II. For what the table is used for, see [effecticon.2da](effecticon.md).
 
 ## Data Table
 
@@ -124,14 +120,3 @@ Effect icon definitions
 | 111 | FORCE_POWER_BREATH_CONTROL | ip_breath | 1 | **** | 217 | 121910 |
 | 112 | ITEM_ABILITY_SONIC_MINE_STUN | iw_StunGren_001 | 0 | **** | 50 | 132463 |
 | 113 | MONSTER_ABILITY_SONIC_HOWL | ip_frcscream03 | 0 | **** | 218 | 42429 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for effect icon definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Effect icon definitions
-

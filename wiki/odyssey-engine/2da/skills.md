@@ -1,79 +1,34 @@
 # Skills (skills.2da)
 
-The `skills.2da` file defines all available skills in KotOR, including their properties, class availability, and usage mechanics. This file is essential for the skill system and character progression.
+Each row of `skills.2da` is a skill. Both games have the same eight skills.
 
-## File Structure
+## Columns
 
-The skills.2da file is a 2D array where:
-- **Rows**: Represent individual skills
-- **Columns**: Define skill properties and class availability
-- **Values**: Skill-specific data for gameplay mechanics
+### Skill
 
-## Column Definitions
+| Column | Description |
+|--------|-------------|
+| `label` | Internal name |
+| `name`, `description` | Row in the [talk table](../../file-types/tlk.md) for each text |
+| `icon` | Icon image |
+| `constant` | Name of the skill in scripts |
+| `keyability` | Ability that adds its modifier to the skill |
+| `untrained` | `1` if the skill can be used with no ranks |
+| `armorcheckpenalty` | `1` if the armor check penalty applies |
+| `allclassescanuse` | `1` for every skill |
+| `droidcanuse` | `1` if droids can use the skill |
+| `npccanuse` | `1` for every skill except Persuade |
+| `hostileskill` | `0` for every skill |
+| `category`, `maxcr` | Empty in both games |
 
-### Basic Information
-| Column | Type | Description |
-|--------|------|-------------|
-| `label` | String | Internal skill identifier |
-| `name` | TLK ID | Display name (references TLK file) |
-| `description` | TLK ID | Skill description text |
-| `icon` | String | Icon resource reference |
+### Classes
 
-### Skill Properties
-| Column | Type | Description |
-|--------|------|-------------|
-| `untrained` | Boolean | Can be used without training |
-| `keyability` | String | Primary ability score (STR, DEX, CON, WIS, INT, CHA) |
-| `armorcheckpenalty` | Boolean | Affected by armor check penalty |
-| `allclassescanuse` | Boolean | Available to all classes |
-| `category` | String | Skill category grouping |
-| `maxcr` | Integer | Maximum challenge rating |
-| `constant` | String | Skill constant identifier |
-| `hostileskill` | Boolean | Can be used in hostile situations |
+| Column | Description |
+|--------|-------------|
+| `xxx_class` | `1` if this is a class skill for the class, `0` if it is a cross-class skill |
+| `xxx_reco` | Order in which the skill is recommended for the class. `1` comes first. |
 
-### Class Availability (K1)
-| Column | Type | Description |
-|--------|------|-------------|
-| `scd_class` | Boolean | Available to Scoundrel class |
-| `scd_reco` | Boolean | Recommended for Scoundrel class |
-| `sol_class` | Boolean | Available to Soldier class |
-| `sol_reco` | Boolean | Recommended for Soldier class |
-| `sct_class` | Boolean | Available to Scout class |
-| `sct_reco` | Boolean | Recommended for Scout class |
-| `jcn_class` | Boolean | Available to Jedi Consular class |
-| `jcn_reco` | Boolean | Recommended for Jedi Consular class |
-| `jgd_class` | Boolean | Available to Jedi Guardian class |
-| `jgd_reco` | Boolean | Recommended for Jedi Guardian class |
-| `jsn_class` | Boolean | Available to Jedi Sentinel class |
-| `jsn_reco` | Boolean | Recommended for Jedi Sentinel class |
-| `drx_class` | Boolean | Available to Expert Droid class |
-| `drx_reco` | Boolean | Recommended for Expert Droid class |
-| `drc_class` | Boolean | Available to Combat Droid class |
-| `drc_reco` | Boolean | Recommended for Combat Droid class |
-
-### Class Availability (K2 Additional)
-| Column | Type | Description |
-|--------|------|-------------|
-| `sas_class` | Boolean | Available to Sith Assassin class |
-| `sas_reco` | Boolean | Recommended for Sith Assassin class |
-| `sld_class` | Boolean | Available to Sith Lord class |
-| `sld_reco` | Boolean | Recommended for Sith Lord class |
-| `sma_class` | Boolean | Available to Sith Marauder class |
-| `sma_reco` | Boolean | Recommended for Sith Marauder class |
-| `jwa_class` | Boolean | Available to Jedi Watchman class |
-| `jwa_reco` | Boolean | Recommended for Jedi Watchman class |
-| `jma_class` | Boolean | Available to Jedi Master class |
-| `jma_reco` | Boolean | Recommended for Jedi Master class |
-| `jwm_class` | Boolean | Available to Jedi Weapon Master class |
-| `jwm_reco` | Boolean | Recommended for Jedi Weapon Master class |
-| `tec_class` | Boolean | Available to Tech Specialist class |
-| `tec_reco` | Boolean | Recommended for Tech Specialist class |
-
-### General Availability
-| Column | Type | Description |
-|--------|------|-------------|
-| `droidcanuse` | Boolean | Available to droid classes |
-| `npccanuse` | Boolean | Available to NPCs |
+`xxx` is the class code, such as `sol` for the Soldier. See [Class Codes](classes.md#class-codes). KotOR has columns for eight classes. KotOR II adds `tec`, `jwm`, `jma`, `jwa`, `sma`, `sld` and `sas`.
 
 ## KotOR I Skills
 
@@ -127,36 +82,7 @@ KotOR II has the same eight skills. The only difference in these columns is the 
 | Sith Lord | Awareness, Persuade, Repair, Treat Injury |
 | Sith Assassin | Computer Use, Demolitions, Stealth, Awareness, Persuade, Security |
 
-## Usage in Game
-
-The skills.2da file is used to:
-
-1. **Character Creation**: Determines available skills for each class
-2. **Skill Checks**: Defines skill mechanics and requirements
-3. **Class Progression**: Controls which skills can be improved
-4. **Gameplay Mechanics**: Determines skill-based interactions
-5. **NPC Behavior**: Controls NPC skill usage
-6. **Equipment Requirements**: Some items require specific skills
-
 ## Data Tables
 
-- [KotOR I Skills Data](skills-k1.md) - Complete skill data for K1 with 8 skills and 9 classes
-- [KotOR II Skills Data](skills-k2.md) - Complete skill data for K2 with 8 skills and 16 classes including new Sith and prestige classes
-
-## Technical Notes
-
-- Each row represents a unique skill
-- TLK IDs reference the talk table for localized text
-- Boolean values are stored as 0/1 in the 2DA format
-- Empty cells are represented as "****" in the 2DA format
-- Skill constants are used in scripting and game logic
-- Class availability determines which classes can use each skill
-
-## Integration with Other Systems
-
-- **Character Creation**: Referenced during skill selection
-- **Level Progression**: Controls skill point allocation
-- **Combat System**: Some skills affect combat mechanics
-- **Dialogue System**: Persuade skill affects conversation options
-- **Equipment System**: Some items require specific skills
-- **Trap System**: Demolitions and Security skills for trap handling
+- [KotOR table](skills-k1.md)
+- [KotOR II table](skills-k2.md)

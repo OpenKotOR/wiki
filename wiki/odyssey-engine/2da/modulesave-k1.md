@@ -1,10 +1,6 @@
 # modulesave.2da - KotOR I
 
-This table shows the complete modulesave data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Module save definitions
+This is the full contents of `modulesave.2da` in KotOR. For what the table is used for, see [modulesave.2da](modulesave.md).
 
 ## Data Table
 
@@ -133,14 +129,3 @@ Module save definitions
 | m12ag | m12ag | 0 | no | **** | **** | **** |
 | m12mg | m12mg | 0 | no | **** | **** | **** |
 | m45mg | m45mg | 0 | no | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for module save definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Module save definitions
-

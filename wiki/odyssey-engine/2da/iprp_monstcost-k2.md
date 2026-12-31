@@ -1,10 +1,6 @@
-# iprp_monstcost.2da - KotOR II
+# iprp\_monstcost.2da - KotOR II
 
-This table shows the complete iprp_monstcost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property monster cost
+This is the full contents of `iprp_monstcost.2da` in KotOR II. For what the table is used for, see [iprp\_monstcost.2da](iprp_monstcost.md).
 
 ## Data Table
 
@@ -68,14 +64,3 @@ Item property monster cost
 | 55 | 862 | 8d20 | 12 | 8 | 20 |
 | 56 | 863 | 9d20 | 13.5 | 9 | 20 |
 | 57 | 864 | 10d20 | 15 | 10 | 20 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property monster cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property monster cost
-

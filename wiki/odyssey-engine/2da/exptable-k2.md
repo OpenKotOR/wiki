@@ -1,10 +1,6 @@
 # exptable.2da - KotOR II
 
-This table shows the complete exptable data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Experience point table
+This is the full contents of `exptable.2da` in KotOR II. For what the table is used for, see [exptable.2da](exptable.md).
 
 ## Data Table
 
@@ -61,14 +57,3 @@ Experience point table
 | 48 | 49 | 1176000 |
 | 49 | 50 | 1225000 |
 | 50 | 51 | 0xFFFFFFFF |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for experience point table.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Experience point table
-

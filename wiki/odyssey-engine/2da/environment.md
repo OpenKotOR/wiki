@@ -1,68 +1,59 @@
 # environment.2da
 
-Environment definitions
+Lighting, wind, weather and fog presets for areas.
 
-## Overview
+Neither game appears to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `environment.2da` file is a 2D array (2DA) that defines environment definitions in KotOR. This file is essential for environmental conditions and effects.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 24 | 42 | [Full table](environment-k1.md) |
+| KotOR II | 24 | 42 | [Full table](environment-k2.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | Environment Systems |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Environmental conditions and effects |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 24
-- **Columns**: 42
-
-### KotOR II
-- **Rows**: 24
-- **Columns**: 42
-
-## Data Tables
-
-- [KotOR I Data](environment-k1.md) - Complete environment data for KotOR I (24 rows, 42 columns)
-- [KotOR II Data](environment-k2.md) - Complete environment data for KotOR II (24 rows, 42 columns)
-
-## Usage in Game
-
-The `environment.2da` file is used by the game engine to:
-
-1. **Environment Systems**: Environmental conditions and effects
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `environment.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: environment-k1.md, environment-k2.md
-- **Game Files**: environment.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `ExteriorClear` |
+| `strref` | Always empty |
+| `daynight` | Text, such as `cycle` |
+| `light_amb_red` | Whole number, 0 to 128 |
+| `light_amb_green` | Whole number, 0 to 128 |
+| `light_amb_blue` | Whole number, 0 to 128 |
+| `light_diff_red` | Whole number, 0 to 255 |
+| `light_diff_green` | Whole number, 0 to 255 |
+| `light_diff_blue` | Whole number, 0 to 255 |
+| `light_shadows` | `0` or `1` |
+| `dark_amb_red` | Whole number, 0 to 70 |
+| `dark_amb_green` | Whole number, 0 to 67 |
+| `dark_amb_blue` | Whole number, 0 to 219 |
+| `dark_diff_red` | Whole number, 0 to 255 |
+| `dark_diff_green` | Whole number, 0 to 170 |
+| `dark_diff_blue` | Whole number, 0 to 200 |
+| `dark_shadows` | `0` or `1` |
+| `light_fog_red` | Whole number, 0 to 187 |
+| `light_fog_green` | Whole number, 0 to 187 |
+| `light_fog_blue` | Whole number, 0 to 187 |
+| `dark_fog_red` | Whole number, 0 to 180 |
+| `dark_fog_green` | Whole number, 0 to 175 |
+| `dark_fog_blue` | Whole number, 0 to 185 |
+| `light_fog` | Whole number, 0 to 15 |
+| `dark_fog` | Whole number, 0 to 30 |
+| `main1_color1` | Whole number, 0 to 31 |
+| `main1_color2` | Whole number, 0 to 16 |
+| `main1_color3` | Always `0` |
+| `main1_color4` | Always `0` |
+| `main2_color1` | Whole number, 0 to 31 |
+| `main2_color2` | Whole number, 0 to 13 |
+| `main2_color3` | Whole number, 0 to 2 |
+| `main2_color4` | Always `0` |
+| `secondary_color1` | Whole number, 0 to 12 |
+| `secondary_color2` | Whole number, 0 to 12 |
+| `secondary_color3` | Whole number, 0 to 8 |
+| `secondary_color4` | Whole number, 0 to 8 |
+| `wind` | Whole number, 0 to 2 |
+| `snow` | Whole number, 0 to 100 |
+| `rain` | Whole number, 0 to 100 |
+| `lightning` | Whole number, 0 to 50 |
+| `shadow_alpha` | Number, 0 to 0.6 |

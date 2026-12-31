@@ -1,10 +1,6 @@
-# iprp_onhitcost.2da - KotOR I
+# iprp\_onhitcost.2da - KotOR I
 
-This table shows the complete iprp_onhitcost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property on hit cost
+This is the full contents of `iprp_onhitcost.2da` in KotOR. For what the table is used for, see [iprp\_onhitcost.2da](iprp_onhitcost.md).
 
 ## Data Table
 
@@ -17,14 +13,3 @@ Item property on hit cost
 | 4 | 914 | Bonus_22 | 3 | 22 |
 | 5 | 915 | Bonus_24 | 3.5 | 24 |
 | 6 | 916 | Bonus_26 | 5 | 26 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property on hit cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property on hit cost
-

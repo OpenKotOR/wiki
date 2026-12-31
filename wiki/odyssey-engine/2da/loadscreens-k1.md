@@ -1,10 +1,6 @@
 # loadscreens.2da - KotOR I
 
-This table shows the complete loadscreens data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Loading screen definitions
+This is the full contents of `loadscreens.2da` in KotOR. For what the table is used for, see [loadscreens.2da](loadscreens.md).
 
 ## Data Table
 
@@ -22,14 +18,3 @@ Loading screen definitions
 | m12af | LOAD_TURRET | mus_loadscreen |
 | m12ag | LOAD_TURRET | mus_loadscreen |
 | m12ah | LOAD_TURRET | mus_loadscreen |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for loading screen definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Loading screen definitions
-

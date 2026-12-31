@@ -1,68 +1,44 @@
 # weaponsounds.2da
 
-Weapon sound definitions
+Sounds for each kind of weapon hitting each kind of armour or surface.
 
-## Overview
+## Contents
 
-The `weaponsounds.2da` file is a 2D array (2DA) that defines weapon sound definitions in KotOR. This file is essential for sound effects for weapons.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 4 | 29 | [Full table](weaponsounds-k1.md) |
+| KotOR II | 4 | 29 | [Full table](weaponsounds-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Audio Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Sound effects for weapons |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 4
-- **Columns**: 29
-
-### KotOR II
-- **Rows**: 4
-- **Columns**: 29
-
-## Data Tables
-
-- [KotOR I Data](weaponsounds-k1.md) - Complete weaponsounds data for KotOR I (4 rows, 29 columns)
-- [KotOR II Data](weaponsounds-k2.md) - Complete weaponsounds data for KotOR II (4 rows, 29 columns)
-
-## Usage in Game
-
-The `weaponsounds.2da` file is used by the game engine to:
-
-1. **Audio Systems**: Sound effects for weapons
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `weaponsounds.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: weaponsounds-k1.md, weaponsounds-k2.md
-- **Game Files**: weaponsounds.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `Unarmed` |
+| `pitchoffset` | Always empty |
+| `cloth0` | Text, such as `cb_ht_unarmleth1` |
+| `cloth1` | Text, such as `cb_ht_unarmleth1` |
+| `leather0` | Text, such as `cb_ht_unarmleth1` |
+| `leather1` | Text, such as `cb_ht_unarmleth1` |
+| `armor0` | Text, such as `cb_ht_unarmarm1` |
+| `armor1` | Text, such as `cb_ht_unarmarm1` |
+| `forcefield0` | Text, such as `cb_ht_unarmfrce1` |
+| `forcefield1` | Text, such as `cb_ht_unarmfrce1` |
+| `metal0` | Text, such as `cb_ht_unarmmetal` |
+| `metal1` | Text, such as `cb_ht_unarmmetal` |
+| `wood0` | Text, such as `cb_ht_unarmwood` |
+| `wood1` | Text, such as `cb_ht_unarmwood` |
+| `stone0` | Text, such as `cb_ht_unarmstne` |
+| `stone1` | Text, such as `cb_ht_unarmstne` |
+| `parry0` | Text, such as `cb_pa_unarm1` |
+| `parry1` | Text, such as `cb_pa_unarm1` |
+| `swingshort0` | Text, such as `cb_sw_unarmed1` |
+| `swingshort1` | Text, such as `cb_sw_unarmed1` |
+| `swingshort2` | Text, such as `cb_sw_unarmed1` |
+| `swinglong0` | Text, such as `cb_sw_unarmed1` |
+| `swinglong1` | Text, such as `cb_sw_unarmed1` |
+| `swinglong2` | Text, such as `cb_sw_unarmed1` |
+| `swingtwirl0` | Text, such as `cb_sw_unarmed1` |
+| `swingtwirl1` | Text, such as `cb_sw_unarmed1` |
+| `swingtwirl2` | Text, such as `cb_sw_unarmed1` |
+| `clash0` | Text, such as `cb_pa_unarm1` |
+| `clash1` | Text, such as `cb_pa_unarm1` |

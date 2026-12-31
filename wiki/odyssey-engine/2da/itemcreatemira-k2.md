@@ -1,10 +1,6 @@
 # itemcreatemira.2da - KotOR II
 
-This table shows the complete itemcreatemira data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `itemcreatemira.2da` in KotOR II. For what the table is used for, see [itemcreatemira.2da](itemcreatemira.md).
 
 ## Data Table
 
@@ -224,14 +220,3 @@ Game data definitions
 | 211 | w_rocket_03 | 15 | 4 | 0 | 0 | 5 | 0 | **** |
 | 212 | w_rocket_04 | 20 | 4 | 0 | 0 | 5 | 0 | **** |
 | 213 | w_rocket_05 | 25 | 4 | 0 | 0 | 5 | 0 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

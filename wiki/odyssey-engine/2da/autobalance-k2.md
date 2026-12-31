@@ -1,10 +1,6 @@
 # autobalance.2da - KotOR II
 
-This table shows the complete autobalance data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `autobalance.2da` in KotOR II. For what the table is used for, see [autobalance.2da](autobalance.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Game data definitions
 | 3 | Set_3 | 0.65 | 0.95 | 0.80 | 0.11 | 1.0 | -1 | 0.75 |
 | 4 | Set_4 | 0.70 | 1.0 | 0.90 | 0.135 | 1.0 | 1 | 0.75 |
 | 5 | Set_5 | 0.80 | 1.1 | 1.00 | 0.175 | 1.05 | 4 | 0.75 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

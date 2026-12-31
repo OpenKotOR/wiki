@@ -1,10 +1,6 @@
 # forceadjust.2da - KotOR II
 
-This table shows the complete forceadjust data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Force adjustment settings
+This is the full contents of `forceadjust.2da` in KotOR II. For what the table is used for, see [forceadjust.2da](forceadjust.md).
 
 ## Data Table
 
@@ -21,14 +17,3 @@ Force adjustment settings
 | 8 | 0.8 | 1.5 |
 | 9 | 0.7 | 1.5 |
 | 10 | 0.5 | 1.75 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for force adjustment settings.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Force adjustment settings
-

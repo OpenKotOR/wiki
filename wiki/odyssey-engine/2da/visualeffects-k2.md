@@ -1,10 +1,6 @@
 # visualeffects.2da - KotOR II
 
-This table shows the complete visualeffects data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Visual effect definitions
+This is the full contents of `visualeffects.2da` in KotOR II. For what the table is used for, see [visualeffects.2da](visualeffects.md).
 
 ## Data Table
 
@@ -177,14 +173,3 @@ Visual effect definitions
 | 9013 | VFX_IMP_FORCE_BODY_III | F | 0 | **** | **** | **** | **** | v_FBody3 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 9014 | VFX_IMP_DARK_SIDE | F | 0 | **** | **** | **** | **** | v_dark | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 9015 | VFX_IMP_LIGHT_SIDE | F | 0 | **** | **** | **** | **** | v_light | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for visual effect definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Visual effect definitions
-

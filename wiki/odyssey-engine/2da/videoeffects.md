@@ -1,68 +1,34 @@
 # videoeffects.2da
 
-Video effect definitions
+Colour effects for the whole screen, such as the security camera view.
 
-## Overview
+## Contents
 
-The `videoeffects.2da` file is a 2D array (2DA) that defines video effect definitions in KotOR. This file is essential for video and cinematic effects.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 3 | 7 | [Full table](videoeffects-k1.md) |
+| KotOR II | 16 | 15 | [Full table](videoeffects-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Visual Systems |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Video and cinematic effects |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 3
-- **Columns**: 7
-
-### KotOR II
-- **Rows**: 16
-- **Columns**: 15
-
-## Data Tables
-
-- [KotOR I Data](videoeffects-k1.md) - Complete videoeffects data for KotOR I (3 rows, 7 columns)
-- [KotOR II Data](videoeffects-k2.md) - Complete videoeffects data for KotOR II (16 rows, 15 columns)
-
-## Usage in Game
-
-The `videoeffects.2da` file is used by the game engine to:
-
-1. **Visual Systems**: Video and cinematic effects
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: [Binary 2DA](../../file-types/2da.md) (`2DA V2.b`)
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `videoeffects.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: videoeffects-k1.md, videoeffects-k2.md
-- **Game Files**: videoeffects.2da in game data
-- **Documentation**: This file and related 2DA documentation
+| Column | Game | Values |
+|--------|------|--------|
+| `label` | Both | Text, such as `VIDEO_EFFECT_SECURITY_CAMERA` |
+| `enablesaturation` | Both | `0` or `1` |
+| `modulationred_pc` | KotOR II | Number, 0 to 2.4 |
+| `modulationgreen_pc` | KotOR II | Number, 0 to 4 |
+| `modulationblue_pc` | KotOR II | Number, 0 to 2 |
+| `saturation_pc` | KotOR II | Number, 0 to 0.2 |
+| `modulationred_xbox` | KotOR II | Number, 0 to 2.5 |
+| `modulationgreen_xbox` | KotOR II | Number, 0 to 4 |
+| `modulationblue_xbox` | KotOR II | Number, 0 to 4.5 |
+| `saturation_xbox` | KotOR II | Number, 0 to 0.3 |
+| `modulationred` | KotOR | Number, 1 to 2.4 |
+| `modulationgreen` | KotOR | Number, 0.4 to 1.4 |
+| `modulationblue` | KotOR | Number, 0.4 to 2 |
+| `saturation` | KotOR | Number, 0.15 to 0.2 |
+| `enablescannoise` | Both | `0` or `1` |
+| `enableclairvoyance` | KotOR II | `0` or `1` |
+| `enableforcesight` | KotOR II | `0` or `1` |
+| `enableclairvoyancefull` | KotOR II | `0` or `1` |
+| `enablefury` | KotOR II | Whole number, 0 to 3 |

@@ -1,10 +1,6 @@
-# rrf_wav.2da - KotOR II
+# rrf\_wav.2da - KotOR II
 
-This table shows the complete rrf_wav data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-RRF WAV definitions
+This is the full contents of `rrf_wav.2da` in KotOR II. For what the table is used for, see [rrf\_wav.2da](rrf_wav.md).
 
 ## Data Table
 
@@ -31,14 +27,3 @@ RRF WAV definitions
 | 18 | pl_Placeables | pl_ | **** |
 | 19 | K2_Ambients | amb_ | **** |
 | 20 | K2_AmbientBed | bed_ | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for rrf wav definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: RRF WAV definitions
-

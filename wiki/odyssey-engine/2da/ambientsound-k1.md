@@ -1,10 +1,6 @@
 # ambientsound.2da - KotOR I
 
-This table shows the complete ambientsound data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Ambient sound effects
+This is the full contents of `ambientsound.2da` in KotOR. For what the table is used for, see [ambientsound.2da](ambientsound.md).
 
 ## Data Table
 
@@ -58,14 +54,3 @@ Ambient sound effects
 | 46 | 38679 | al_en_rmmtarsml | **** | **** | **** | **** | **** | **** | **** | **** |
 | 47 | 38680 | al_en_rmmtarmed | **** | **** | **** | **** | **** | **** | **** | **** |
 | 48 | 38681 | al_en_rmmtarlrg | **** | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for ambient sound effects.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Ambient sound effects
-

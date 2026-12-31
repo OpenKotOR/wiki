@@ -1,10 +1,6 @@
-# hen_familiar.2da - KotOR II
+# hen\_familiar.2da - KotOR II
 
-This table shows the complete hen_familiar data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Familiar definitions
+This is the full contents of `hen_familiar.2da` in KotOR II. For what the table is used for, see [hen\_familiar.2da](hen_familiar.md).
 
 ## Data Table
 
@@ -18,14 +14,3 @@ Familiar definitions
 | 5 | Icemephit | NW_FM_ICE | **** | **** |
 | 6 | Pixie | NW_FM_PIXI | **** | **** |
 | 7 | Raven | NW_FM_RAVE | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for familiar definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Familiar definitions
-

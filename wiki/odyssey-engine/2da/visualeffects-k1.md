@@ -1,10 +1,6 @@
 # visualeffects.2da - KotOR I
 
-This table shows the complete visualeffects data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Visual effect definitions
+This is the full contents of `visualeffects.2da` in KotOR. For what the table is used for, see [visualeffects.2da](visualeffects.md).
 
 ## Data Table
 
@@ -154,14 +150,3 @@ Visual effect definitions
 | 8000 | VFX_DUR_DISTORTION | D | 0 | **** | **** | **** | **** | **** | **** | **** | **** | **** | 1800 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 8001 | VFX_DUR_CLOAK_REMOVAL | F | 0 | **** | **** | **** | **** | **** | **** | **** | 1423 | v_dur_cloakoff | 1800 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
 | 8002 | VFX_DUR_STEALTH_FIELD | D | 0 | **** | **** | **** | **** | **** | **** | **** | **** | **** | 1426 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for visual effect definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Visual effect definitions
-

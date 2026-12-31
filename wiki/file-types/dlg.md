@@ -245,5 +245,5 @@ Each voice-over file can have a [LIP file](lip.md) with the same name for the sp
 ## Technical Notes
 
 - Nodes are linked by position. Removing or reordering a node means updating every link that points to it.
-- Scripts are named without an extension, and the compiled `.ncs` file is what runs.
+- Scripts are named without an extension, and the compiled [`.ncs` file](ncs.md) is what runs.
 - TSL conversations take their sound from the DLG and not from [`dialog.tlk`](tlk.md), where almost no entries have a sound name.

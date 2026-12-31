@@ -28,8 +28,8 @@ This is the list of types that both games know. The **In archives** column marks
 | 2005 | 0x07D5 | `.fnt` | Font |  |
 | 2007 | 0x07D7 | `.lua` | Lua script |  |
 | 2008 | 0x07D8 | `.slt` | — |  |
-| 2009 | 0x07D9 | `.nss` | Script source | Yes |
-| 2010 | 0x07DA | `.ncs` | Compiled script | Yes |
+| 2009 | 0x07D9 | `.nss` | [Script source](./ncs.md) | Yes |
+| 2010 | 0x07DA | `.ncs` | [Compiled script](./ncs.md) | Yes |
 | 2011 | 0x07DB | `.mod` | [Module archive](./erf.md) |  |
 | 2012 | 0x07DC | `.are` | [Area properties](./are.md) | Yes |
 | 2013 | 0x07DD | `.set` | Tileset |  |

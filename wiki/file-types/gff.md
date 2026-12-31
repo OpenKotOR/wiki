@@ -148,7 +148,7 @@ Three floats: X, Y, Z.
 | [GIT](git.md) | Objects placed in an area |
 | [GUI](gui.md) | Interface layout |
 | [IFO](ifo.md) | Module information |
-| ITP | Toolset palette |
+| [ITP](itp.md) | Toolset palette |
 | [JRL](jrl.md) | Journal |
 | [PTH](pth.md) | Path points |
 | [UTC](utc.md) | Creature template |

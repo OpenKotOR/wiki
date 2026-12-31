@@ -12,6 +12,7 @@
 - [GIT](./git.md)
 - [GUI](./gui.md)
 - [IFO](./ifo.md)
+- [ITP](./itp.md)
 - [JRL](./jrl.md)
 - [KEY](./key.md)
 - [LIP](./lip.md)

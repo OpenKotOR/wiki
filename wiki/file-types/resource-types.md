@@ -45,7 +45,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2026 | 0x07EA | `.btc` | Creature template (old) | Yes |
 | 2027 | 0x07EB | `.utc` | [Creature template](./utc.md) | Yes |
 | 2029 | 0x07ED | `.dlg` | [Dialogue](./dlg.md) | Yes |
-| 2030 | 0x07EE | `.itp` | Toolset palette | Yes |
+| 2030 | 0x07EE | `.itp` | [Toolset palette](./itp.md) | Yes |
 | 2031 | 0x07EF | `.btt` | Trigger template (old) |  |
 | 2032 | 0x07F0 | `.utt` | [Trigger template](./utt.md) | Yes |
 | 2033 | 0x07F1 | `.dds` | DDS image |  |

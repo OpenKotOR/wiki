@@ -31,7 +31,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2009 | 0x07D9 | `.nss` | Script source | Yes |
 | 2010 | 0x07DA | `.ncs` | Compiled script | Yes |
 | 2011 | 0x07DB | `.mod` | [Module archive](./erf.md) |  |
-| 2012 | 0x07DC | `.are` | Area properties | Yes |
+| 2012 | 0x07DC | `.are` | [Area properties](./are.md) | Yes |
 | 2013 | 0x07DD | `.set` | Tileset |  |
 | 2014 | 0x07DE | `.ifo` | Module information | Yes |
 | 2015 | 0x07DF | `.bic` | Player character | Yes |

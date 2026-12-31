@@ -74,7 +74,7 @@ These commands go on the bump map:
 | `arturo` | Generated moving pattern, used for energy effects |
 | `random` | Random noise |
 | `ringtexdistort` | Ring-shaped distortion |
-| `dirty`, `dirty2`, `dirty3` | TSL only |
+| `dirty`, `dirty2`, `dirty3` | Noise set up by the area, in TSL only. See [Dirty Textures](are.md#dirty-textures) |
 | `life`, `perlin`, `wave` | Supported, but not used by the games' textures |
 
 | Command | Used with | Description |

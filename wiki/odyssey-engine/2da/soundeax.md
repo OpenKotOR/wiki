@@ -1,6 +1,6 @@
 # soundeax.2da
 
-Names of environmental sound effects.
+Names of the EAX presets, which add echo to suit a place. The row numbers match the `EnvAudio` numbers that areas give their rooms. See [EAX Presets](../../file-types/are.md#eax-presets).
 
 Neither game appears to use this table. Its name is not in the game program or in any table that the program loads.
 

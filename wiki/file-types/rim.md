@@ -38,7 +38,7 @@ A module is split over several files in the `modules` folder:
 
 | File | Contents |
 |------|----------|
-| `<module>.rim` | The area: ARE, GIT and IFO files |
+| `<module>.rim` | The area: [ARE](are.md), GIT and IFO files |
 | `<module>_s.rim` | The other resources, such as templates and scripts |
 | `<module>_dlg.erf` | Dialogue, in TSL only. This is an [ERF](erf.md) file |
 

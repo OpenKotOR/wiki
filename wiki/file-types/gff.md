@@ -141,7 +141,7 @@ Three floats: X, Y, Z.
 
 | Type | Contents |
 |------|----------|
-| ARE | Area properties |
+| [ARE](are.md) | Area properties |
 | BIC | Player character |
 | [DLG](dlg.md) | Dialogue |
 | FAC | Factions |

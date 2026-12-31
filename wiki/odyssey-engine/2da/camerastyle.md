@@ -1,6 +1,6 @@
 # camerastyle.2da
 
-Camera settings for areas, such as distance, pitch, height and viewing angle. Each area chooses a row.
+Camera settings for areas, such as distance, pitch, height and viewing angle. Each area chooses a row with `CameraStyle` in its [ARE](../../file-types/are.md) file.
 
 ## Contents
 

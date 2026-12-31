@@ -1,6 +1,7 @@
 # File Types
 
 - [2DA](./2da.md)
+- [ARE](./are.md)
 - [Audio Files](./audio-files.md)
 - [BIF](./bif.md)
 - [DLG](./dlg.md)

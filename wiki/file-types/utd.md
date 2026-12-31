@@ -2,7 +2,7 @@
 
 A UTD file describes one kind of door in *Star Wars: Knights of the Old Republic* (KotOR) or *The Sith Lords* (TSL): its name, model, lock, trap and scripts. It is a [GFF](gff.md) file with the type `UTD `.
 
-A template doesn't say where a door stands or where it leads. That comes from the area's GIT file (see [Doors in Areas](#doors-in-areas)).
+A template doesn't say where a door stands or where it leads. That comes from the area's [GIT](git.md) file (see [Doors in Areas](#doors-in-areas)).
 
 ## File Structure
 

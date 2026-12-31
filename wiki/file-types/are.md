@@ -2,7 +2,7 @@
 
 An ARE file describes an area of *Star Wars: Knights of the Old Republic* (KotOR) or *The Sith Lords* (TSL): its name, light, fog, weather, grass, map, rooms and scripts. It is a [GFF](gff.md) file with the type `ARE `.
 
-An area needs other files too. The [LYT](lyt.md) file places its rooms, the [VIS](vis.md) file says which rooms can be seen from each other, and the GIT file lists the creatures, doors and other objects in it.
+An area needs other files too. The [LYT](lyt.md) file places its rooms, the [VIS](vis.md) file says which rooms can be seen from each other, and the [GIT](git.md) file lists the creatures, doors and other objects in it.
 
 ## File Structure
 

@@ -7,6 +7,7 @@
 - [DLG](./dlg.md)
 - [ERF](./erf.md)
 - [GFF](./gff.md)
+- [GIT](./git.md)
 - [KEY](./key.md)
 - [LIP](./lip.md)
 - [LTR](./ltr.md)

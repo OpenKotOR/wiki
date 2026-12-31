@@ -4,7 +4,7 @@ A UTS file describes a sound that plays in an area of *Star Wars: Knights of the
 
 Both games read the same fields and use them in the same way.
 
-A template doesn't say where the sound is. That comes from the area's GIT file (see [Sounds in Areas](#sounds-in-areas)).
+A template doesn't say where the sound is. That comes from the area's [GIT](git.md) file (see [Sounds in Areas](#sounds-in-areas)).
 
 ## File Structure
 

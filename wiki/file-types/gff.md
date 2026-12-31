@@ -145,7 +145,7 @@ Three floats: X, Y, Z.
 | BIC | Player character |
 | [DLG](dlg.md) | Dialogue |
 | FAC | Factions |
-| GIT | Objects placed in an area |
+| [GIT](git.md) | Objects placed in an area |
 | GUI | Interface layout |
 | IFO | Module information |
 | ITP | Toolset palette |

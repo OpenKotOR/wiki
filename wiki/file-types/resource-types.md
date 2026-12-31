@@ -39,7 +39,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2017 | 0x07E1 | `.2da` | [Data table](./2da.md) | Yes |
 | 2018 | 0x07E2 | `.tlk` | [Talk table](./tlk.md) |  |
 | 2022 | 0x07E6 | `.txi` | [Texture information](./txi.md) | Yes |
-| 2023 | 0x07E7 | `.git` | Objects placed in an area | Yes |
+| 2023 | 0x07E7 | `.git` | [Objects placed in an area](./git.md) | Yes |
 | 2024 | 0x07E8 | `.bti` | Item template (old) | Yes |
 | 2025 | 0x07E9 | `.uti` | [Item template](./uti.md) | Yes |
 | 2026 | 0x07EA | `.btc` | Creature template (old) | Yes |

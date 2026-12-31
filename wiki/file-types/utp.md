@@ -2,7 +2,7 @@
 
 A UTP file describes one kind of placeable in *Star Wars: Knights of the Old Republic* (KotOR) or *The Sith Lords* (TSL): its name, model, contents, lock and scripts. Placeables are objects such as containers, computers, corpses and scenery. It is a [GFF](gff.md) file with the type `UTP `.
 
-A template doesn't say where a placeable stands. That comes from the area's GIT file (see [Placeables in Areas](#placeables-in-areas)).
+A template doesn't say where a placeable stands. That comes from the area's [GIT](git.md) file (see [Placeables in Areas](#placeables-in-areas)).
 
 ## File Structure
 

@@ -112,7 +112,7 @@ The game pauses while the shop is open. `OnOpenStore` runs with the shop as `OBJ
 
 ## Merchants in Areas
 
-The `StoreList` in an area's GIT file places the shops. Each entry has the struct type 11, and the games skip any other.
+The `StoreList` in an area's [GIT](git.md) file places the shops. Each entry has the struct type 11, and the games skip any other.
 
 | Field | Type | Description |
 |-------|------|-------------|

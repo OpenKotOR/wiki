@@ -56,7 +56,7 @@ Tracks and obstacles are used only in minigame areas. Other areas ignore them.
 
 ### Door Hooks
 
-A door hook marks a place in a room where a door fits. Both games load the hooks, but never use them for anything. The doors in an area, with their positions and rotations, come from the [`Door List`](utd.md#doors-in-areas) in its GIT file, so changing a door hook has no effect in the game. Hooks are still useful in an editor, to show where doors belong.
+A door hook marks a place in a room where a door fits. Both games load the hooks, but never use them for anything. The doors in an area, with their positions and rotations, come from the [`Door List`](utd.md#doors-in-areas) in its [GIT](git.md) file, so changing a door hook has no effect in the game. Hooks are still useful in an editor, to show where doors belong.
 
 | Value | Description |
 |-------|-------------|

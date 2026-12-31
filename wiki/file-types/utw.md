@@ -4,7 +4,7 @@ A UTW file describes a waypoint, an invisible marker in an area of *Star Wars: K
 
 Both games read the same fields and use them in the same way.
 
-The games don't open the template for a waypoint placed in an area. The area's GIT file holds a full copy of the fields instead (see [Waypoints in Areas](#waypoints-in-areas)). They open a UTW file only when a script creates a waypoint.
+The games don't open the template for a waypoint placed in an area. The area's [GIT](git.md) file holds a full copy of the fields instead (see [Waypoints in Areas](#waypoints-in-areas)). They open a UTW file only when a script creates a waypoint.
 
 ## File Structure
 

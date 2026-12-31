@@ -179,7 +179,7 @@ Each `{module}.sav` is another `MOD V1.0` archive with three resources:
 
 | Resource | Contents |
 |----------|----------|
-| `{area}.git` | Everything placed in the area, in its current state: creatures, doors, placeables, triggers, sounds, stores and items, along with the area's local variables |
+| `{area}.git` | [Everything placed in the area](git.md), in its current state: creatures, doors, placeables, triggers, sounds, stores and items, along with the area's local variables |
 | `{area}.are` | The area's [properties](are.md), carried over from the module |
 | `Module.ifo` | Module properties, game time, queued events, module local variables and the player character |
 

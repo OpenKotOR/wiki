@@ -4,7 +4,7 @@ A UTT file describes one kind of trigger in *Star Wars: Knights of the Old Repub
 
 There are three types: generic triggers that run scripts, transitions that lead to another module, and mines.
 
-A template doesn't say where a trigger is or what shape it has. That comes from the area's GIT file (see [Triggers in Areas](#triggers-in-areas)).
+A template doesn't say where a trigger is or what shape it has. That comes from the area's [GIT](git.md) file (see [Triggers in Areas](#triggers-in-areas)).
 
 ## File Structure
 

@@ -4,7 +4,7 @@ A UTE file describes one kind of encounter in *Star Wars: Knights of the Old Rep
 
 The two games read almost the same fields but choose the creatures in different ways. See [Choosing Creatures](#choosing-creatures).
 
-A template doesn't say where an encounter is, what shape it has or where its creatures appear. That comes from the area's GIT file (see [Encounters in Areas](#encounters-in-areas)).
+A template doesn't say where an encounter is, what shape it has or where its creatures appear. That comes from the area's [GIT](git.md) file (see [Encounters in Areas](#encounters-in-areas)).
 
 ## File Structure
 

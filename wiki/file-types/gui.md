@@ -182,10 +182,10 @@ Only the `WIDTH` of its `EXTENT` matters. The list box sets the position and hei
 | Field | Type | Description |
 |-------|------|-------------|
 | `IMAGE` | CResRef | Image to use |
-| `ALIGNMENT` | INT | Uses the same numbers as [text](#text). Always 18 |
-| `DRAWSTYLE` | INT | Always 0 |
-| `FLIPSTYLE` | INT | Always 0 |
-| `ROTATE` | FLOAT | Angle in degrees. Always 0 |
+| `ALIGNMENT` | INT | Position of the image when `DRAWSTYLE` is 1. Uses the same numbers as [text](#text). Always 18 |
+| `DRAWSTYLE` | INT | 0 stretches the image to fit. 1 keeps its own size, or shrinks it if it is too big. Always 0 |
+| `FLIPSTYLE` | INT | 0 for none, 4 to flip top to bottom, 8 to flip left to right. Has no effect on `DIR`, which the game flips itself. Always 0 |
+| `ROTATE` | FLOAT | Angle in degrees, rounded to the nearest quarter turn. Always 0 |
 
 ## Screen Sizes
 
@@ -208,7 +208,7 @@ The main menu always uses `mainmenu`. KotOR never uses `mainmenu8x6`, `mainmenu1
 
 ### TSL
 
-TSL scales most of its screens to fit the resolution. It treats a file's positions and sizes as if the screen were 800×600, whatever the size of the panel.
+TSL scales its screens to fit the resolution. The one exception is the conversation screen, `dialog_p`, which the game sizes and places itself. For the others, TSL treats a file's positions and sizes as if the screen were 800×600, whatever the size of the panel.
 
 File names end in `_p` for PC or `_x` for Xbox. **The PC version only uses the `_p` files.**
 

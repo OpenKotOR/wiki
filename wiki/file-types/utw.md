@@ -11,7 +11,7 @@ The games don't open the template for a waypoint placed in an area. The area's [
 | Field | Type | Description |
 |-------|------|-------------|
 | `Tag` | CExoString | Tag that scripts, doors and triggers use to find the waypoint. Upper and lower case don't matter |
-| `LocalizedName` | CExoLocString | Name |
+| `LocalizedName` | CExoLocString | Name. Scripts can read it with `GetName`. The area map shows `MapNote` instead |
 | `HasMapNote` | BYTE | 1 if the waypoint has a note on the area map |
 | `MapNoteEnabled` | BYTE | 1 if the note is turned on from the start |
 | `MapNote` | CExoLocString | Text of the note |

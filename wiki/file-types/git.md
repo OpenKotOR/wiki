@@ -55,7 +55,7 @@ A creature isn't created if its template is missing.
 | `XPosition`, `YPosition`, `ZPosition` | FLOAT | Position |
 | `XOrientation`, `YOrientation` | FLOAT | Direction, in the same form as a creature's |
 
-The games hardly use this list. Only two areas in KotOR have any items in it, `m50aa` with 49 and `m14ae` with one, and none in TSL do. Items are normally put in containers instead.
+The games hardly use this list. Only two areas in KotOR have any items in it, and none in TSL do. Yavin Station (`m50aa`, in the module `liv_m99aa`) has 49, and `m14ae` has one. Items are normally put in containers instead.
 
 ## Cameras
 

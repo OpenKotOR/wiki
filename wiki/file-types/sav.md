@@ -102,7 +102,7 @@ GFF labels hold 16 characters, so some names below are cut short in the file its
 | `PT_FB_MSG_LIST` | List | Feedback log: `PT_FB_MSG_MSG` (CExoString), `PT_FB_MSG_TYPE` (DWORD), `PT_FB_MSG_COLOR` (BYTE) |
 | `PT_DLG_MSG_LIST` | List | Dialogue log: `PT_DLG_MSG_SPKR` (CExoString), `PT_DLG_MSG_MSG` (CExoString) |
 | `PT_COST_MULT_LIS` | List | Price multiplier for each row of [`baseitems.2da`](../odyssey-engine/2da/baseitems.md), as `PT_COST_MULT_VAL` (FLOAT) |
-| `JNL_SortOrder` | INT | Journal sort order |
+| `JNL_SortOrder` | INT | [Journal sort order](jrl.md#order-in-the-journal): 0 for date, 1 for name, 2 for priority, 3 for planet |
 | `JNL_Entries` | List | Journal entries; see below |
 
 Companion numbers are rows of [`npc.2da`](../odyssey-engine/2da/npc.md).
@@ -121,8 +121,8 @@ The two journal fields are left out when the journal is empty.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `JNL_PlotID` | CExoString | Quest tag |
-| `JNL_State` | INT | Quest state |
+| `JNL_PlotID` | CExoString | Tag of the quest in the [journal file](jrl.md) |
+| `JNL_State` | INT | Number of the quest's current entry |
 | `JNL_Date` | DWORD | Game day the entry was added |
 | `JNL_Time` | DWORD | Game time the entry was added |
 

@@ -149,7 +149,7 @@ Three floats: X, Y, Z.
 | GUI | Interface layout |
 | [IFO](ifo.md) | Module information |
 | ITP | Toolset palette |
-| JRL | Journal |
+| [JRL](jrl.md) | Journal |
 | PTH | Path points |
 | [UTC](utc.md) | Creature template |
 | [UTD](utd.md) | Door template |

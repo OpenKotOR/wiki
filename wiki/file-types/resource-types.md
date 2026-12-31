@@ -71,7 +71,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2053 | 0x0805 | `.pwk` | [Placeable walkmesh](./wok.md) | Yes |
 | 2054 | 0x0806 | `.btg` | — |  |
 | 2055 | 0x0807 | `.utg` | — |  |
-| 2056 | 0x0808 | `.jrl` | Journal | Yes |
+| 2056 | 0x0808 | `.jrl` | [Journal](./jrl.md) | Yes |
 | 2057 | 0x0809 | `.sav` | [Save game](./sav.md) |  |
 | 2058 | 0x080A | `.utw` | [Waypoint template](./utw.md) | Yes |
 | 2059 | 0x080B | `.4pc` | Texture |  |

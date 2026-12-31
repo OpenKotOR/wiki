@@ -76,7 +76,7 @@ Entries have a `RepliesList` and replies have an `EntriesList`. See [Links and C
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `Quest` | CExoString | Tag of the journal quest to update |
+| `Quest` | CExoString | Tag of the [journal quest](jrl.md#updating-a-quest) to update |
 | `QuestEntry` | DWORD | Journal entry to set |
 | `PlotIndex` | INT | Row in [`plot.2da`](../odyssey-engine/2da/plot.md) to give experience for, or -1 |
 | `PlotXPPercentage` | FLOAT | How much of that experience to give. 1 is all of it |

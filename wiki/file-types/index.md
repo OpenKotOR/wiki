@@ -9,6 +9,7 @@
 - [GFF](./gff.md)
 - [GIT](./git.md)
 - [IFO](./ifo.md)
+- [JRL](./jrl.md)
 - [KEY](./key.md)
 - [LIP](./lip.md)
 - [LTR](./ltr.md)

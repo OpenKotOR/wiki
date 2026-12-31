@@ -1,10 +1,6 @@
 # soundtypes.2da - KotOR I
 
-This table shows the complete soundtypes data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Sound type definitions
+This is the full contents of `soundtypes.2da` in KotOR. For what the table is used for, see [soundtypes.2da](soundtypes.md).
 
 ## Data Table
 
@@ -12,14 +8,3 @@ Sound type definitions
 |---|---|---|
 | 0 | Waterfall | NW_SND_WATERFALL |
 | 1 | BabblingBrook | NW_SND_STREAM |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for sound type definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Sound type definitions
-

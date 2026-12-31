@@ -1,10 +1,6 @@
 # upcrystals.2da - KotOR II
 
-This table shows the complete upcrystals data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Upgrade crystal definitions
+This is the full contents of `upcrystals.2da` in KotOR II. For what the table is used for, see [upcrystals.2da](upcrystals.md).
 
 ## Data Table
 
@@ -24,14 +20,3 @@ Upgrade crystal definitions
 | 11 | Viridian | u_l_colo_09 | g_w_shortsbr11 | g_w_lghtsbr11 | g_w_dblsbr011 |
 | 12 | Visas | u_l_colo_x01 | w_sls_x01 | w_ls_x01 | w_dls_x01 |
 | 13 | Freedon | u_l_colo_x02 | w_sls_x02 | w_ls_x02 | w_dls_x02 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for upgrade crystal definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Upgrade crystal definitions
-

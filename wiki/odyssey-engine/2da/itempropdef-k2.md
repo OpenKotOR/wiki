@@ -1,10 +1,6 @@
 # itempropdef.2da - KotOR II
 
-This table shows the complete itempropdef data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property definitions
+This is the full contents of `itempropdef.2da` in KotOR II. For what the table is used for, see [itempropdef.2da](itempropdef.md).
 
 ## Data Table
 
@@ -80,14 +76,3 @@ Item property definitions
 | 67 | 48493 | RapidShotBonus | **** | 0 | 2 | **** | **** | **** |
 | 68 | 48580 | DEXBonusMax | **** | 0.5 | 2 | **** | **** | **** |
 | 69 | 117564 | UseLimitationAttribute | IPRP_ABILITIES | 0 | 26 | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property definitions
-

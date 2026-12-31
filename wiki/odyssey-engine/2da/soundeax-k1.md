@@ -1,10 +1,6 @@
 # soundeax.2da - KotOR I
 
-This table shows the complete soundeax data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Sound EAX definitions
+This is the full contents of `soundeax.2da` in KotOR. For what the table is used for, see [soundeax.2da](soundeax.md).
 
 ## Data Table
 
@@ -34,14 +30,3 @@ Sound EAX definitions
 | 21 | SEWERPIPE | **** |
 | 22 | UNDERWATER | **** |
 | 23 | NOREVERB | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for sound eax definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Sound EAX definitions
-

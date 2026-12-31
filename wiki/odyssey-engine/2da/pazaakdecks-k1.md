@@ -1,10 +1,6 @@
 # pazaakdecks.2da - KotOR I
 
-This table shows the complete pazaakdecks data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Pazaak deck definitions
+This is the full contents of `pazaakdecks.2da` in KotOR. For what the table is used for, see [pazaakdecks.2da](pazaakdecks.md).
 
 ## Data Table
 
@@ -14,14 +10,3 @@ Pazaak deck definitions
 | 1 | +3 | -3 | +4 | -4 | +5 | -5 | +5 | -3 | +4 | -5 | TestAverage_ERASEME |
 | 2 | *6 | +4 | -4 | -2 | +3 | -2 | -3 | +3 | +2 | *1 | TestNightmare_ERASEME |
 | 3 | *3 | *3 | *2 | *2 | *4 | *4 | *2 | *2 | *1 | *1 | SuperDeck_ERASEME |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for pazaak deck definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Pazaak deck definitions
-

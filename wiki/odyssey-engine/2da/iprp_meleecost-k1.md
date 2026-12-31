@@ -1,10 +1,6 @@
-# iprp_meleecost.2da - KotOR I
+# iprp\_meleecost.2da - KotOR I
 
-This table shows the complete iprp_meleecost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property melee cost
+This is the full contents of `iprp_meleecost.2da` in KotOR. For what the table is used for, see [iprp\_meleecost.2da](iprp_meleecost.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Item property melee cost
 | 3 | 763 | 3 | 3 | 2.9 |
 | 4 | 764 | 4 | 4 | 3.9 |
 | 5 | 765 | 5 | 5 | 4.9 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property melee cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property melee cost
-

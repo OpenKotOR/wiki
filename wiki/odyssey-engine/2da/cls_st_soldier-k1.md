@@ -1,10 +1,6 @@
-# cls_st_soldier.2da - KotOR I
+# cls\_st\_soldier.2da - KotOR I
 
-This table shows the complete cls_st_soldier data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Soldier saving throws
+This is the full contents of `cls_st_soldier.2da` in KotOR. For what the table is used for, see [cls\_st\_soldier.2da](cls_st_soldier.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Soldier saving throws
 | 17 | 18 | 11 | 6 | 6 |
 | 18 | 19 | 11 | 6 | 6 |
 | 19 | 20 | 12 | 6 | 6 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for soldier saving throws.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Soldier saving throws
-

@@ -1,10 +1,6 @@
 # encumbrance.2da - KotOR I
 
-This table shows the complete encumbrance data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Encumbrance definitions
+This is the full contents of `encumbrance.2da` in KotOR. For what the table is used for, see [encumbrance.2da](encumbrance.md).
 
 ## Data Table
 
@@ -61,14 +57,3 @@ Encumbrance definitions
 | 48 | 138130 | 212600 |
 | 49 | 149330 | 230000 |
 | 50 | 160530 | 247400 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for encumbrance definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Encumbrance definitions
-

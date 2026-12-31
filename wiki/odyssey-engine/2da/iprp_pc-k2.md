@@ -1,10 +1,6 @@
-# iprp_pc.2da - KotOR II
+# iprp\_pc.2da - KotOR II
 
-This table shows the complete iprp_pc data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `iprp_pc.2da` in KotOR II. For what the table is used for, see [iprp\_pc.2da](iprp_pc.md).
 
 ## Data Table
 
@@ -24,14 +20,3 @@ Game data definitions
 | 11 | Visas_Marr | VisasMarr | 49457 |
 | 12 | Remote | remote | 74943 |
 | 13 | Disciple | disciple | 48393 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

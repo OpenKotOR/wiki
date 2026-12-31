@@ -1,10 +1,6 @@
 # capart.2da - KotOR I
 
-This table shows the complete capart data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Creature appearance parts
+This is the full contents of `capart.2da` in KotOR. For what the table is used for, see [capart.2da](capart.md).
 
 ## Data Table
 
@@ -28,14 +24,3 @@ Creature appearance parts
 | 15 | 0 | SHOL | lshoulder_g |
 | 16 | 0 | HANDR | rhand_g |
 | 17 | 0 | HANDL | lhand_g |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for creature appearance parts.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Creature appearance parts
-

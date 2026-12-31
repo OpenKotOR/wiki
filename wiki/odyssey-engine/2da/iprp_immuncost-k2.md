@@ -1,10 +1,6 @@
-# iprp_immuncost.2da - KotOR II
+# iprp\_immuncost.2da - KotOR II
 
-This table shows the complete iprp_immuncost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property immunity cost
+This is the full contents of `iprp_immuncost.2da` in KotOR II. For what the table is used for, see [iprp\_immuncost.2da](iprp_immuncost.md).
 
 ## Data Table
 
@@ -21,14 +17,3 @@ Item property immunity cost
 | 8 | 113787 | 15% | 15 | 1.15 |
 | 9 | 113788 | 20% | 20 | 1.20 |
 | 10 | 113789 | 30% | 30 | 2.00 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property immunity cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property immunity cost
-

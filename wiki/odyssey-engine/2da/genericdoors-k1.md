@@ -1,10 +1,6 @@
 # genericdoors.2da - KotOR I
 
-This table shows the complete genericdoors data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Generic door definitions
+This is the full contents of `genericdoors.2da` in KotOR. For what the table is used for, see [genericdoors.2da](genericdoors.md).
 
 ## Data Table
 
@@ -75,14 +71,3 @@ Generic door definitions
 | 62 | SithForceField | 42299 | Dor_LSI06 | 1 | 1 | **** | **** | 1 | 0 | **** |
 | 63 | UnknownWld_Door | 42428 | Dor_UKN01 | 1 | 1 | **** | **** | 1 | 0 | **** |
 | 64 | YavinDoor1 | 48533 | Dor_LYV01 | 1 | 1 | 69 | **** | 1 | 0 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for generic door definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Generic door definitions
-

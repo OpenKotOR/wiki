@@ -1,69 +1,43 @@
 # placeables.2da
 
-Placeable object definitions
+Every placeable object, with its model, sounds and behaviour. The `Appearance` field of a [placeable](../../file-types/utp.md) chooses a row.
 
-## Overview
+## Contents
 
-The `placeables.2da` file is a 2D array (2DA) that defines placeable object definitions in KotOR. This file is essential for objects that can be placed in the world.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 232 | 17 | [Full table](placeables-k1.md) |
+| KotOR II | 361 | 18 | [Full table](placeables-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Environment Systems |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Objects that can be placed in the world |
+| Column | Game | Values |
+|--------|------|--------|
+| `label` | Both | Text, such as `Invisible` |
+| `strref` | Both | String reference |
+| `modelname` | Both | Text, such as `PLC_Invis` |
+| `lightcolor` | Both | Always empty |
+| `lightoffsetx` | Both | Always empty |
+| `lightoffsety` | Both | Always empty |
+| `lightoffsetz` | Both | Always empty |
+| `soundapptype` | Both | Whole number, 36 to 68 |
+| `shadowsize` | Both | Always `1` |
+| `bodybag` | Both | Always `0` |
+| `lowgore` | Both | Always empty |
+| `preciseuse` | Both | Always `0` |
+| `hitcheck` | Both | `0` or `1`. With 1, the camera can't pass through the model. This also needs a [value in the model header](../../file-types/mdl.md#line-of-sight-and-camera), which every model with a 1 here has |
+| `canseeheight` | Both | Number, 0.5 to 1.5. The height above the placeable, in metres, that a character has to be able to see before the player can target it. 1.5 if missing |
+| `hostile` | Both | `0` or `1`. With 1, the placeable can be [targeted as an enemy](#hostile-placeables) |
+| `noncull` | Both | `0` or `1`. The games read it but don't use it |
+| `ignorestatichitcheck` | Both | `0` or `1`. With 1, the mouse pointer reaches objects behind the placeable, if the placeable is static or can't be used. Used for cages and a floor panel |
+| `usesearch` | KotOR II | `0` or `1`. With 1, the action to open the placeable is called "Search" |
 
-## Game Availability
+## Hostile Placeables
 
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
+A placeable with `hostile` set to 1 is treated as an enemy if its faction's reputation with the character is 10 or lower. This changes how the player targets it:
 
-## Data Statistics
+- It gets the red target marker.
+- The action menu offers hostile Force powers. KotOR II offers hostile items too, such as grenades.
+- In KotOR II it can be targeted from 30 metres away. Other placeables have to be within 10 metres. In KotOR the distance is 30 metres for both.
 
-### KotOR I
-- **Rows**: 232
-- **Columns**: 18
-
-### KotOR II
-- **Rows**: 361
-- **Columns**: 19
-
-## Data Tables
-
-- [KotOR I Data](placeables-k1.md) - Complete placeables data for KotOR I (232 rows, 18 columns)
-- [KotOR II Data](placeables-k2.md) - Complete placeables data for KotOR II (361 rows, 19 columns)
-
-## Usage in Game
-
-The `placeables.2da` file is used by the game engine to:
-
-1. **Environment Systems**: Objects that can be placed in the world
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `placeables.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: placeables-k1.md, placeables-k2.md
-- **Game Files**: placeables.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+Only two placeables use this: `Dead_Malak` in both games, and `PowerConductor` in KotOR II.

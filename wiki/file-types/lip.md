@@ -1,154 +1,75 @@
 # LIP (Lip Sync)
 
-LIP files are used in *Star Wars: Knights of the Old Republic* (KotOR) to synchronize character lip movements with spoken dialogue. These files contain keyframe data that defines mouth shapes (visemes) at specific timestamps, creating realistic lip-sync animation during conversations.
+A LIP file moves a character's mouth in time with a line of dialogue. It holds a list of keyframes, each with a time and a mouth shape.
 
-## Overview
-
-LIP files work in conjunction with WAV audio files to create synchronized speech animations. The format stores timing information and viseme codes that correspond to phonetic sounds, allowing the game engine to animate character mouths realistically during dialogue.
+A LIP file has the same name as the voice-over file it belongs to. *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) keep them in the [archives](erf.md) in the `lips` folder. All values are little-endian.
 
 ## File Structure
 
 ### Header (16 bytes)
-| Offset | Size | Type | Description |
-|--------|------|------|-------------|
-| 0x00   | 4    | Char[4] | File signature ("LIP ") |
-| 0x04   | 4    | Char[4] | Version string ("V1.0") |
-| 0x08   | 4    | Float32 | Duration in seconds |
-| 0x0C   | 4    | UInt32 | Number of keyframes |
-
-### Keyframe Data
-Each keyframe is 5 bytes and defines a mouth shape at a specific time:
 
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
-| 0x00   | 4    | Float32 | Time in seconds |
-| 0x04   | 1    | UInt8 | Viseme shape code |
+| 0x00 | 4 | Char[4] | File type, `LIP ` |
+| 0x04 | 4 | Char[4] | Version, `V1.0` |
+| 0x08 | 4 | Float32 | Length in seconds |
+| 0x0C | 4 | UInt32 | Number of keyframes |
 
-**Total size per keyframe**: 5 bytes
+### Keyframes (5 bytes each)
 
-## Viseme Codes
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0x00 | 4 | Float32 | Time in seconds |
+| 0x04 | 1 | UInt8 | Mouth shape |
 
-The viseme codes correspond to specific phonetic sounds and mouth shapes:
+The keyframes follow the header with no padding between them. In the games' files they are in time order, the first is always shape 0 at time 0, and the last is at the length given in the header.
 
-| Code | Viseme | Description | Phonetic Sounds |
-|------|--------|-------------|-----------------|
-| 0x00 | EE     | Closed mouth, lips slightly parted | "ee", "i" |
-| 0x01 | EH     | Mouth slightly open, tongue down | "eh", "e" |
-| 0x02 | SCHWA  | Neutral mouth position | "uh", "a" (unstressed) |
-| 0x03 | AH     | Mouth open, tongue low | "ah", "a" (stressed) |
-| 0x04 | OH     | Mouth rounded, lips forward | "oh", "o" |
-| 0x05 | OOH    | Mouth very rounded, lips pursed | "oo", "u" |
-| 0x06 | Y      | Mouth slightly open, tongue up | "y", "j" |
-| 0x07 | S/TS   | Teeth together, tongue behind teeth | "s", "ts", "z" |
-| 0x08 | F/V    | Lower lip against upper teeth | "f", "v" |
-| 0x09 | N/NG   | Tongue against roof of mouth | "n", "ng" |
-| 0x0A | TH     | Tongue between teeth | "th" |
-| 0x0B | M/P/B  | Lips closed | "m", "p", "b" |
-| 0x0C | T/D    | Tongue against alveolar ridge | "t", "d" |
-| 0x0D | J/SH   | Tongue raised, lips rounded | "j", "sh", "ch" |
-| 0x0E | L/R    | Tongue tip up, mouth open | "l", "r" |
-| 0x0F | K/G    | Tongue back, mouth open | "k", "g" |
+The first and last times matter. If the first keyframe is not at exactly 0, or the last is not at the header's length (within about 0.001%), the games ignore the whole file and the mouth doesn't move.
 
-## File Layout
+## Mouth Shapes
 
-```
-Offset 0x0000: Header (16 bytes)
-  - File signature: "LIP "
-  - Version: "V1.0"
-  - Duration: Float32
-  - Entry count: UInt32
+The shapes are the same as in `visemes.2da` ([KotOR](../odyssey-engine/2da/visemes-k1.md), [TSL](../odyssey-engine/2da/visemes-k2.md)), which gives an example word for each.
 
-Offset 0x0010: Keyframe 0 (5 bytes)
-  - Time: Float32
-  - Viseme: UInt8
+| Shape | Example word | Sounds |
+|-------|--------------|--------|
+| 0 | (silence) | None: mouth at rest |
+| 1 | **Ea**t | "ee" |
+| 2 | **I**f | Short vowels: "i", "e", "uh" |
+| 3 | **O**x | "ah" |
+| 4 | **Oa**t | "oh" |
+| 5 | **W**et | "w", "oo" |
+| 6 | **S**i**z**e | "s", "z" |
+| 7 | **Ch**ur**ch** | "ch", "sh", "j" |
+| 8 | **F**a**v**e | "f", "v" |
+| 9 | **Th**ough | "th" |
+| 10 | **T**ol**d** | "t", "d", "l" |
+| 11 | **B**u**mp** | "b", "m", "p" |
+| 12 | **N**ew | "n", "ng" |
+| 13 | **R**oar | "r" |
+| 14 | **C**a**g**e | "k", "g" |
+| 15 | **Ear**th | "er" |
 
-Offset 0x0015: Keyframe 1 (5 bytes)
-  - Time: Float32
-  - Viseme: UInt8
+## Lip Delay
 
-... (continues for all keyframes)
+In TSL, `Lip Delay` in the `[Sound Options]` section of `swkotor2.ini` shifts all lip sync. It is a number of seconds added to every keyframe's time except the last. The game reads it once, the first time a character speaks. KotOR has no such setting.
 
-Offset 0x????: End of file
-```
+## Example
 
-## Usage in KotOR
+```python
+import struct
 
-### Dialogue System
-- LIP files are referenced by dialogue entries in GFF files
-- Each spoken line has an associated LIP file
-- Files are loaded when dialogue begins
-- Keyframes are processed in real-time during playback
 
-### Character Animation
-- Viseme codes control mouth shape blending
-- Smooth transitions between keyframes
-- Synchronized with audio playback
-- Applied to character models during conversations
+def read_lip(data):
+    if data[:8] != b"LIP V1.0":
+        raise ValueError("not a LIP file")
+    length, count = struct.unpack_from("<fI", data, 8)
+    frames = [struct.unpack_from("<fB", data, 16 + 5 * i) for i in range(count)]
+    return length, frames
 
-### File Naming Convention
-- LIP files typically match their corresponding WAV files
-- Example: `dialog_001.wav` → `dialog_001.lip`
-- Stored in the same directory as audio files
 
-## Implementation Guidelines
-
-### Reading LIP Files
-
-```c
-typedef struct {
-    char signature[4];      // "LIP "
-    char version[4];        // "V1.0"
-    float duration;         // Duration in seconds
-    uint32_t entry_count;   // Number of keyframes
-} LIPHeader;
-
-typedef struct {
-    float time;             // Time in seconds
-    uint8_t viseme;         // Viseme code
-} LIPKeyframe;
-
-bool readLIPFile(const char* filename, LIPHeader* header, LIPKeyframe** keyframes) {
-    FILE* file = fopen(filename, "rb");
-    if (!file) return false;
-    
-    // Read header
-    fread(header, sizeof(LIPHeader), 1, file);
-    
-    // Validate signature
-    if (memcmp(header->signature, "LIP ", 4) != 0) {
-        fclose(file);
-        return false;
-    }
-    
-    // Allocate keyframes
-    *keyframes = malloc(header->entry_count * sizeof(LIPKeyframe));
-    
-    // Read keyframes
-    fread(*keyframes, sizeof(LIPKeyframe), header->entry_count, file);
-    
-    fclose(file);
-    return true;
-}
+def write_lip(length, frames):
+    data = b"LIP V1.0" + struct.pack("<fI", length, len(frames))
+    return data + b"".join(struct.pack("<fB", t, shape) for t, shape in frames)
 ```
 
-### Writing LIP Files
-
-```c
-bool writeLIPFile(const char* filename, const LIPHeader* header, const LIPKeyframe* keyframes) {
-    FILE* file = fopen(filename, "wb");
-    if (!file) return false;
-    
-    // Write header
-    fwrite(header, sizeof(LIPHeader), 1, file);
-    
-    // Write keyframes
-    fwrite(keyframes, sizeof(LIPKeyframe), header->entry_count, file);
-    
-    fclose(file);
-    return true;
-}
-```
-
----
-
-*This documentation is part of the OpenKotOR project, dedicated to preserving and documenting the technical aspects of the Knights of the Old Republic games.*
+In C, don't read the keyframes into an array of structs unless the struct is packed. Compilers normally pad a float and a byte to 8 bytes, but a keyframe is 5.

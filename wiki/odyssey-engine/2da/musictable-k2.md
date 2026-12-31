@@ -1,10 +1,6 @@
 # musictable.2da - KotOR II
 
-This table shows the complete musictable data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `musictable.2da` in KotOR II. For what the table is used for, see [musictable.2da](musictable.md).
 
 ## Data Table
 
@@ -59,14 +55,3 @@ Game data definitions
 | 47 | mus_bat_700 | 115791 | 7 |
 | 48 | mus_bat_900 | 115792 | 9 |
 | 49 | mus_bat_final | 115793 | 9 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

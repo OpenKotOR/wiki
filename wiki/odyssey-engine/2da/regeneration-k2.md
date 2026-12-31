@@ -1,10 +1,6 @@
 # regeneration.2da - KotOR II
 
-This table shows the complete regeneration data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Regeneration definitions
+This is the full contents of `regeneration.2da` in KotOR II. For what the table is used for, see [regeneration.2da](regeneration.md).
 
 ## Data Table
 
@@ -20,14 +16,3 @@ Regeneration definitions
 | incombatfpbase | 0.1 |
 | wismodbonus | 0.00 |
 | roomforcebonus | 0.075 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for regeneration definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Regeneration definitions
-

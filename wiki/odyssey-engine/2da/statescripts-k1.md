@@ -1,10 +1,6 @@
 # statescripts.2da - KotOR I
 
-This table shows the complete statescripts data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-State script definitions
+This is the full contents of `statescripts.2da` in KotOR. For what the table is used for, see [statescripts.2da](statescripts.md).
 
 ## Data Table
 
@@ -46,14 +42,3 @@ State script definitions
 | 33 | DMPossessedDeath | **** |
 | 34 | DMPossessedUserDefine | **** |
 | 35 | DMPossessedBlocked | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for state script definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: State script definitions
-

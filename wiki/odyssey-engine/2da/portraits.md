@@ -1,69 +1,29 @@
 # portraits.2da
 
-Portrait definitions
+Character portraits and the appearance that each one belongs to. The `baseresre` columns are the portraits used as a character becomes darker.
 
-## Overview
+## Contents
 
-The `portraits.2da` file is a 2D array (2DA) that defines portrait definitions in KotOR. This file is essential for character portrait options.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 41 | 14 | [Full table](portraits-k1.md) |
+| KotOR II | 63 | 14 | [Full table](portraits-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Character Creation |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Character portrait options |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 41
-- **Columns**: 15
-
-### KotOR II
-- **Rows**: 63
-- **Columns**: 15
-
-## Data Tables
-
-- [KotOR I Data](portraits-k1.md) - Complete portraits data for KotOR I (41 rows, 15 columns)
-- [KotOR II Data](portraits-k2.md) - Complete portraits data for KotOR II (63 rows, 15 columns)
-
-## Usage in Game
-
-The `portraits.2da` file is used by the game engine to:
-
-1. **Character Creation**: Character portrait options
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `portraits.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: portraits-k1.md, portraits-k2.md
-- **Game Files**: portraits.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `baseresref` | Text, such as `po_pfha1` |
+| `sex` | Whole number, 0 to 4 |
+| `appearancenumber` | Whole number, 2 to 669 |
+| `race` | Whole number, 5 to 6 |
+| `inanimatetype` | Always empty |
+| `plot` | `0` or empty |
+| `lowgore` | Always empty |
+| `appearance_s` | Whole number, 2 to 666 |
+| `appearance_l` | Whole number, 93 to 668 |
+| `forpc` | `0` or `1` |
+| `baseresrefe` | Text, such as `po_pfha1D1` |
+| `baseresrefve` | Text, such as `po_pfha1D2` |
+| `baseresrefvve` | Text, such as `po_pfha1D3` |
+| `baseresrefvvve` | Text, such as `po_pfha1D` |

@@ -1,168 +1,88 @@
 # Audio Files
 
-KotOR uses several audio file formats for music, sound effects, and voice acting. The games employ a unique obfuscation technique where audio files are wrapped with fake headers to prevent external audio tools from playing them directly.
+*Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) store all of their music, sound effects and voice-over as files with a `.wav` extension. Many of them are not ordinary WAV files: some have extra data at the start, and others are MP3s with a fake WAV header. Most audio programs can't play these until the extra data is removed.
 
-## Supported Audio Formats
-
-### WAV (Waveform Audio File Format)
-- **File Extension**: `.wav`
-- **Usage**: Sound effects, music, voice acting
-- **Encoding**: PCM, ADPCM, or compressed formats
-- **Quality**: Various sample rates and bit depths
-
-### MP3 (MPEG Audio Layer III)
-- **File Extension**: `.mp3`
-- **Usage**: Music tracks, compressed audio
-- **Encoding**: MPEG-1 Audio Layer III
-- **Quality**: Variable bitrate compression
-
-## File Obfuscation
-
-KotOR audio files use fake headers to prevent external playback while maintaining compatibility with the game engine.
-
-### Fake Header Detection
-
-The game engine checks for specific header patterns to identify and skip fake data:
-
-```c
-// Header pattern constants
-#define FAKE_WAV_HEADER    0xC460F3FF  // 0xFF, 0xF3, 0x60, 0xC4 (little-endian)
-#define RIFF_HEADER        0x46464952  // 0x52, 0x49, 0x46, 0x46 ("RIFF")
-```
-
-### Obfuscation Methods
-
-#### Method 1: Fake WAV Header
-- **Pattern**: `0xFF, 0xF3, 0x60, 0xC4`
-- **Fake Data Size**: 470 bytes
-- **Real Data**: Starts after fake header
-- **File Type**: WAV files with fake MP3-like header
-
-#### Method 2: Fake RIFF Header
-- **Pattern**: `0x52, 0x49, 0x46, 0x46` ("RIFF")
-- **RIFF Size**: 50 bytes (indicates fake header)
-- **Fake Data Size**: 58 bytes
-- **Real Data**: MP3 data starts after fake RIFF header
+All values are little-endian.
 
 ## File Structure
 
-### Obfuscated WAV File
+There are three kinds of file. The first bytes show which one it is.
+
+| Kind | How to recognize it | Real audio starts at | Real format |
+|------|---------------------|----------------------|-------------|
+| Plain WAV | Starts with `RIFF`, and the size at offset 4 is not 50 | 0 | WAV |
+| WAV with extra data | Starts with the bytes `FF F3 60 C4` | 470 (0x1D6) | WAV |
+| Wrapped MP3 | Starts with `RIFF`, and the size at offset 4 is 50 | 58 (0x3A) | MP3 |
+
+### WAV With Extra Data
+
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x000 | 470 | Data that looks like the start of an MP3 file |
+| 0x1D6 | Varies | A complete WAV file, starting with `RIFF` |
+
+### Wrapped MP3
+
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 58 | WAV header with a RIFF size of 50 and a data size of 0 |
+| 0x3A | Varies | A complete MP3 file. It may start with an `ID3` tag |
+
+The games find the MP3 by adding 8 to the RIFF size, so other sizes also work. A file whose RIFF size matches its length is not a wrapped MP3.
+
+### BMU
+
+Both games can also load a sound that starts with the 8 bytes `BMU V1.0` followed by an MP3 file. This only works for short sounds that are loaded whole, not for music or voice-over. None of the games' files use it.
+
+## Where the Games Keep Audio
+
+| Contents | KotOR | TSL |
+|----------|-------|-----|
+| Music and ambient tracks | `streammusic`: both kinds | `StreamMusic`: wrapped MP3 |
+| Sound effects and ambient sounds | `streamsounds`: WAV with extra data | `StreamSounds`: WAV with extra data |
+| Voice-over | `streamwaves`: wrapped MP3 | `StreamVoice`: wrapped MP3 |
+| Short sounds | `data/sounds.bif`: plain WAV | `data/sounds.bif`: plain WAV, with a few exceptions |
+
+### Voice-Over Folders
+
+The games work out the folder of a voice-over file from its name. A file in the wrong folder isn't found.
+
+| Game | File name | Folder | Example |
+|------|-----------|--------|---------|
+| KotOR | 16 characters, starting with `n` and with no underscore after it | `streamwaves/<characters 2–6>/<characters 7–12>/` | `nm02aaman006007_` is in `streamwaves/m02aa/man006/` |
+| KotOR | Any other name | `streamwaves/` | `n_gduros_coml1` |
+| TSL | Starts with `gbl`, `avo`, `000` or a number above 0 | `StreamVoice/<first 3 characters>/<the rest, without the last 3>/` | `0013cfd003` is in `StreamVoice/001/3cfd/` |
+| TSL | Any other name | `StreamVoice/` | |
+
+See [Voice-Over](dlg.md#voice-over) for how a conversation names its files.
+
+### Sound Formats
+
+- Sound effects are nearly all 16-bit PCM. Most are 22,050 Hz mono.
+- The WAV files in KotOR's music folder are mostly 44,100 Hz stereo with IMA ADPCM compression.
+
+## Example
+
+This Python code returns the real audio data and its type:
+
+```python
+import struct
+
+
+def unwrap_audio(data):
+    if data[:4] == b"\xff\xf3\x60\xc4":
+        return data[470:], "wav"
+    if data[:4] == b"RIFF":
+        (size,) = struct.unpack_from("<I", data, 4)
+        if size == 50:
+            return data[58:], "mp3"
+        return data, "wav"
+    return data, "mp3"
 ```
-Offset 0x0000: Fake Header (470 bytes)
-Offset 0x01D6: Real WAV Header
-Offset 0x????: WAV Audio Data
-```
-
-### Obfuscated MP3 File
-```
-Offset 0x0000: Fake RIFF Header (58 bytes)
-Offset 0x003A: Real MP3 Data
-```
-
-## Processing Algorithm
-
-### Header Detection and Removal
-
-```c
-typedef enum {
-    AUDIO_TYPE_WAV,
-    AUDIO_TYPE_MP3,
-    AUDIO_TYPE_UNKNOWN
-} AudioType;
-
-typedef struct {
-    uint8_t* data;
-    size_t size;
-    AudioType type;
-    size_t real_data_offset;
-} AudioFile;
-
-AudioType detectAudioType(uint8_t* data, size_t size) {
-    if (size < 8) return AUDIO_TYPE_UNKNOWN;
-    
-    // Read first 4 bytes
-    uint32_t header = *(uint32_t*)data;
-    uint32_t riff_size = *(uint32_t*)(data + 4);
-    
-    // Check for fake WAV header (0xFF, 0xF3, 0x60, 0xC4)
-    if (header == 0xC460F3FF) {
-        return AUDIO_TYPE_WAV;  // Skip 470 bytes
-    }
-    
-    // Check for RIFF header (0x52, 0x49, 0x46, 0x46)
-    if (header == 0x46464952) {
-        if (riff_size == 50) {
-            return AUDIO_TYPE_MP3;  // Skip 58 bytes
-        } else {
-            return AUDIO_TYPE_WAV;  // Real WAV file
-        }
-    }
-    
-    // Check for MP3 headers
-    if ((data[0] == 0x49 && data[1] == 0x44 && data[2] == 0x33) ||  // ID3
-        (data[0] == 0xFF && data[1] == 0xFB) ||                      // MP3 sync
-        (header == 0x454D414C)) {                                    // LAME
-        return AUDIO_TYPE_MP3;
-    }
-    
-    return AUDIO_TYPE_UNKNOWN;
-}
-
-void processAudioFile(AudioFile* file) {
-    file->type = detectAudioType(file->data, file->size);
-    
-    switch (file->type) {
-        case AUDIO_TYPE_WAV:
-            file->real_data_offset = 470;  // Skip fake header
-            break;
-        case AUDIO_TYPE_MP3:
-            file->real_data_offset = 58;   // Skip fake RIFF header
-            break;
-        default:
-            file->real_data_offset = 0;    // No fake header
-            break;
-    }
-}
-```
-
-## Audio File Types
-
-### Music Files
-- **Location**: `StreamMusic/` directory
-- **Format**: Usually MP3 with fake headers
-- **Naming**: Descriptive names (e.g., `mus_maintheme.mp3`)
-- **Usage**: Background music, ambient sounds
-
-### Sound Effects
-- **Location**: `StreamSounds/` directory
-- **Format**: Usually WAV with fake headers
-- **Naming**: Effect names (e.g., `snd_lightsaber.wav`)
-- **Usage**: UI sounds, weapon effects, environmental audio
-
-### Voice Acting
-- **Location**: `StreamWaves/` directory
-- **Format**: WAV with fake headers
-- **Naming**: Dialogue identifiers
-- **Usage**: Character speech, cutscene audio
-
-## Implementation Guidelines
-
-### Reading Obfuscated Audio Files
-
-1. **Read First 4 Bytes**: Check for known header patterns
-2. **Read RIFF Size**: If RIFF header, check size field
-3. **Determine File Type**: Based on header analysis
-4. **Skip Fake Data**: Remove appropriate number of bytes
-5. **Process Real Data**: Handle as normal audio file
 
 ## Technical Notes
 
-- **Endianness**: All multi-byte values are little-endian
-- **Byte Alignment**: Maintain proper alignment for audio data
-- **Memory Management**: Handle large audio files efficiently
-- **Streaming**: Support for streaming large audio files
-
----
-
-*This documentation is part of the OpenKotOR project, dedicated to preserving and documenting the technical aspects of the Knights of the Old Republic games.*
-
+- Check the start of each file instead of relying on its folder. KotOR's music folder has both kinds of wrapped file.
+- When TSL streams a WAV, as it does from `StreamSounds`, it skips the first 470 bytes even if the file starts with `RIFF`. A new sound for that folder needs 470 bytes in front of it. KotOR checks first, so a plain WAV works there.
+- [Sound templates](uts.md) play audio files in an area. Looping ones use `streamsounds`, and the others use files like those in `data/sounds.bif`.
+- [LIP files](lip.md) hold the mouth movements for voice-over. They have the same name as the audio file.

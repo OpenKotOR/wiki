@@ -1,10 +1,6 @@
 # actions.2da - KotOR I
 
-This table shows the complete actions data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Available actions and their properties
+This is the full contents of `actions.2da` in KotOR. For what the table is used for, see [actions.2da](actions.md).
 
 ## Data Table
 
@@ -49,14 +45,3 @@ Available actions and their properties
 | 36 | Wait | **** | **** |
 | 37 | Sit | **** | **** |
 | 38 | Barter | **** | ir_barter |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for available actions and their properties.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Available actions and their properties
-

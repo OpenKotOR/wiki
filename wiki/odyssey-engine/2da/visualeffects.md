@@ -1,69 +1,44 @@
 # visualeffects.2da
 
-Visual effect definitions
+Visual effects that scripts and Force powers can play, with the models and sounds for each one.
 
-## Overview
+## Contents
 
-The `visualeffects.2da` file is a 2D array (2DA) that defines visual effect definitions in KotOR. This file is essential for core visual effects and particles.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 144 | 29 | [Full table](visualeffects-k1.md) |
+| KotOR II | 167 | 29 | [Full table](visualeffects-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Visual Systems |
-| **Importance** | High |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Core visual effects and particles |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 144
-- **Columns**: 30
-
-### KotOR II
-- **Rows**: 167
-- **Columns**: 30
-
-## Data Tables
-
-- [KotOR I Data](visualeffects-k1.md) - Complete visualeffects data for KotOR I (144 rows, 30 columns)
-- [KotOR II Data](visualeffects-k2.md) - Complete visualeffects data for KotOR II (167 rows, 30 columns)
-
-## Usage in Game
-
-The `visualeffects.2da` file is used by the game engine to:
-
-1. **Visual Systems**: Core visual effects and particles
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `visualeffects.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: visualeffects-k1.md, visualeffects-k2.md
-- **Game Files**: visualeffects.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `VFX_IMP_HEALING_SMALL` |
+| `type_fd` | Text, such as `F` |
+| `orientwithground` | Always `0` |
+| `orientationoff` | `1` or empty |
+| `imp_headcon_node` | Text, such as `v_fpush2_imp` |
+| `imp_impact_node` | Text, such as `v_heal_imp` |
+| `imp_root_s_node` | Always empty |
+| `imp_root_m_node` | Text, such as `v_fwhwind_imp` |
+| `imp_root_l_node` | Always empty |
+| `imp_root_h_node` | Always empty |
+| `progfx_impact` | Whole number, 1201 to 1500 |
+| `soundimpact` | Text, such as `v_imp_heal` |
+| `progfx_duration` | Whole number, 608 to 2001 |
+| `soundduration` | Text, such as `v_dur_frcwhirl` |
+| `progfx_cessation` | Always empty |
+| `soundcessastion` | Text, such as `gen_shieldredoff` |
+| `ces_headcon_node` | Always empty |
+| `ces_impact_node` | Always empty |
+| `ces_root_s_node` | Always empty |
+| `ces_root_m_node` | Always empty |
+| `ces_root_l_node` | Always empty |
+| `ces_root_h_node` | Always empty |
+| `shaketype` | Whole number, 1 to 2 |
+| `shakedelay` | Always empty |
+| `shakeduration` | `1` or empty |
+| `lowviolence` | Always empty |
+| `lowquality` | Always empty |
+| `rumblepattern` | Whole number, 11 to 20 |
+| `rumblecutoff` | Whole number, 2 to 30 |

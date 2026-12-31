@@ -1,69 +1,36 @@
 # formations.2da
 
-Formation definitions
+Positions of the party members in each formation. Each position is an angle and a distance from the leader.
 
-## Overview
+## Contents
 
-The `formations.2da` file is a 2D array (2DA) that defines formation definitions in KotOR. This file is essential for combat formations and positioning.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 3 | 21 | [Full table](formations-k1.md) |
+| KotOR II | 3 | 21 | [Full table](formations-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Combat Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Combat formations and positioning |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 3
-- **Columns**: 22
-
-### KotOR II
-- **Rows**: 3
-- **Columns**: 22
-
-## Data Tables
-
-- [KotOR I Data](formations-k1.md) - Complete formations data for KotOR I (3 rows, 22 columns)
-- [KotOR II Data](formations-k2.md) - Complete formations data for KotOR II (3 rows, 22 columns)
-
-## Usage in Game
-
-The `formations.2da` file is used by the game engine to:
-
-1. **Combat Systems**: Combat formations and positioning
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `formations.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: formations-k1.md, formations-k2.md
-- **Game Files**: formations.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `FORMATION_WEDGE` |
+| `angle_1` | Whole number, 180 to 225 |
+| `distance_1` | Always `2` |
+| `angle_2` | Whole number, 0 to 315 |
+| `distance_2` | Always `2` |
+| `angle_3` | Whole number, 45 to 225 |
+| `distance_3` | Whole number, 4 to 6 |
+| `angle_4` | Whole number, 0 to 315 |
+| `distance_4` | Whole number, 4 to 6 |
+| `angle_5` | Whole number, 120 to 270 |
+| `distance_5` | Whole number, 2 to 8 |
+| `angle_6` | Whole number, 65 to 315 |
+| `distance_6` | Whole number, 3 to 8 |
+| `angle_7` | Whole number, 270 to 315 |
+| `distance_7` | Always `2` |
+| `angle_8` | Whole number, 200 to 245 |
+| `distance_8` | Whole number, 3 to 6 |
+| `angle_9` | Whole number, 270 to 315 |
+| `distance_9` | Whole number, 3 to 6 |
+| `angle_10` | Whole number, 270 to 300 |
+| `distance_10` | Whole number, 4 to 5 |

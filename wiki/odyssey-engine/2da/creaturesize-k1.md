@@ -1,10 +1,6 @@
 # creaturesize.2da - KotOR I
 
-This table shows the complete creaturesize data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Creature size definitions
+This is the full contents of `creaturesize.2da` in KotOR. For what the table is used for, see [creaturesize.2da](creaturesize.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Creature size definitions
 | 3 | MEDIUM | 0 | **** |
 | 4 | LARGE | -1 | **** |
 | 5 | HUGE | -2 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for creature size definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Creature size definitions
-

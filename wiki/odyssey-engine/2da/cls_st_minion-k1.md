@@ -1,10 +1,6 @@
-# cls_st_minion.2da - KotOR I
+# cls\_st\_minion.2da - KotOR I
 
-This table shows the complete cls_st_minion data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Minion saving throws
+This is the full contents of `cls_st_minion.2da` in KotOR. For what the table is used for, see [cls\_st\_minion.2da](cls_st_minion.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Minion saving throws
 | 17 | 18 | 8 | 8 | 8 |
 | 18 | 19 | 8 | 8 | 8 |
 | 19 | 20 | 9 | 9 | 9 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for minion saving throws.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Minion saving throws
-

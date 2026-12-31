@@ -1,10 +1,6 @@
 # nwconfig2.2da - KotOR II
 
-This table shows the complete nwconfig2 data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-NWN configuration 2
+This is the full contents of `nwconfig2.2da` in KotOR II. For what the table is used for, see [nwconfig2.2da](nwconfig2.md).
 
 ## Data Table
 
@@ -17,14 +13,3 @@ NWN configuration 2
 | 4 | Config | nwconfig.exe | 2 | FileVersion |
 | 5 | Launcher | nwn.exe | 2 | FileVersion |
 | 6 | HakPak | utils\nwhak.exe | 2 | FileVersion |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for nwn configuration 2.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: NWN configuration 2
-

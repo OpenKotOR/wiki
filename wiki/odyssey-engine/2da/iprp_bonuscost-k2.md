@@ -1,10 +1,6 @@
-# iprp_bonuscost.2da - KotOR II
+# iprp\_bonuscost.2da - KotOR II
 
-This table shows the complete iprp_bonuscost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property bonus cost
+This is the full contents of `iprp_bonuscost.2da` in KotOR II. For what the table is used for, see [iprp\_bonuscost.2da](iprp_bonuscost.md).
 
 ## Data Table
 
@@ -21,14 +17,3 @@ Item property bonus cost
 | 8 | 780 | 8 | 8 | 8 |
 | 9 | 781 | 9 | 9 | 9 |
 | 10 | 782 | 10 | 10 | 10 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property bonus cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property bonus cost
-

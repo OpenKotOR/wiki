@@ -1,10 +1,6 @@
 # videoeffects.2da - KotOR II
 
-This table shows the complete videoeffects data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Video effect definitions
+This is the full contents of `videoeffects.2da` in KotOR II. For what the table is used for, see [videoeffects.2da](videoeffects.md).
 
 ## Data Table
 
@@ -26,14 +22,3 @@ Video effect definitions
 | 13 | VIDEO_EFFECT_FREELOOK_SENBALL | 1 | 1 | 4 | 1 | 0.15 | 1 | 4 | 1 | 0.3 | 1 | 0 | 0 | 0 | 0 |
 | 14 | VIDEO_EFFECT_FREELOOK_3CFD | 1 | 2.4 | 1.2 | 0.4 | 0.2 | 2 | 1 | 0.2 | 0.3 | 1 | 0 | 0 | 0 | 0 |
 | 15 | VIDEO_EFFECT_KRIEA_FREELOOK | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for video effect definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Video effect definitions
-

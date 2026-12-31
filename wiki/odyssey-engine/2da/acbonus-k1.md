@@ -1,10 +1,6 @@
 # acbonus.2da - KotOR I
 
-This table shows the complete acbonus data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Armor Class bonus progression per level
+This is the full contents of `acbonus.2da` in KotOR. For what the table is used for, see [acbonus.2da](acbonus.md).
 
 ## Data Table
 
@@ -31,14 +27,3 @@ Armor Class bonus progression per level
 | 18 | 6 | 0 | 0 | 6 | 6 | 6 |
 | 19 | 6 | 0 | 0 | 6 | 6 | 6 |
 | 20 | 6 | 0 | 0 | 6 | 6 | 6 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for armor class bonus progression per level.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Armor Class bonus progression per level
-

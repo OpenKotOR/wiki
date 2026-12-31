@@ -1,10 +1,6 @@
 # camerastyle.2da - KotOR II
 
-This table shows the complete camerastyle data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Camera style definitions
+This is the full contents of `camerastyle.2da` in KotOR II. For what the table is used for, see [camerastyle.2da](camerastyle.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Camera style definitions
 | 6 | Chess | 10 | 80 | 4 | 20 | 0 | 0 | 30 | 110 | 55 | 480 | 150 | 100 | 100 | 100 | 100 | 30 | 30 |
 | 7 | QAVis | 60 | 60 | 30 | 20 | 10 | 10 | 30 | 110 | 55 | 480 | 150 | 100 | 100 | 100 | 100 | 30 | 30 |
 | 8 | Combat | 3.6 | 76 | 0.55 | 20 | 0 | 0 | 30 | 90 | 55 | 800 | 200 | 100 | 100 | 100 | 100 | 15 | 20 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for camera style definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Camera style definitions
-

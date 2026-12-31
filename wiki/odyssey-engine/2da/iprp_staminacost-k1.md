@@ -1,23 +1,8 @@
-# iprp_staminacost.2da - KotOR I
+# iprp\_staminacost.2da - KotOR I
 
-This table shows the complete iprp_staminacost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property stamina cost
+This is the full contents of `iprp_staminacost.2da` in KotOR. For what the table is used for, see [iprp\_staminacost.2da](iprp_staminacost.md).
 
 ## Data Table
 
 | row label | name | label | cost |
 |---|---|---|---|
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property stamina cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property stamina cost
-

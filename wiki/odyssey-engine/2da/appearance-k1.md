@@ -1,10 +1,6 @@
 # appearance.2da - KotOR I
 
-This table shows the complete appearance data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Character appearance options
+This is the full contents of `appearance.2da` in KotOR. For what the table is used for, see [appearance.2da](appearance.md).
 
 ## Data Table
 
@@ -519,14 +515,3 @@ Character appearance options
 | 506 | Republic_Soldier_Mal_Old_Black_02 | **** | N_RepSold | 1.813 | 3.96 | 1.813 | 3.96 | **** | B | 104 | **** | N_RepSold | N_RepSold | **** | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | **** | **** | **** | **** | **** | **** | **** | DEFAULT | R | **** | 1 | NORM | 50 | 5.4 | 0.25 | 0.35 | 0.4 | **** | 1 | l | 0 | 20 | 1 | 1 | **** | **** | 1 | 3 | **** | **** | **** | **** | 9 | 1 | 0 | 0 | 30 | 15 | **** | 1 | 1.4 | 0 | 2 | **** | **** | **** | **** | **** | **** | **** |
 | 507 | Republic_Soldier_Mal_Old_White_02 | **** | N_RepSold | 1.813 | 3.96 | 1.813 | 3.96 | **** | B | 106 | **** | N_RepSold | N_RepSold | **** | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | **** | **** | **** | **** | **** | **** | **** | DEFAULT | R | **** | 1 | NORM | 50 | 5.4 | 0.25 | 0.35 | 0.4 | **** | 1 | l | 0 | 20 | 1 | 1 | **** | **** | 1 | 3 | **** | **** | **** | **** | 9 | 1 | 0 | 0 | 30 | 15 | **** | 1 | 1.4 | 0 | 2 | **** | **** | **** | **** | **** | **** | **** |
 | 508 | Republic_Soldier_Mal_White_02 | **** | N_RepSold | 1.813 | 3.96 | 1.813 | 3.96 | **** | B | 100 | **** | N_RepSold | N_RepSold | **** | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | N_RepSold | **** | **** | **** | **** | **** | **** | **** | DEFAULT | R | **** | 1 | NORM | 50 | 5.4 | 0.25 | 0.35 | 0.4 | **** | 1 | l | 0 | 20 | 1 | 1 | **** | **** | 1 | 3 | **** | **** | **** | **** | 9 | 1 | 0 | 0 | 30 | 15 | **** | 1 | 1.4 | 0 | 2 | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for character appearance options.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Character appearance options
-

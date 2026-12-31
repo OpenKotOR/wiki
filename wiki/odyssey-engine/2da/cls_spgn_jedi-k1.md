@@ -1,10 +1,6 @@
-# cls_spgn_jedi.2da - KotOR I
+# cls\_spgn\_jedi.2da - KotOR I
 
-This table shows the complete cls_spgn_jedi data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Jedi spell gain table
+This is the full contents of `cls_spgn_jedi.2da` in KotOR. For what the table is used for, see [cls\_spgn\_jedi.2da](cls_spgn_jedi.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Jedi spell gain table
 | 17 | 18 | 1 | 19 | **** | **** | **** | **** | **** | **** |
 | 18 | 19 | 1 | 20 | **** | **** | **** | **** | **** | **** |
 | 19 | 20 | 1 | 21 | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for jedi spell gain table.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Jedi spell gain table
-

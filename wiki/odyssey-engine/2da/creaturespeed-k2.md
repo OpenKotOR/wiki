@@ -1,10 +1,6 @@
 # creaturespeed.2da - KotOR II
 
-This table shows the complete creaturespeed data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Creature speed definitions
+This is the full contents of `creaturespeed.2da` in KotOR II. For what the table is used for, see [creaturespeed.2da](creaturespeed.md).
 
 ## Data Table
 
@@ -22,14 +18,3 @@ Creature speed definitions
 | 9 | HUGE | **** | HUGE | 5.00 | 10.00 |
 | 10 | GIANT | **** | GIANT | 5.00 | 10.00 |
 | 11 | Wee_Folk | **** | Wee_Folk | 0.7 | 1.4 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for creature speed definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Creature speed definitions
-

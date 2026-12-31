@@ -1,10 +1,6 @@
 # wingmodel.2da - KotOR II
 
-This table shows the complete wingmodel data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `wingmodel.2da` in KotOR II. For what the table is used for, see [wingmodel.2da](wingmodel.md).
 
 ## Data Table
 
@@ -13,14 +9,3 @@ Game data definitions
 | 0 | None | **** |
 | 1 | Demon | c_wingsdm |
 | 2 | Angel | c_wingsan |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

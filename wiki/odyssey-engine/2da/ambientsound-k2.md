@@ -1,10 +1,6 @@
 # ambientsound.2da - KotOR II
 
-This table shows the complete ambientsound data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Ambient sound effects
+This is the full contents of `ambientsound.2da` in KotOR II. For what the table is used for, see [ambientsound.2da](ambientsound.md).
 
 ## Data Table
 
@@ -83,14 +79,3 @@ Ambient sound effects
 | 70 | 120875 | bed_906mal | **** | **** | **** | **** | **** | **** | **** | **** |
 | 71 | 125702 | bed_907mal | **** | **** | **** | **** | **** | **** | **** | **** |
 | 72 | 120876 | bed_950cor | **** | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for ambient sound effects.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Ambient sound effects
-

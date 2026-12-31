@@ -1,10 +1,6 @@
 # domains.2da - KotOR I
 
-This table shows the complete domains data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Domain definitions
+This is the full contents of `domains.2da` in KotOR. For what the table is used for, see [domains.2da](domains.md).
 
 ## Data Table
 
@@ -32,14 +28,3 @@ Domain definitions
 | 19 | TRICKERY | **** | **** | ID_TRICKERY | **** | 90 | 92 | **** | 88 | **** | **** | **** | **** | **** | 1 |
 | 20 | WAR | **** | **** | ID_WAR | **** | 13 | **** | **** | **** | **** | 372 | **** | **** | **** | 1 |
 | 21 | WATER | **** | **** | ID_WATER | **** | **** | 129 | **** | 368 | **** | **** | **** | **** | **** | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for domain definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Domain definitions
-

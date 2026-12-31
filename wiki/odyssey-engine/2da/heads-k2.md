@@ -1,10 +1,6 @@
 # heads.2da - KotOR II
 
-This table shows the complete heads data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Head appearance definitions
+This is the full contents of `heads.2da` in KotOR II. For what the table is used for, see [heads.2da](heads.md).
 
 ## Data Table
 
@@ -202,14 +198,3 @@ Head appearance definitions
 | 189 | PFHH01 | PFHH01 | PFHH01D2 | PFHH01D1 | PFHH01D1 | PFHH01D1 | **** | **** |
 | 190 | PFHH02 | PFHH02 | PFHH02D2 | PFHH02D1 | PFHH02D1 | PFHH02D1 | **** | **** |
 | 191 | N_HandSis | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for head appearance definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Head appearance definitions
-

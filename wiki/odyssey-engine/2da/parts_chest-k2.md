@@ -1,10 +1,6 @@
-# parts_chest.2da - KotOR II
+# parts\_chest.2da - KotOR II
 
-This table shows the complete parts_chest data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `parts_chest.2da` in KotOR II. For what the table is used for, see [parts\_chest.2da](parts_chest.md).
 
 ## Data Table
 
@@ -64,14 +60,3 @@ Game data definitions
 | 51 | 0 | 7.00 |
 | 52 | 0 | 7.00 |
 | 53 | 0 | 8.00 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

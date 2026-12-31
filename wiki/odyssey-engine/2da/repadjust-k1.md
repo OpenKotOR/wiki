@@ -1,10 +1,6 @@
 # repadjust.2da - KotOR I
 
-This table shows the complete repadjust data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Reputation adjustment
+This is the full contents of `repadjust.2da` in KotOR. For what the table is used for, see [repadjust.2da](repadjust.md).
 
 ## Data Table
 
@@ -14,14 +10,3 @@ Reputation adjustment
 | 1 | Theft | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | Kill | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | Help | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for reputation adjustment.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Reputation adjustment
-

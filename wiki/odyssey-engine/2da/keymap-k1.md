@@ -1,10 +1,6 @@
 # keymap.2da - KotOR I
 
-This table shows the complete keymap data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Key mapping definitions
+This is the full contents of `keymap.2da` in KotOR. For what the table is used for, see [keymap.2da](keymap.md).
 
 ## Data Table
 
@@ -89,14 +85,3 @@ Key mapping definitions
 | action285b | 0 | ***** | ***** | 10 | Down | 2 | **** | ArrowDown | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | **** | **** | **** | **** | **** |
 | action286a | 0 | ***** | ***** | 7 | Left | 2 | **** | ArrowLeft | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | **** | **** | 1 | 1 | 1 |
 | action286b | 0 | ***** | ***** | 8 | Right | 2 | **** | ArrowRight | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for key mapping definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Key mapping definitions
-

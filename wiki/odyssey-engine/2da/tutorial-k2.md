@@ -1,10 +1,6 @@
 # tutorial.2da - KotOR II
 
-This table shows the complete tutorial data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Tutorial definitions
+This is the full contents of `tutorial.2da` in KotOR II. For what the table is used for, see [tutorial.2da](tutorial.md).
 
 ## Data Table
 
@@ -84,14 +80,3 @@ Tutorial definitions
 | 71 | VisDarkMed | 136051 | **** | **** | 136051 | **** | **** | lbl_idside |
 | 72 | ForceEnlightenment | 136053 | **** | **** | 136053 | **** | **** | lbl_ilside |
 | 73 | ForceCrush | 136054 | **** | **** | 136054 | **** | **** | lbl_idside |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for tutorial definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Tutorial definitions
-

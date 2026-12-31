@@ -1,69 +1,23 @@
 # heads.2da
 
-Head appearance definitions
+Head models and the textures to use as a character becomes darker. `headtexe`, `headtexve` and `headtexvve` are used for increasingly dark alignment.
 
-## Overview
+## Contents
 
-The `heads.2da` file is a 2D array (2DA) that defines head appearance definitions in KotOR. This file is essential for character head appearance options.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 107 | 7 | [Full table](heads-k1.md) |
+| KotOR II | 192 | 8 | [Full table](heads-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Character Creation |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Character head appearance options |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 107
-- **Columns**: 8
-
-### KotOR II
-- **Rows**: 192
-- **Columns**: 9
-
-## Data Tables
-
-- [KotOR I Data](heads-k1.md) - Complete heads data for KotOR I (107 rows, 8 columns)
-- [KotOR II Data](heads-k2.md) - Complete heads data for KotOR II (192 rows, 9 columns)
-
-## Usage in Game
-
-The `heads.2da` file is used by the game engine to:
-
-1. **Character Creation**: Character head appearance options
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `heads.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: heads-k1.md, heads-k2.md
-- **Game Files**: heads.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Game | Values |
+|--------|------|--------|
+| `head` | Both | Text, such as `P_BastillaH` |
+| `alttexture` | KotOR II | Text, such as `PFHA01` |
+| `headtexvvve` | Both | Text, such as `PFHA01D` |
+| `headtexvve` | Both | Text, such as `PFHA01D3` |
+| `headtexve` | Both | Text, such as `PFHA01D2` |
+| `headtexe` | Both | Text, such as `PFHA01D1` |
+| `headtexg` | Both | Always empty |
+| `headtexvg` | Both | Always empty |

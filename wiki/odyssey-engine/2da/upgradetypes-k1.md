@@ -1,10 +1,6 @@
 # upgradetypes.2da - KotOR I
 
-This table shows the complete upgradetypes data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Upgrade type definitions
+This is the full contents of `upgradetypes.2da` in KotOR. For what the table is used for, see [upgradetypes.2da](upgradetypes.md).
 
 ## Data Table
 
@@ -20,14 +16,3 @@ Upgrade type definitions
 | 7 | Hair_Trigger |
 | 8 | Armor_Reinforcement |
 | 9 | Mesh_Underlay |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for upgrade type definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Upgrade type definitions
-

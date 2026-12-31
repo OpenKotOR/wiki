@@ -1,10 +1,6 @@
-# iprp_trapcost.2da - KotOR II
+# iprp\_trapcost.2da - KotOR II
 
-This table shows the complete iprp_trapcost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property trap cost
+This is the full contents of `iprp_trapcost.2da` in KotOR II. For what the table is used for, see [iprp\_trapcost.2da](iprp_trapcost.md).
 
 ## Data Table
 
@@ -22,14 +18,3 @@ Item property trap cost
 | 9 | **** | Acid_Splash | 0.4 |
 | 10 | **** | Sonic | 0.4 |
 | 11 | **** | Negative | 0.5 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property trap cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property trap cost
-

@@ -1,10 +1,6 @@
 # gameeffects.2da - KotOR I
 
-This table shows the complete gameeffects data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Game effect definitions
+This is the full contents of `gameeffects.2da` in KotOR. For what the table is used for, see [gameeffects.2da](gameeffects.md).
 
 ## Data Table
 
@@ -35,14 +31,3 @@ Game effect definitions
 | 22 | CONFUSED | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 23 | SLEEP | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | FRIGHTENED | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game effect definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Game effect definitions
-

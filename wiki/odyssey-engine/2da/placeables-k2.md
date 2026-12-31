@@ -1,10 +1,6 @@
 # placeables.2da - KotOR II
 
-This table shows the complete placeables data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Placeable object definitions
+This is the full contents of `placeables.2da` in KotOR II. For what the table is used for, see [placeables.2da](placeables.md).
 
 ## Data Table
 
@@ -371,14 +367,3 @@ Placeable object definitions
 | 348 | Shelf_Metal_05 | 132468 | PLC_Shelf05 | **** | **** | **** | **** | **** | 1 | 0 | **** | 0 | 0 | 1.5 | 0 | 0 | 0 | 1 |
 | 349 | Shelf_Metal_06 | 132469 | PLC_Shelf06 | **** | **** | **** | **** | **** | 1 | 0 | **** | 0 | 0 | 1.5 | 0 | 0 | 0 | 1 |
 | 350 | Door_Inviso_Block | 132471 | PLC_DBlk | **** | **** | **** | **** | **** | 1 | 0 | **** | 0 | 0 | 1.5 | 0 | 0 | 0 | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for placeable object definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Placeable object definitions
-

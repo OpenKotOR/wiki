@@ -1,10 +1,6 @@
-# cls_spgn_jedi.2da - KotOR II
+# cls\_spgn\_jedi.2da - KotOR II
 
-This table shows the complete cls_spgn_jedi data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Jedi spell gain table
+This is the full contents of `cls_spgn_jedi.2da` in KotOR II. For what the table is used for, see [cls\_spgn\_jedi.2da](cls_spgn_jedi.md).
 
 ## Data Table
 
@@ -60,14 +56,3 @@ Jedi spell gain table
 | 47 | 48 | 1 | 49 | **** | **** | **** | **** | **** | **** |
 | 48 | 49 | 1 | 50 | **** | **** | **** | **** | **** | **** |
 | 49 | 50 | 1 | 51 | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for jedi spell gain table.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Jedi spell gain table
-

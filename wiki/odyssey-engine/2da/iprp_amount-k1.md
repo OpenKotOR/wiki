@@ -1,10 +1,6 @@
-# iprp_amount.2da - KotOR I
+# iprp\_amount.2da - KotOR I
 
-This table shows the complete iprp_amount data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property amount
+This is the full contents of `iprp_amount.2da` in KotOR. For what the table is used for, see [iprp\_amount.2da](iprp_amount.md).
 
 ## Data Table
 
@@ -15,14 +11,3 @@ Item property amount
 | 2 | 763 | 3 |
 | 3 | 764 | 4 |
 | 4 | 765 | 5 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property amount.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property amount
-

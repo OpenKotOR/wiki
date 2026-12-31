@@ -1,10 +1,6 @@
-# iprp_alignment.2da - KotOR II
+# iprp\_alignment.2da - KotOR II
 
-This table shows the complete iprp_alignment data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property alignment
+This is the full contents of `iprp_alignment.2da` in KotOR II. For what the table is used for, see [iprp\_alignment.2da](iprp_alignment.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Item property alignment
 | 6 | **** | CG |
 | 7 | **** | CN |
 | 8 | **** | CE |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property alignment.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property alignment
-

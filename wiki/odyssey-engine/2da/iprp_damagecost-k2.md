@@ -1,10 +1,6 @@
-# iprp_damagecost.2da - KotOR II
+# iprp\_damagecost.2da - KotOR II
 
-This table shows the complete iprp_damagecost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property damage cost
+This is the full contents of `iprp_damagecost.2da` in KotOR II. For what the table is used for, see [iprp\_damagecost.2da](iprp_damagecost.md).
 
 ## Data Table
 
@@ -25,14 +21,3 @@ Item property damage cost
 | 12 | 827 | 2d8 | 0.95 | 2 | 8 | 13 | **** |
 | 13 | 836 | 2d10 | 1 | 2 | 10 | 14 | **** |
 | 14 | 814 | 1d3 | 0.17 | 1 | 3 | 2 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property damage cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property damage cost
-

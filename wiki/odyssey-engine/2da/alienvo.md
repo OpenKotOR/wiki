@@ -1,64 +1,50 @@
 # alienvo.2da
 
-Game data definitions
+Sound files for alien speech. Each row is a type of speaker and each column is a tone and length. The `AlienRaceNode` and `AlienRaceOwner` fields of a [dialogue](../../file-types/dlg.md) choose a row, and `Emotion` chooses the column. See [Alien Voices](../../file-types/dlg.md#alien-voices).
 
-## Overview
+## Contents
 
-The `alienvo.2da` file is a 2D array (2DA) that defines game data definitions in KotOR. This file is essential for game data and configuration.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR II | 43 | 36 | [Full table](alienvo-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | General |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Game data and configuration |
-
-## Game Availability
-
-This 2DA file is available in KotOR II only.
-
-## Data Statistics
-
-### KotOR II
-- **Rows**: 43
-- **Columns**: 37
-
-## Data Tables
-
-- [KotOR II Data](alienvo-k2.md) - Complete alienvo data for KotOR II (43 rows, 37 columns)
-
-## Usage in Game
-
-The `alienvo.2da` file is used by the game engine to:
-
-1. **General**: Game data and configuration
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `alienvo.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: alienvo-k1.md, alienvo-k2.md
-- **Game Files**: alienvo.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `Aqualish` |
+| `angry_long` | Text, such as `AVO_ChandAngL` |
+| `angry_medium` | Text, such as `AVO_ChandAngM` |
+| `angry_short` | Text, such as `AVO_ChandAngS` |
+| `comment_generic_long` | Text, such as `AVO_AquaCmntL` |
+| `comment_generic_medium` | Text, such as `AVO_AquaCmntM` |
+| `greeting_medium` | Text, such as `AVO_ChandGretM` |
+| `greeting_short` | Text, such as `AVO_BithGretS` |
+| `happy_thankful_long` | Text, such as `AVO_ChandHapyL` |
+| `happy_thankful_medium` | Text, such as `AVO_ChandHapyM` |
+| `happy_thankful_short` | Text, such as `AVO_ChandHapyS` |
+| `laughter_normal` | Text, such as `AVO_ChandLaffM` |
+| `laughter_mocking_medium` | Text, such as `AVO_ChandMockM` |
+| `laughter_mocking_short` | Text, such as `AVO_ChandMockS` |
+| `pleading_medium` | Text, such as `AVO_ChandPledM` |
+| `pleading_short` | Text, such as `AVO_ChandPledS` |
+| `question_long` | Text, such as `AVO_ChandQuesL` |
+| `question_medium` | Text, such as `AVO_ChandQuesM` |
+| `question_short` | Text, such as `AVO_ChandQuesS` |
+| `sad_long` | Text, such as `AVO_ChandSadL` |
+| `sad_medium` | Text, such as `AVO_ChandSadM` |
+| `sad_short` | Text, such as `AVO_ChandSadS` |
+| `scared_long` | Text, such as `AVO_ChandScarL` |
+| `scared_medium` | Text, such as `AVO_ChandScarM` |
+| `scared_short` | Text, such as `AVO_ChandScarS` |
+| `seductive_long` | Text, such as `AVO_ChandSeduL` |
+| `seductive_medium` | Text, such as `AVO_ChandSeduM` |
+| `seductive_short` | Text, such as `AVO_ChandSeduS` |
+| `comment_generic_short` | Text, such as `AVO_AquaCmntS` |
+| `silence` | Always empty |
+| `wounded_small` | Text, such as `AVO_drdproWounS` |
+| `wounded_medium` | Text, such as `AVO_drdproWounM` |
+| `screaming_small` | Text, such as `AVO_drdproScrmS` |
+| `screaming_medium` | Text, such as `AVO_drdproScrmM` |
+| `laughter_long` | Text, such as `AVO_ChandLaffL` |
+| `laughter_short` | Text, such as `AVO_ChandLaffS` |

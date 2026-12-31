@@ -1,10 +1,6 @@
 # appearance.2da - KotOR II
 
-This table shows the complete appearance data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Character appearance options
+This is the full contents of `appearance.2da` in KotOR II. For what the table is used for, see [appearance.2da](appearance.md).
 
 ## Data Table
 
@@ -681,14 +677,3 @@ Character appearance options
 | 668 | P_FEM_H_LRG_02 | **** | **** | 1.6 | 3.66 | 1.6 | 3.66 | 3.35 | **** | B | 190 | 189 | PFBAM | PFBAMA | PFBAMD | N_CommF | N_CommF | **** | PFBCM | PFBC | PFBDM | PFBD | PFBEM | PFBE | PFBFM | PFBF | PFBGM | PFBG | PFBHM | PFBH | PFBIM | PFBI | **** | PFBJM | PMBJ | PFBKM | PFBK | PFBL | PFBLB | PFBLBD | PFBMM | PFBM | PFBNM | PFBN | **** | **** | **** | **** | **** | **** | DEFAULT | R | **** | 1 | NORM | 50 | 5.4 | 0.25 | 0.35 | 0.4 | **** | 1.6 | l | 0 | 20 | 1 | 1 | **** | **** | 1 | 3 | **** | **** | **** | **** | 9 | 0 | 0 | 1 | 30 | 15 | **** | 1 | 0.5 | 0 | 2 | **** | **** | **** | **** | **** | **** | **** | **** |
 | 669 | Party_NPC_Handmaiden_Clothing_Evil_I | **** | P_HandmaidenBD | 1.6 | 3.66 | 1.6 | 3.66 | 3.35 | **** | F | **** | **** | &638 | **** | **** | P_HandmaidenBD | **** | **** | &638 | **** | &638 | **** | &638 | **** | &638 | **** | &638 | **** | &638 | **** | **** | **** | **** | &638 | **** | &638 | **** | **** | **** | **** | &638 | **** | **** | **** | **** | **** | **** | **** | **** | **** | DEFAULT | R | **** | 1 | NORM | 50 | 5.4 | 0.25 | 0.35 | 0.4 | **** | 1 | l | 0 | 20 | 1 | 1 | **** | **** | 1 | 3 | **** | **** | **** | **** | 9 | 1 | 0 | 1 | 30 | 15 | **** | 1 | 1.4 | 0 | 2 | **** | **** | **** | **** | **** | **** | **** | **** |
 | 670 | Unique_Vrook_Master | **** | N_CommM | 1.813 | 3.66 | 1.813 | 3.66 | 3.96 | **** | B | 81 | **** | N_CommM | N_CommM | **** | N_CommM | N_CommM | **** | PMBCM | PMBC | PMBDM | PMBD | PMBEM | PMBE | PMBFM | PMBF | PMBGM | PMBG | PMBHM | PMBH | PMBIM | PMBI | **** | **** | **** | PMBKM | PMBK | **** | **** | **** | PMBMM | PMBM | PMBNM | PFBN | **** | **** | **** | **** | **** | **** | DEFAULT | R | **** | 1 | NORM | 50 | 5.4 | 0.25 | 0.35 | 0.4 | **** | 1 | l | 0 | 20 | 1 | 1 | **** | **** | 1 | 3 | **** | **** | **** | **** | 9 | 0 | 0 | 1 | 30 | 15 | **** | 1 | 1.4 | 0 | 3 | **** | **** | **** | **** | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for character appearance options.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Character appearance options
-

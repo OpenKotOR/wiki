@@ -1,10 +1,6 @@
-# iprp_onhit.2da - KotOR I
+# iprp\_onhit.2da - KotOR I
 
-This table shows the complete iprp_onhit data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property on hit
+This is the full contents of `iprp_onhit.2da` in KotOR. For what the table is used for, see [iprp\_onhit.2da](iprp_onhit.md).
 
 ## Data Table
 
@@ -21,14 +17,3 @@ Item property on hit
 | 8 | 905 | SlayRG | 3 | 5 |
 | 9 | 906 | SlayAG | 4 | 3 |
 | 10 | 1087 | Instant_Death | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property on hit.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property on hit
-

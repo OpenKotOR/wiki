@@ -1,69 +1,19 @@
 # soundtypes.2da
 
-Sound type definitions
+Placed sounds and their templates.
 
-## Overview
+Neither game appears to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `soundtypes.2da` file is a 2D array (2DA) that defines sound type definitions in KotOR. This file is essential for categories of sound effects.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 2 | 2 | [Full table](soundtypes-k1.md) |
+| KotOR II | 2 | 2 | [Full table](soundtypes-k2.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | Audio Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Categories of sound effects |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 2
-- **Columns**: 3
-
-### KotOR II
-- **Rows**: 2
-- **Columns**: 3
-
-## Data Tables
-
-- [KotOR I Data](soundtypes-k1.md) - Complete soundtypes data for KotOR I (2 rows, 3 columns)
-- [KotOR II Data](soundtypes-k2.md) - Complete soundtypes data for KotOR II (2 rows, 3 columns)
-
-## Usage in Game
-
-The `soundtypes.2da` file is used by the game engine to:
-
-1. **Audio Systems**: Categories of sound effects
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `soundtypes.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: soundtypes-k1.md, soundtypes-k2.md
-- **Game Files**: soundtypes.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `Waterfall` |
+| `templateresref` | Text, such as `NW_SND_WATERFALL` |

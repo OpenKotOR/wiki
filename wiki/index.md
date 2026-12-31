@@ -28,6 +28,6 @@ This project is licensed under the GNU General Public License v3.0 (GPLv3) - see
 
 ## Acknowledgments
 
-- BioWare for creating the original KotOR games
+- BioWare and Obsidian Entertainment for creating the KotOR games
 - The KotOR modding community for years of research and development
 - Contributors to this documentation project

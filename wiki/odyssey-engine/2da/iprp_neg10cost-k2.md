@@ -1,10 +1,6 @@
-# iprp_neg10cost.2da - KotOR II
+# iprp\_neg10cost.2da - KotOR II
 
-This table shows the complete iprp_neg10cost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property negative 10 cost
+This is the full contents of `iprp_neg10cost.2da` in KotOR II. For what the table is used for, see [iprp\_neg10cost.2da](iprp_neg10cost.md).
 
 ## Data Table
 
@@ -21,14 +17,3 @@ Item property negative 10 cost
 | 8 | 882 | Penalty_-8 | 8 | -8 |
 | 9 | 883 | Penalty_-9 | 9 | -9 |
 | 10 | 884 | Penalty_-10 | 10 | -10 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property negative 10 cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property negative 10 cost
-

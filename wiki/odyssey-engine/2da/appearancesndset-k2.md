@@ -1,10 +1,6 @@
 # appearancesndset.2da - KotOR II
 
-This table shows the complete appearancesndset data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Appearance sound sets
+This is the full contents of `appearancesndset.2da` in KotOR II. For what the table is used for, see [appearancesndset.2da](appearancesndset.md).
 
 ## Data Table
 
@@ -26,14 +22,3 @@ Appearance sound sets
 | 13 | Unarmed_Medium | leather | 0 | **** | **** | bf_normal_dirt | bf_normal_hard | bf_normal_metal | bf_normal_water |
 | 14 | Unarmed_Large | leather | 0 | **** | **** | bf_large_dirt | bf_large_hard | bf_large_metal | bf_large_water |
 | 15 | Gamorrean | leather | 3 | **** | **** | bf_normal_dirt | bf_normal_hard | bf_normal_metal | bf_normal_water |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for appearance sound sets.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Appearance sound sets
-

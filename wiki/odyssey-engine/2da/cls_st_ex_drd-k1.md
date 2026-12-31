@@ -1,10 +1,6 @@
-# cls_st_ex_drd.2da - KotOR I
+# cls\_st\_ex\_drd.2da - KotOR I
 
-This table shows the complete cls_st_ex_drd data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Expert droid saving throws
+This is the full contents of `cls_st_ex_drd.2da` in KotOR. For what the table is used for, see [cls\_st\_ex\_drd.2da](cls_st_ex_drd.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Expert droid saving throws
 | 17 | 18 | 6 | 11 | 6 |
 | 18 | 19 | 6 | 11 | 6 |
 | 19 | 20 | 6 | 12 | 6 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for expert droid saving throws.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Expert droid saving throws
-

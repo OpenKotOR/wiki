@@ -1,10 +1,6 @@
 # videoquality.2da - KotOR I
 
-This table shows the complete videoquality data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Video quality settings
+This is the full contents of `videoquality.2da` in KotOR. For what the table is used for, see [videoquality.2da](videoquality.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Video quality settings
 | 6 | ShinyWater | 0 | 0 | 0 | 1 |
 | 7 | CreatureWindSetting | 0 | 0 | 1 | 2 |
 | 8 | EnableVisualEffectsHigh | 0 | 1 | 1 | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for video quality settings.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Video quality settings
-

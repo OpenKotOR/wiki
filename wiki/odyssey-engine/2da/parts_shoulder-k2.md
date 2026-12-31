@@ -1,10 +1,6 @@
-# parts_shoulder.2da - KotOR II
+# parts\_shoulder.2da - KotOR II
 
-This table shows the complete parts_shoulder data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `parts_shoulder.2da` in KotOR II. For what the table is used for, see [parts\_shoulder.2da](parts_shoulder.md).
 
 ## Data Table
 
@@ -36,14 +32,3 @@ Game data definitions
 | 23 | 0 | 0.14 |
 | 24 | 0 | 0.50 |
 | 25 | 0 | 0.50 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

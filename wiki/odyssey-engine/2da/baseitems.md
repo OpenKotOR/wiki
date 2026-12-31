@@ -1,275 +1,185 @@
-# Base Items 2DA File
+# Base Items (baseitems.2da)
 
-The `baseitems.2da` file is a critical data table in KotOR that defines the fundamental properties and characteristics of all item types in the game. This file serves as the foundation for the item system, providing base statistics, visual properties, and behavioral rules for every item category.
+Each row of `baseitems.2da` is a kind of item, such as a long sword or a medium armor. The `BaseItem` field of an [item template](../../file-types/uti.md) holds the row number.
 
-## File Format
+## Columns
 
-- **File Type**: [2DA (2D Array)](../file-types/2da.md) binary format
-- **Location**: `data/2da/baseitems.2da`
-- **Purpose**: Defines base item properties and characteristics
+### Item
 
-## Structure
+| Column | Description |
+|--------|-------------|
+| `label` | Internal name |
+| `name` | Row in the [talk table](../../file-types/tlk.md) for the name |
+| `description` | Empty in both games |
+| `itemclass` | Start of the model and icon names |
+| `itemtype` | Group of the item. Armor classes 4 to 9 are 31 to 36, and lightsabers are 39 to 41. |
+| `stacking` | Largest number of items in one stack |
+| `basecost` | Meant as a multiplier for the price, but it has no effect on prices in either game |
+| `itemmultiplier` | `2` for melee weapons, lightsaber crystals and grenades, `1` for other items. Not read by either game. |
+| `storepanelsort` | Order in a [shop](../../file-types/utm.md#stock) |
+| `invsoundtype` | Sound when the item is moved in the inventory |
+| `container` | `0` for every item |
+| `chargesstarting` | `0` for every item |
+| `tenthlbs` | Weight in tenths of a pound |
 
-The file contains multiple columns defining various aspects of each item type, with each row representing a different base item type.
+### Models
 
-## Column Definitions
+| Column | Description |
+|--------|-------------|
+| `defaultmodel`, `defaulticon` | Model and icon used when the item has none of its own |
+| `modeltype` | `1` for clothing and armor, which change the body of the wearer. `0` for other items. |
+| `bodyvar` | Letter of the body model for clothing and armor. `B` is clothing, `C` to `H` are armor classes 4 to 9 and `I` is a Jedi robe. KotOR II adds `K` to `N`. |
+| `partenvmap` | `1` for clothing and armor |
+| `genderspecific` | `0` for every item |
+| `rotateonground` | `1` if the dropped model is turned |
+| `canrotateicon` | Empty in both games |
 
-### Basic Information
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `name` | Number | String reference ID for the item's name in [TLK](../file-types/tlk.md) files |
-| `label` | String | Internal label/identifier for the item type |
-| `description` | Number | String reference ID for the item's description in [TLK](../file-types/tlk.md) files |
+### Who Can Equip It
 
-### Visual Properties
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `defaultmodel` | String | Default 3D model resource reference |
-| `defaulticon` | String | Default icon resource reference |
-| `modeltype` | Number | Model type identifier (affects rendering) |
-| `genderspecific` | Number | Gender-specific model variant (0=both, 1=male, 2=female) |
-| `partenvmap` | Boolean | Whether the model uses environment mapping |
-| `walkdist` | Boolean | Whether the icon can be rotated in inventory |
-| `rotateonground` | Boolean | Whether the item rotates when dropped on ground |
+| Column | Description |
+|--------|-------------|
+| `equipableslots` | Bitmask of the equipment slots |
+| `reqfeat0` to `reqfeat4` | Feats needed to use the item. `reqfeat3` and `reqfeat4` are empty. |
+| `droidorhuman` | `1` for people only, `2` for droids only, `0` for both |
+| `denysubrace` | Bitmask of rows in [subrace.2da](subrace.md) that can't wear the item. `2` is Wookiee, and is set for clothing and armor. |
 
-### Equipment Properties
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `equipableslots` | Number | Bitmask defining which equipment slots this item can occupy |
-| `itemclass` | String | Item class identifier |
-| `container` | Boolean | Whether this item can contain other items |
-| `stacking` | Number | Maximum stack size for this item type |
-| `itemmultiplier` | Number | Cost multiplier for this item type |
+### Weapons
 
-### Weapon Properties
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `weaponwield` | Number | How the weapon is wielded (one-handed, two-handed, etc.) |
-| `weapontype` | Number | Weapon type classification |
-| `weaponsize` | Number | Weapon size category |
-| `rangedweapon` | Boolean | Whether this is a ranged weapon |
-| `maxattackrange` | Number | Maximum attack range for ranged weapons |
-| `prefattackdist` | Number | Preferred attack distance |
-| `minrange` | Number | Minimum effective range |
-| `maxrange` | Number | Maximum effective range |
-| `damageflags` | Number | Damage type flags (slashing, piercing, etc.) |
-| `numdice` | Number | Number of dice rolled for damage |
-| `dietoroll` | Number | Type of die rolled (4, 6, 8, 10, 12, 20, 100) |
-| `critthreat` | Number | Critical threat range (e.g., 20 = 20, 19-20 = 2) |
-| `crithitmult` | Number | Critical hit damage multiplier |
-| `bloodcolr` | String | Blood color when weapon hits ('S' for standard) |
-| `weaponmattype` | Number | Weapon material type |
-| `ammunitiontype` | Number | Required ammunition type for ranged weapons |
+| Column | Description |
+|--------|-------------|
+| `weaponwield` | How the weapon is held. See [Weapon Wield](#weapon-wield). |
+| `weapontype` | `1` for melee, `4` for ranged, `3` for one creature weapon |
+| `weaponsize` | Size from `1` (stun baton) to `4` (double-bladed weapons and rifles) |
+| `rangedweapon` | `1` for ranged weapons |
+| `maxattackrange`, `prefattackdist` | Longest and preferred attack distance, in meters |
+| `damageflags` | Damage type. See [Damage Flags](#damage-flags). |
+| `numdice`, `dietoroll` | Damage dice. `2` and `8` mean 2d8. |
+| `critthreat` | Size of the critical range: `1` is a roll of 20, `2` is 19 to 20, `3` is 18 to 20 |
+| `crithitmult` | Damage multiplier for a critical hit |
+| `ammunitiontype` | Row in [ammunitiontypes.2da](ammunitiontypes.md) |
+| `specfeat`, `focfeat` | Weapon Specialization and Weapon Focus feat that apply to the weapon |
+| `weaponmattype` | Material group of melee weapons. `1` is lightsabers. |
+| `bloodcolr` | `S` for weapons and `****` for most other items |
+| `powereditem` | `1` for lightsabers and the quarterstaff |
+| `powerupsnd`, `powerdownsnd`, `poweredsnd` | Sounds when a powered weapon is switched on, switched off and left on |
 
-### Armor Properties
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `ac_enchant` | Boolean | Whether this armor can be enchanted |
-| `baseac` | Number | Base armor class provided |
-| `accheck` | Boolean | Whether this armor affects AC checks |
-| `armorcheckpen` | Boolean | Whether this armor imposes check penalties |
-| `armortype` | String | Armor type classification |
+### Armor
 
-### Cost and Economy
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `basecost` | Number | Base cost of the item |
-| `storepanelsort` | Number | Sort order in store panels |
+| Column | Description |
+|--------|-------------|
+| `baseac` | Base defense bonus |
+| `dexbonus` | Highest Dexterity bonus allowed |
+| `armortype` | `leather`, `armor` or empty |
+| `ac_enchant`, `armorcheckpen` | `0` for every item |
+| `accheck` | `0` for every item. Not read by either game. |
 
-### Item Properties System
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `maxprops` | Number | Maximum number of properties this item can have |
-| `minprops` | Number | Minimum number of properties this item can have |
-| `propcolumn` | Number | Property column reference for random generation |
+### Item Properties
 
-### Feat Requirements
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `reqfeat0` | Number | First required feat ID (-1 = none) |
-| `reqfeat1` | Number | Second required feat ID (-1 = none) |
-| `reqfeat2` | Number | Third required feat ID (-1 = none) |
-| `reqfeat3` | Number | Fourth required feat ID (-1 = none) |
-| `reqfeat4` | Number | Fifth required feat ID (-1 = none) |
+| Column | Description |
+|--------|-------------|
+| `propcolumn` | Number of the column in [itemprops.2da](itemprops.md) that lists the allowed properties, such as `0` for `0_melee` |
+| `minprops`, `maxprops` | Limits on the number of properties. They are `0` and `8` for every item. |
+| `minrange`, `maxrange` | Limits on the variation number of the model and icon |
+| `baseitemstatref` | Empty in both games |
 
-### Audio Properties
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `invsoundtype` | Number | Inventory sound type |
-| `powerupsnd` | String | Sound played when item is powered up |
-| `powerdownsnd` | String | Sound played when item is powered down |
-| `poweredsnd` | String | Sound played while item is powered |
+### Weapon Wield
 
-### Advanced Properties
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| `itemtype` | Number | Item type classification |
-| `bodyvar` | String | Body variation ('B', 'F', 'S', 'L' for different body types) |
-| `specfeat` | Number | Special feat reference |
-| `focfeat` | Number | Focus feat reference |
-| `droidorhuman` | Number | Whether usable by droids, humans, or both |
-| `denysubrace` | Number | Subrace restrictions |
-| `baseitemstatref` | Number | Reference to base item statistics |
-| `chargesstarting` | Number | Starting number of charges for charged items |
-| `powereditem` | Number | Whether this is a powered item |
-| `tenthlbs` | Number | Weight in tenths of pounds |
+| Value | Weapons |
+|-------|---------|
+| `1` | Stun baton |
+| `2` | One-handed melee |
+| `3` | Staff or double-bladed |
+| `4` | Pistol |
+| `5` | Rifle |
+| `6` | Heavy |
 
-## KotOR I Base Items Overview
+### Damage Flags
 
-The baseitems.2da file contains 92 different base item types in KotOR I, covering:
+| Value | Type |
+|-------|------|
+| `1` | Bludgeoning |
+| `2` | Piercing |
+| `4` | Slashing |
+| `1024` | Sonic |
+| `2048` | Ion |
+| `4096` | Energy (blasters and lightsabers) |
 
-- **Melee Weapons** (0-7): Staffs, swords, and vibro weapons
-- **Lightsabers** (8-11): Various lightsaber types and crystals
-- **Ranged Weapons** (12-24): Blasters, rifles, and heavy weapons
-- **Grenades** (25-34): Various explosive and area-effect weapons
-- **Armor & Clothing** (35-47): Robes, armor classes, and accessories
-- **Implants** (48-50): Cybernetic enhancements
-- **Utility Items** (52-65): Medical equipment, tools, and devices
-- **Droid Equipment** (66-76): Specialized droid components
-- **Additional Weapons** (77-84): Special and creature weapons
-- **Special Items** (85-91): Plot items, clothing, and unique equipment
+In KotOR, disruptors have `7`, which is the first three types together. In KotOR II they have `16`, which [`iprp_damagetype.2da`](iprp_damagetype.md) calls Unstoppable. In KotOR the same value is acid damage.
 
-### Key Column Explanations
+## KotOR Rows
 
-- **ID**: Row index (base item ID)
-- **Name**: String reference ID for item name in TLK files
-- **Equip Slots**: Bitmask defining equipment slots (hexadecimal)
-- **Label**: Internal identifier for the item type
-- **Model**: 3D model resource reference
-- **Icon**: Icon resource reference
-- **Weapon Wield**: How weapon is held (1=one-handed, 2=two-handed, 3=double-bladed, 4=pistol, 5=rifle, 6=heavy)
-- **Weapon Type**: Weapon classification (1=melee, 4=ranged)
-- **Damage**: Damage dice notation (e.g., 1d6, 2d8)
-- **Dice**: Number of dice rolled
-- **Crit**: Critical hit multiplier
-- **Base Cost**: Base cost multiplier
-- **AC**: Armor class provided
-- **Item Type**: Item category (0=weapon, 1=armor, 2=droid equipment)
+KotOR has 92 rows. Row 51 is empty.
 
-## KotOR I Base Items Data Table
-
-The following table shows the actual contents of the `baseitems.2da` file from KotOR I, with key columns highlighted:
-
-[baseitems-k1.md](./baseitems-k1.md) | [baseitems-k2.md](./baseitems-k2.md)
+| Rows | Items |
+|------|-------|
+| 0 to 7 | Melee weapons |
+| 8 to 11 | Lightsabers and crystals |
+| 12 to 24 | Pistols, rifles and heavy weapons |
+| 25 to 34 | Grenades |
+| 35 to 47 | Jedi robes, armor, masks, gloves, arm bands and belts |
+| 48 to 50 | Implants |
+| 52 to 65 | Data pads, stimulants, medical and repair items, credits, spikes and plot items |
+| 66 to 76 | Droid parts |
+| 77 to 80 | Blaster rifle, gaffi stick, Wookiee warblade and Gamorrean battleaxe |
+| 81 to 84 | Creature weapons and hide |
+| 85 to 91 | Clothing, Pazaak cards and other special items |
 
 ## KotOR II Differences
 
-KotOR II introduces several changes and additions to the base items system:
+### New Rows
 
-### Completely New Items in KotOR II
+KotOR II has 104 rows, 12 more than the first game. Row 91 is also different: `Squad_Recovery_kit` moved from row 91 to row 94, and `Wrist_Launcher` took its place. An item template that uses row 91 is therefore a different kind of item in each game.
 
-These items are entirely new in KotOR II and have no equivalent in KotOR I:
+| ID | Label | Equipment Slots | Damage | Base AC | Max Dex Bonus | Max Stack | Required Feat |
+|----|-------|-----------------|--------|---------|---------------|-----------|---------------|
+| 91 | Wrist_Launcher | 0x00180 | — | — | — | 99 | 208 |
+| 92 | Rocket | — | — | — | — | 99 | — |
+| 93 | Force_Pike | 0x00010 | 2d6 | — | — | 99 | 44 |
+| 94 | Squad_Recovery_kit | — | — | — | — | 99 | — |
+| 95 | Chemicals | — | — | — | — | 15000 | — |
+| 96 | Components | — | — | — | — | 15000 | — |
+| 97 | Sonic_Grenade_Type2 | — | — | — | — | 99 | — |
+| 98 | Armor_Armd_Flight_Suit | 0x00002 | — | 5 | 4 | 99 | 5 |
+| 99 | Restrictive_Jedi_Robe | 0x00002 | — | 0 | 5 | 99 | 55 |
+| 100 | Slave_Outfit | 0x00002 | — | 0 | — | 99 | — |
+| 101 | Upgrade_Items | — | — | — | — | 99 | — |
+| 102 | Armor_Zeison_Sha | 0x00002 | — | 3 | 4 | 99 | 5 |
+| 103 | Miner_Uniform | 0x00002 | — | 1 | — | 99 | — |
 
-| ID | Name | Description | Type | Equipment Slots | Damage | Range | Special Properties |
-|----|------|-------------|------|-----------------|--------|-------|-------------------|
-| 91 | Wrist_Launcher | Wrist-mounted weapon launcher | Weapon | 0x00180 (Forearm) | N/A | N/A | Requires feat 208 |
-| 92 | Rocket | Projectile ammunition | Ammunition | N/A | N/A | 25 | Thrown weapon |
-| 93 | Force_Pike | Melee weapon with extended reach | Melee Weapon | 0x00010 (Two-handed) | 2d6 | 10 | Two-handed, requires feat 44 |
-| 94 | Squad_Recovery_kit | Enhanced medical equipment | Utility | N/A | N/A | N/A | Medical device |
-| 95 | Chemicals | Crafting material | Component | N/A | N/A | N/A | Stackable (15000) |
-| 96 | Components | Crafting material | Component | N/A | N/A | N/A | Stackable (15000) |
-| 97 | Sonic_Grenade_Type2 | Alternative sonic grenade | Grenade | N/A | N/A | 25 | Thrown weapon |
-| 98 | Armor_Armd_Flight_Suit | Flight suit armor | Armor | 0x00002 (Body) | N/A | N/A | AC +5, Dex +4 |
-| 99 | Restrictive_Jedi_Robe | Special Jedi robe variant | Armor | 0x00002 (Body) | N/A | N/A | AC +0, Dex +5 |
-| 100 | Slave_Outfit | Slave clothing | Clothing | 0x00002 (Body) | N/A | N/A | Basic clothing |
-| 101 | Upgrade_Items | Generic upgrade components | Component | N/A | N/A | N/A | Stackable (300) |
-| 102 | Armor_Zeison_Sha | Zeison Sha armor | Armor | 0x00002 (Body) | N/A | N/A | AC +3, Dex +4 |
-| 103 | Miner_Uniform | Mining work clothing | Clothing | 0x00002 (Body) | N/A | N/A | AC +1, Dex -1 |
+### Changed Rows
 
-### New Items in KotOR II
+These are the changes to damage, critical hits, equipment slots, range and models:
 
-| ID | Name | Description | Type |
-|----|------|-------------|------|
-| 91 | Wrist_Launcher | Wrist-mounted weapon launcher | Weapon |
-| 92 | Rocket | Projectile ammunition | Ammunition |
-| 93 | Force_Pike | Melee weapon with extended reach | Melee Weapon |
-| 94 | Squad_Recovery_kit | Enhanced medical equipment | Utility |
-| 95 | Chemicals | Crafting material | Component |
-| 96 | Components | Crafting material | Component |
-| 97 | Sonic_Grenade_Type2 | Alternative sonic grenade | Grenade |
-| 98 | Armor_Armd_Flight_Suit | Flight suit armor | Armor |
-| 99 | Restrictive_Jedi_Robe | Special Jedi robe variant | Armor |
-| 100 | Slave_Outfit | Slave clothing | Clothing |
-| 101 | Upgrade_Items | Generic upgrade components | Component |
-| 102 | Armor_Zeison_Sha | Zeison Sha armor | Armor |
-| 103 | Miner_Uniform | Mining work clothing | Clothing |
+| ID | Label | Column | KotOR I | KotOR II |
+|----|-------|--------|---------|----------|
+| 8 | Lightsaber | Damage | 2d8 | 2d10 |
+| 9 | Double_Bladed_Lightsaber | Damage | 2d10 | 2d12 |
+| 10 | Short_Lightsaber | Damage | 2d6 | 2d8 |
+| 12 | Blaster_Pistol | Damage | 1d6 | 1d8 |
+| 13 | Heavy_Blaster | Damage | 1d8 | 1d10 |
+| 15 | Ion_Blaster | Damage | 1d4 | 1d6 |
+| 15 | Ion_Blaster | `crithitmult` | 2 | 3 |
+| 16 | Disrupter_Pistol | Damage | 1d4 | 1d6 |
+| 16 | Disrupter_Pistol | `critthreat` | 1 | 3 |
+| 18 | Ion_Rifle | Damage | 1d6 | 1d10 |
+| 18 | Ion_Rifle | `crithitmult` | 2 | 3 |
+| 19 | Bowcaster | `crithitmult` | 2 | 3 |
+| 20 | Blaster_Carbine | Damage | 1d8 | 1d12 |
+| 20 | Blaster_Carbine | `critthreat` | 2 | 1 |
+| 21 | Disrupter_Rifle | Damage | 1d6 | 1d10 |
+| 21 | Disrupter_Rifle | `critthreat` | 1 | 3 |
+| 22 | Sonic_Rifle | Damage | 1d6 | 1d10 |
+| 23 | Repeating_Blaster | Damage | 1d8 | 2d6 |
+| 24 | Heavy_Repeating_Blaster | Damage | 1d10 | 2d8 |
+| 64 | Plot_Useable_Items | `maxrange` | 100 | 350 |
+| 65 | Aesthetic_Item | `maxrange` | 100 | 350 |
+| 77 | Blaster_Rifle | Damage | 1d8 | 1d12 |
+| 79 | Wookie_Warblade | `defaultmodel` | w_Shortswrd_001 | w_Dblswrd_001 |
+| 80 | Gammorean_Battleaxe | `equipableslots` | 0x00010 | 0x00030 |
 
-### Modified Items in KotOR II
+Slot value 0x00010 is one hand and 0x00030 is either hand.
 
-| ID | Item | K1 Value | K2 Value | Change |
-|----|------|----------|----------|--------|
-| 8 | Lightsaber | 2d8 damage | 2d10 damage | +2 damage |
-| 9 | Double_Bladed_Lightsaber | 2d10 damage | 2d12 damage | +2 damage |
-| 10 | Short_Lightsaber | 2d6 damage | 2d8 damage | +2 damage |
-| 12 | Blaster_Pistol | 1d6 damage | 1d8 damage | +2 damage |
-| 13 | Heavy_Blaster | 1d8 damage | 1d10 damage | +2 damage |
-| 14 | Hold_Out_Blaster | 1d4 damage | 1d4 damage | No change |
-| 15 | Ion_Blaster | 1d4 damage | 1d6 damage | +2 damage |
-| 16 | Disrupter_Pistol | 1d4 damage | 1d6 damage | +2 damage |
-| 17 | Sonic_Pistol | 1d4 damage | 1d4 damage | No change |
-| 18 | Ion_Rifle | 1d6 damage | 1d10 damage | +4 damage |
-| 19 | Bowcaster | 1d10 damage | 1d10 damage | No change |
-| 20 | Blaster_Carbine | 1d8 damage | 1d12 damage | +4 damage |
-| 21 | Disrupter_Rifle | 1d6 damage | 1d10 damage | +4 damage |
-| 22 | Sonic_Rifle | 1d6 damage | 1d10 damage | +4 damage |
-| 23 | Repeating_Blaster | 1d8 damage | 2d6 damage | +4 damage |
-| 24 | Heavy_Repeating_Blaster | 1d10 damage | 2d8 damage | +6 damage |
-| 36 | Jedi_Knight_Robe | a_KghtRobe model | a_MstrRobe model | Model change |
-| 37 | Jedi_Master_Robe | a_MstrRobe model | a_MstrRobe model | No change |
-| 64 | Plot_Useable_Items | 100 range | 350 range | +250 range |
-| 65 | Aesthetic_Item | 100 range | 350 range | +250 range |
-| 77 | Blaster_Rifle | 1d8 damage | 1d12 damage | +4 damage |
-| 80 | Gammorean_Battleaxe | 0x00010 slots | 0x00030 slots | Equipment slot change |
+## Data Tables
 
-### Enhanced Weapon Balance
-
-KotOR II significantly improves weapon balance by:
-
-1. **Increased Damage**: Most weapons deal more damage in K2
-2. **Better Scaling**: Ranged weapons have more consistent damage progression
-3. **Improved Critical Hits**: Many weapons have better critical hit multipliers
-4. **Enhanced Ranged Weapons**: All blaster weapons received damage buffs
-
-### New Crafting System
-
-KotOR II introduces several new item types for the enhanced crafting system:
-
-- **Chemicals**: Used in item creation and upgrades
-- **Components**: Generic crafting materials
-- **Upgrade_Items**: Specialized upgrade components
-- **Enhanced Medical Equipment**: Squad recovery kits with better functionality
-
-### Armor Improvements
-
-New armor types in KotOR II include:
-
-- **Flight Suits**: Specialized armor for specific environments
-- **Restrictive Jedi Robes**: Variant Jedi clothing with different properties
-- **Zeison Sha Armor**: Faction-specific armor
-- **Miner Uniforms**: Work clothing with specific bonuses
-
-### Equipment Slot Changes
-
-Some items have different equipment slot requirements in K2:
-
-- **Gammorean Battleaxe**: Changed from two-handed (0x00010) to one-handed (0x00030)
-- **Wrist Launcher**: New equipment slot (0x00180) for forearm-mounted weapons
-
-## Usage in Game
-
-The baseitems.2da file is used to:
-
-1. **Item Creation**: When creating new items, the game references this table for base properties
-2. **Property Validation**: Ensures items have appropriate properties for their type
-3. **Visual Rendering**: Determines which models and icons to use
-4. **Combat Calculations**: Provides base damage, range, and other combat statistics
-5. **Equipment Rules**: Defines what can be equipped where and by whom
-6. **Store Pricing**: Determines base costs for items in stores
-7. **Property Generation**: Controls random property assignment for loot
-
-## Technical Notes
-
-- Each row in the table represents a unique base item type
-- Many columns use reference IDs that point to other game data (TLK strings, feat IDs, etc.)
-- Boolean values are stored as 0/1 in the 2DA format
-- Empty cells are represented as "****" in the 2DA format
+- [KotOR table](baseitems-k1.md) (92 rows)
+- [KotOR II table](baseitems-k2.md) (104 rows)

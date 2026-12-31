@@ -1,10 +1,6 @@
 # itmwizammo.2da - KotOR II
 
-This table shows the complete itmwizammo data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `itmwizammo.2da` in KotOR II. For what the table is used for, see [itmwizammo.2da](itmwizammo.md).
 
 ## Data Table
 
@@ -65,14 +61,3 @@ Game data definitions
 | 52 | 48 | 21 | 0 | **** | 5 | 24 | 8 |
 | 54 | 48 | 22 | 0 | **** | 3 | 4 | 8 |
 | 55 | 48 | 22 | 0 | **** | 3 | 5 | 8 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

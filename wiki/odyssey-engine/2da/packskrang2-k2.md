@@ -1,10 +1,6 @@
 # packskrang2.2da - KotOR II
 
-This table shows the complete packskrang2 data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `packskrang2.2da` in KotOR II. For what the table is used for, see [packskrang2.2da](packskrang2.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Game data definitions
 | 3 | 5 | Hide |
 | 4 | 6 | Listen |
 | 5 | 8 | MoveSilently |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

@@ -1,69 +1,49 @@
 # rumble.2da
 
-Rumble definitions
+Vibration patterns for a controller. Each row has up to several steps of strength and time for the left and right motors.
 
-## Overview
+Neither game appears to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `rumble.2da` file is a 2D array (2DA) that defines rumble definitions in KotOR. This file is essential for controller rumble effects.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 22 | 32 | [Full table](rumble-k1.md) |
+| KotOR II | 22 | 32 | [Full table](rumble-k2.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | Control Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Controller rumble effects |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 22
-- **Columns**: 33
-
-### KotOR II
-- **Rows**: 22
-- **Columns**: 33
-
-## Data Tables
-
-- [KotOR I Data](rumble-k1.md) - Complete rumble data for KotOR I (22 rows, 33 columns)
-- [KotOR II Data](rumble-k2.md) - Complete rumble data for KotOR II (22 rows, 33 columns)
-
-## Usage in Game
-
-The `rumble.2da` file is used by the game engine to:
-
-1. **Control Systems**: Controller rumble effects
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `rumble.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: rumble-k1.md, rumble-k2.md
-- **Game Files**: rumble.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `LightSaberOn` |
+| `looping` | `0` or `1` |
+| `lsamples` | Whole number, 0 to 7 |
+| `rsamples` | Whole number, 0 to 7 |
+| `lmagnitude1` | Number, 0 to 1 |
+| `ltime1` | Number, 0 to 5.5 |
+| `rmagnitude1` | Number, 0 to 1 |
+| `rtime1` | Number, 0 to 2.5 |
+| `lmagnitude2` | Number, 0 to 1 |
+| `ltime2` | Number, 0.25 to 7 |
+| `rmagnitude2` | Number, 0 to 1 |
+| `rtime2` | Number, 0.5 to 5 |
+| `lmagnitude3` | Number, 0 to 1 |
+| `ltime3` | Number, 1 to 7.5 |
+| `rmagnitude3` | Number, 0 to 1 |
+| `rtime3` | Number, 1 to 4 |
+| `lmagnitude4` | Number, 0 to 1 |
+| `ltime4` | Number, 1.5 to 10 |
+| `rmagnitude4` | Number, 0 to 1 |
+| `rtime4` | Number, 1.5 to 10 |
+| `lmagnitude5` | Number, 0.3 to 1 |
+| `ltime5` | Number, 1.8 to 11.5 |
+| `rmagnitude5` | Number, 0.2 to 0.7 |
+| `rtime5` | Number, 2.4 to 11.5 |
+| `lmagnitude6` | `0` or `1`, or empty |
+| `ltime6` | Number, 3.5 to 12 |
+| `rmagnitude6` | `0` or `1`, or empty |
+| `rtime6` | Number, 3.8 to 12 |
+| `lmagnitude7` | Number, 0 to 0.3 |
+| `ltime7` | Number, 4 to 4.5 |
+| `rmagnitude7` | Number, 0 to 0.3 |
+| `rtime7` | Number, 4 to 5.25 |

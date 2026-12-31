@@ -1,10 +1,6 @@
 # packages.2da - KotOR II
 
-This table shows the complete packages data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `packages.2da` in KotOR II. For what the table is used for, see [packages.2da](packages.md).
 
 ## Data Table
 
@@ -18,14 +14,3 @@ Game data definitions
 | 5 | JediSentinel | **** | **** | 5 | **** | **** | **** | **** | **** | **** | **** | PackFtJedis1 | PackSkJedis1 | **** | 0 |
 | 6 | CombatDroid | **** | **** | 6 | **** | **** | **** | **** | **** | **** | **** | PackFtCmDrd1 | PackSkCmDrd1 | **** | 0 |
 | 7 | ExpertDroid | **** | **** | 7 | **** | **** | **** | **** | **** | **** | **** | PackFtExDrd1 | PackSkExDrd1 | **** | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

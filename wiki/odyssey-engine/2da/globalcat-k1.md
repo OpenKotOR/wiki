@@ -1,10 +1,6 @@
 # globalcat.2da - KotOR I
 
-This table shows the complete globalcat data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Global category definitions
+This is the full contents of `globalcat.2da` in KotOR. For what the table is used for, see [globalcat.2da](globalcat.md).
 
 ## Data Table
 
@@ -1195,14 +1191,3 @@ Global category definitions
 | 1182 | YAV_TEMP1 | Boolean |
 | 1183 | YAV_SUVAMH | Boolean |
 | 1184 | YAV_SUVAMZ | Boolean |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for global category definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Global category definitions
-

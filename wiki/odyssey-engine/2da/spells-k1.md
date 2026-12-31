@@ -1,10 +1,6 @@
 # spells.2da - KotOR I
 
-This table shows the complete spells data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Spell and Force power definitions
+This is the full contents of `spells.2da` in KotOR. For what the table is used for, see [spells.2da](spells.md).
 
 ## Data Table
 
@@ -142,14 +138,3 @@ Spell and Force power definitions
 | 129 | ITEM_ABILITY_RECOVERY_STIM | 38683 | **** | 0 | - | 4 | **** | **** | 0 | 0 | 0 | 3 | 9 | 0x1408 | T | **** | k_sup_healing | 170 | hand | **** | **** | **** | **** | **** | **** | self | 1330 | **** | **** | **** | **** | 0 | **** | 0 | **** | **** | **** | **** | **** | **** | 0 | **** | **** | **** | **** | **** | **** | 0x00 | 0x0000 | 0x0000 | **** | **** | 0 |
 | 130 | MONSTER_ABILITY_FIRE_BREATH | 42426 | **** | 0 | - | 2 | **** | **** | 0 | 0 | 0 | 1 | 6 | 0x1304 | S | **** | k_sp1_generic | 170 | hand | **** | **** | **** | **** | **** | **** | up | 1330 | **** | **** | **** | **** | 0 | **** | 0 | **** | **** | **** | **** | **** | **** | 0 | **** | **** | **** | **** | **** | **** | 0x00 | 0x0000 | 0x0000 | **** | **** | 1 |
 | 131 | MONSTER_ABILITY_SONIC_HOWL | 42429 | **** | 0 | - | 2 | **** | **** | 0 | 0 | 0 | 1 | 6 | 0x1304 | S | **** | k_sp1_generic | 170 | hand | **** | **** | **** | **** | **** | **** | up | 1330 | **** | **** | **** | **** | 0 | **** | 0 | **** | **** | **** | **** | **** | **** | 0 | **** | **** | **** | **** | **** | **** | 0x00 | 0x0000 | 0x0000 | **** | **** | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for spell and force power definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Spell and Force power definitions
-

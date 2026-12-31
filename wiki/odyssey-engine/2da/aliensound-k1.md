@@ -1,10 +1,6 @@
 # aliensound.2da - KotOR I
 
-This table shows the complete aliensound data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Alien sound definitions
+This is the full contents of `aliensound.2da` in KotOR. For what the table is used for, see [aliensound.2da](aliensound.md).
 
 ## Data Table
 
@@ -309,14 +305,3 @@ Alien sound definitions
 | 296 | n_genbith_coms1 | Bith_Generic_Comment_-_Short_1 |
 | 297 | n_genbith_comm1 | Bith_Generic_Comment_-_Medium_1 |
 | 298 | n_genbith_coml1 | Bith_Generic_Comment_-_Long_1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for alien sound definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Alien sound definitions
-

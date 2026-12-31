@@ -1,10 +1,6 @@
 # skillvsitemcost.2da - KotOR II
 
-This table shows the complete skillvsitemcost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Skill vs item cost
+This is the full contents of `skillvsitemcost.2da` in KotOR II. For what the table is used for, see [skillvsitemcost.2da](skillvsitemcost.md).
 
 ## Data Table
 
@@ -60,14 +56,3 @@ Skill vs item cost
 | 47 | 2200000 | **** | **** | **** |
 | 48 | 2300000 | **** | **** | **** |
 | 49 | 2400000 | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for skill vs item cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Skill vs item cost
-

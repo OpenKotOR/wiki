@@ -1,10 +1,6 @@
-# iprp_color.2da - KotOR II
+# iprp\_color.2da - KotOR II
 
-This table shows the complete iprp_color data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property color
+This is the full contents of `iprp_color.2da` in KotOR II. For what the table is used for, see [iprp\_color.2da](iprp_color.md).
 
 ## Data Table
 
@@ -17,14 +13,3 @@ Item property color
 | 4 | **** | Green |
 | 5 | **** | Orange |
 | 6 | **** | White |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property color.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property color
-

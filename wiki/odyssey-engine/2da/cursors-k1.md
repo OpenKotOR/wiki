@@ -1,10 +1,6 @@
 # cursors.2da - KotOR I
 
-This table shows the complete cursors data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Cursor definitions
+This is the full contents of `cursors.2da` in KotOR. For what the table is used for, see [cursors.2da](cursors.md).
 
 ## Data Table
 
@@ -21,14 +17,3 @@ Cursor definitions
 | 8 | Magic | gui_mp_magicu | 29 |
 | 9 | NoUse | gui_mp_nouseu | 27 |
 | 10 | Trap | gui_mp_disarmu | 33 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for cursor definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Cursor definitions
-

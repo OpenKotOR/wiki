@@ -1,10 +1,6 @@
-# tic01_edge.2da - KotOR II
+# tic01\_edge.2da - KotOR II
 
-This table shows the complete tic01_edge data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `tic01_edge.2da` in KotOR II. For what the table is used for, see [tic01\_edge.2da](tic01_edge.md).
 
 ## Data Table
 
@@ -29,14 +25,3 @@ Game data definitions
 | 16 | Wall | **** | **** | 0 | TIC01_O20_01 |
 | 17 | Wall | **** | Wall | 0 | TIC01_O20_01 |
 | 18 | Wall | Doorways | Wall | 0 | TIC01_Z12_01 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

@@ -1,69 +1,39 @@
 # repute.2da
 
-Reputation definitions
+The standing between the standard factions. 0 is hostile and 100 is friendly. Each cell is how the faction in the column feels about the faction in the row. See [FAC](../../file-types/fac.md) for how the games use these values.
 
-## Overview
+## Contents
 
-The `repute.2da` file is a 2D array (2DA) that defines reputation definitions in KotOR. This file is essential for character reputation system.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 21 | 21 | [Full table](repute-k1.md) |
+| KotOR II | 24 | 24 | [Full table](repute-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Social Systems |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Character reputation system |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 21
-- **Columns**: 22
-
-### KotOR II
-- **Rows**: 24
-- **Columns**: 25
-
-## Data Tables
-
-- [KotOR I Data](repute-k1.md) - Complete repute data for KotOR I (21 rows, 22 columns)
-- [KotOR II Data](repute-k2.md) - Complete repute data for KotOR II (24 rows, 25 columns)
-
-## Usage in Game
-
-The `repute.2da` file is used by the game engine to:
-
-1. **Social Systems**: Character reputation system
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `repute.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: repute-k1.md, repute-k2.md
-- **Game Files**: repute.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Game | Values |
+|--------|------|--------|
+| `label` | Both | Text, such as `Player` |
+| `hostile_1` | Both | Whole number, 0 to 100 |
+| `friendly_1` | Both | Whole number, 0 to 100 |
+| `hostile_2` | Both | Whole number, 0 to 100 |
+| `friendly_2` | Both | Whole number, 0 to 100 |
+| `neutral` | Both | Whole number, 0 to 100 |
+| `insane` | Both | Whole number, 0 to 100 |
+| `ptat_tuskan` | Both | Whole number, 0 to 100 |
+| `gbl_xor` | Both | Whole number, 0 to 100 |
+| `surrender_1` | Both | Always `50` |
+| `surrender_2` | Both | Always `50` |
+| `predator` | Both | Whole number, 0 to 100 |
+| `prey` | Both | Whole number, 0 to 50 |
+| `trap` | Both | Whole number, 0 to 50 |
+| `endar_spire` | Both | Whole number, 0 to 100 |
+| `rancor` | Both | Whole number, 0 to 50 |
+| `gizka_1` | Both | Whole number, 0 to 100 |
+| `gizka_2` | Both | Whole number, 0 to 100 |
+| `czerka` | Both | Whole number, 0 to 100 |
+| `zone_controller` | Both | Whole number, 0 to 100 |
+| `sacrifice` | Both | Whole number, 0 to 100 |
+| `self_loathing` | KotOR II | Whole number, 0 to 100 |
+| `one_on_one` | KotOR II | Whole number, 0 to 50 |
+| `partypuppet` | KotOR II | Whole number, 0 to 100 |

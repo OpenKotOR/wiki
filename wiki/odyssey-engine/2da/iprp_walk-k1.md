@@ -1,10 +1,6 @@
-# iprp_walk.2da - KotOR I
+# iprp\_walk.2da - KotOR I
 
-This table shows the complete iprp_walk data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property walk
+This is the full contents of `iprp_walk.2da` in KotOR. For what the table is used for, see [iprp\_walk.2da](iprp_walk.md).
 
 ## Data Table
 
@@ -12,14 +8,3 @@ Item property walk
 |---|---|---|
 | 0 | 1008 | Default |
 | 1 | 1009 | ZombieWalk |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property walk.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property walk
-

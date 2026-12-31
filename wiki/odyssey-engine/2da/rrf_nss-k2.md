@@ -1,10 +1,6 @@
-# rrf_nss.2da - KotOR II
+# rrf\_nss.2da - KotOR II
 
-This table shows the complete rrf_nss data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-RRF NSS definitions
+This is the full contents of `rrf_nss.2da` in KotOR II. For what the table is used for, see [rrf\_nss.2da](rrf_nss.md).
 
 ## Data Table
 
@@ -25,14 +21,3 @@ RRF NSS definitions
 | 12 | Traps | nw_t1_ | **** |
 | 13 | GeneralFeedbackDialog | nw_all_ | **** |
 | 14 | General | nw_g0_ | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for rrf nss definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: RRF NSS definitions
-

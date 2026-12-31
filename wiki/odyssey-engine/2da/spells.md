@@ -1,175 +1,112 @@
-# Spells/Force Powers (spells.2da)
+# Force Powers (spells.2da)
 
-The `spells.2da` file defines all available Force powers and spells in KotOR, including their properties, requirements, and class availability. This file is essential for the Force system and spellcasting mechanics.
+Each row of `spells.2da` is a Force power, a special ability or an effect of a usable item such as a medpac or a grenade. The row number is the ID used in templates, saved games and scripts.
 
-## File Structure
+## Columns
 
-The spells.2da file is a 2D array where:
-- **Rows**: Represent individual Force powers/spells
-- **Columns**: Define spell properties and class availability
-- **Values**: Spell-specific data for gameplay mechanics
+### Power
 
-## Column Definitions
+| Column | Description |
+|--------|-------------|
+| `label` | Internal name |
+| `name`, `spelldesc` | Row in the [talk table](../../file-types/tlk.md) for each text |
+| `iconresref` | Icon image |
+| `pips` | Rank of the power, from 1 to 3. Not read by either game. |
+| `usertype` | Kind of row. See [User Types](#user-types). |
+| `goodevil` | `G` for the light side, `E` for the dark side, `-` for neither |
+| `forcepoints` | Base cost in Force points |
+| `impactscript` | Script that applies the effect |
+| `category` | Talent category, used by the script functions that pick a talent |
+| `maxcr` | Strength of the power. The script functions that pick the best talent choose the highest value. |
 
-### Basic Information
-| Column | Type | Description |
-|--------|------|-------------|
-| `label` | String | Internal spell identifier |
-| `name` | TLK ID | Display name (references TLK file) |
-| `spelldesc` | TLK ID | Spell description text |
-| `iconresref` | String | Icon resource reference |
+### Learning
 
-### Spell Properties
-| Column | Type | Description |
-|--------|------|-------------|
-| `forcepoints` | Integer | Force points required to cast |
-| `goodevil` | String | Alignment requirement (G=Good, E=Evil, -=Neutral) |
-| `usertype` | Integer | User type restriction |
-| `prerequisites` | Integer | Prerequisite spell ID |
-| `masterspell` | Integer | Master spell ID |
-| `inate` | Boolean | Innate ability |
-| `maxcr` | Integer | Maximum challenge rating |
-| `category` | Integer | Spell category (hex) |
-| `range` | String | Spell range (S=Self, M=Medium, L=Long, W=Weapon) |
+| Column | Description |
+|--------|-------------|
+| `guardian`, `consular`, `sentinel` | Lowest character level at which the class can learn the power. `-1` means never. |
+| `weapmstr`, `jedimaster`, `watchman`, `marauder`, `sithlord`, `assassin` | The same for the prestige classes. KotOR II only. |
+| `inate` | The same for the other classes |
+| `prerequisites` | Powers that are needed first. Rows are joined with `_`, as in `18_24`. |
+| `masterspell` | Empty in both games |
+| `light_recom`, `dark_recom` | Order in which the power is recommended to light side and dark side characters. `1` comes first. |
 
-### Visual Effects
-| Column | Type | Description |
-|--------|------|-------------|
-| `conjtime` | Integer | Conjuration time (ms) |
-| `conjanim` | String | Conjuration animation |
-| `conjheadvisual` | String | Conjuration head visual effect |
-| `conjhandvisual` | String | Conjuration hand visual effect |
-| `conjgrndvisual` | String | Conjuration ground visual effect |
-| `conjsoundvfx` | String | Conjuration sound effect |
-| `conjsoundmale` | String | Male conjuration sound |
-| `conjsoundfemale` | String | Female conjuration sound |
-| `castanim` | String | Casting animation |
-| `casttime` | Integer | Casting time (ms) |
-| `castheadvisual` | String | Casting head visual effect |
-| `casthandvisual` | String | Casting hand visual effect |
-| `castgrndvisual` | String | Casting ground visual effect |
-| `castsound` | String | Casting sound effect |
+### Targets and Equipment
 
-### Projectile Effects
-| Column | Type | Description |
-|--------|------|-------------|
-| `catchtime` | Integer | Catch time (ms) |
-| `catchanim` | String | Catch animation |
-| `proj` | Boolean | Has projectile |
-| `projmodel` | String | Projectile model |
-| `projtype` | String | Projectile type |
-| `projspwnpoint` | String | Projectile spawn point |
-| `projsound` | String | Projectile sound |
-| `projorientation` | String | Projectile orientation |
+| Column | Description |
+|--------|-------------|
+| `range` | How far away the target can be. See [Ranges](#ranges). |
+| `exclusion` | Targets the power is not offered for. Add the values: `1` for creatures that are not droids, `2` for droids, `4` for objects. The script functions that pick a talent skip every row where this isn't `0`. |
+| `forbiditemmask` | Equipment that blocks the power. See [Item Masks](#item-masks). |
+| `requireitemmask` | Equipment that the power needs. See [Item Masks](#item-masks). |
+| `itemtargeting` | Whether an item can be used on a target |
+| `hostilesetting` | `1` if the power counts as a hostile act |
+| `immunitytype`, `itemimmunity` | Meant for immunities. Filled in for only a few rows. Not read by either game. |
+| `formmask` | Groups powers and forms. KotOR II only. |
 
-### Spell Mechanics
-| Column | Type | Description |
-|--------|------|-------------|
-| `immunitytype` | Integer | Immunity type |
-| `itemimmunity` | Integer | Item immunity |
-| `forcehostile` | Boolean | Hostile Force power |
-| `forcefriendly` | Boolean | Friendly Force power |
-| `forcepassive` | Boolean | Passive Force power |
-| `forcepriority` | Integer | Force priority |
-| `dark_recom` | Integer | Dark side recommendation |
-| `light_recom` | Integer | Light side recommendation |
-| `exclusion` | Integer | Exclusion group |
-| `requireitemmask` | Integer | Required item mask |
-| `forbiditemmask` | Integer | Forbidden item mask |
-| `pips` | Integer | UI display pips |
-| `itemtargeting` | Boolean | Item targeting |
-| `hostilesetting` | Boolean | Hostile setting |
+### Action Menu
 
-### Class Availability (K1)
-| Column | Type | Description |
-|--------|------|-------------|
-| `guardian` | Integer | Jedi Guardian availability |
-| `consular` | Integer | Jedi Consular availability |
-| `sentinel` | Integer | Jedi Sentinel availability |
+| Column | Description |
+|--------|-------------|
+| `forcehostile`, `forcefriendly`, `forcepassive` | Group number of the power in that menu. Empty if the power isn't in the menu. Powers with the same number share one entry, and only the best one is shown. |
+| `forcepriority` | Decides which power of the group is shown. The highest value wins. |
 
-### Class Availability (K2 Additional)
-| Column | Type | Description |
-|--------|------|-------------|
-| `weapmstr` | Integer | Jedi Weapon Master availability |
-| `jedimaster` | Integer | Jedi Master availability |
-| `watchman` | Integer | Jedi Watchman availability |
-| `marauder` | Integer | Sith Marauder availability |
-| `sithlord` | Integer | Sith Lord availability |
-| `assassin` | Integer | Sith Assassin availability |
+### Animation and Effects
 
-### Form Restrictions (K2)
-| Column | Type | Description |
-|--------|------|-------------|
-| `formmask` | Integer | Form restriction mask |
+| Column | Description |
+|--------|-------------|
+| `conjtime`, `casttime`, `catchtime` | Length of the three phases, in milliseconds |
+| `castanim`, `catchanim` | Animation for the second and third phase |
+| `conjanim` | Meant for the animation of the first phase. Not read by either game. |
+| `casthandvisual` | Effect model on the hand in the second phase |
+| `castsound` | Sound of the second phase |
+| `conjheadvisual`, `conjhandvisual`, `conjgrndvisual`, `conjsoundvfx`, `conjsoundmale`, `conjsoundfemale`, `castheadvisual`, `castgrndvisual` | Empty in both games |
 
-## Force Power Categories
+### Projectile
 
-### Alter Powers (0x1101)
-- **Force Jump**: Enhanced jumping ability
-- **Force Speed**: Enhanced movement speed
-- **Force Valor**: Ability score enhancement
-- **Force Armor**: Protective Force barrier
-- **Force Shield**: Defensive Force barrier
+| Column | Description |
+|--------|-------------|
+| `proj` | `1` if the power fires or throws something |
+| `projmodel` | Model of the projectile |
+| `projsound` | Empty in both games |
+| `projtype` | Flight path: `homing`, `grenade` or `linked` |
+| `projspwnpoint` | Where it starts: `hand` or `throw` |
+| `projorientation` | What it points at: `target` or `path` |
 
-### Control Powers (0x1808)
-- **Force Push**: Force push ability
-- **Force Pull**: Force pull ability
-- **Force Wave**: Area Force push
-- **Force Whirlwind**: Area Force pull
-- **Force Stun**: Stunning Force power
+### User Types
 
-### Sense Powers (0x1011)
-- **Force Sight**: Enhanced perception
-- **Force Sense**: Force detection ability
-- **Force Precognition**: Future sight ability
-- **Force Telepathy**: Mind reading ability
-- **Force Camouflage**: Stealth Force power
+| Value | Rows |
+|-------|------|
+| `1` | Force powers. Only these are offered when a character gains a level. |
+| `2` | Special abilities |
+| `4` | Items |
+| `6` | Lightsaber and Force forms (KotOR II only) |
+| `-2` | Unused |
 
-### Dark Side Powers
-- **Force Lightning**: Dark side lightning attack
-- **Force Choke**: Dark side choke attack
-- **Force Storm**: Area Force lightning
-- **Force Drain**: Life-draining Force power
-- **Force Plague**: Disease-causing Force power
+### Ranges
 
-### Light Side Powers
-- **Force Heal**: Healing Force power
-- **Force Cure**: Disease curing Force power
-- **Force Valor**: Ability score enhancement
-- **Force Aura**: Aura of Force power
-- **Force Resistance**: Force power resistance
+The distances come from [ranges.2da](ranges.md).
 
-## Usage in Game
+| Value | Range | Distance |
+|-------|-------|----------|
+| `P` | Personal | Treated like `T` |
+| `T` | Touch | 2.25 m |
+| `S` | Short | 10 m |
+| `M` | Medium | 15 m |
+| `L` | Long | 28 m |
+| `W` | Weapon | 10 m |
 
-The spells.2da file is used to:
+### Item Masks
 
-1. **Force System**: Defines all Force powers available to characters
-2. **Class Progression**: Determines which powers each class can learn
-3. **Combat System**: Controls Force power usage in combat
-4. **Visual Effects**: Defines spell animations and effects
-5. **Alignment System**: Restricts powers based on character alignment
-6. **Spell Progression**: Controls when powers become available
+`forbiditemmask` and `requireitemmask` use the same values, added together.
+
+| Value | Equipment |
+|-------|-----------|
+| `0x01` to `0x20` | Armor classes 4 to 9 |
+| `0x40` | Any lightsaber |
+
+Force powers that can't be used in armor have `0x3f`, which is every armor class. Jedi robes and clothing don't count as armor. Throw Lightsaber requires `0x40`.
 
 ## Data Tables
 
-- [KotOR I Spells Data](spells-k1.md) - Key Force powers for K1 with 3 Jedi classes
-- [KotOR II Spells Data](spells-k2.md) - Key Force powers for K2 with 9 Force-using classes including new Sith and prestige classes
-
-## Technical Notes
-
-- Each row represents a unique Force power/spell
-- TLK IDs reference the talk table for localized text
-- Boolean values are stored as 0/1 in the 2DA format
-- Empty cells are represented as "****" in the 2DA format
-- Spell constants are used in scripting and game logic
-- Class availability determines which classes can use each power
-- Alignment requirements restrict power usage based on character alignment
-
-## Integration with Other Systems
-
-- **Force System**: Core component of the Force power system
-- **Combat System**: Many powers affect combat mechanics
-- **Character Progression**: Controls Force power learning
-- **Visual System**: Defines spell effects and animations
-- **Audio System**: Controls spell sounds and effects
-- **Alignment System**: Restricts powers based on character alignment
+- [KotOR table](spells-k1.md) (132 rows)
+- [KotOR II table](spells-k2.md) (282 rows)

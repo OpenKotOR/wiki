@@ -1,10 +1,6 @@
-# iprp_spelllvcost.2da - KotOR I
+# iprp\_spelllvcost.2da - KotOR I
 
-This table shows the complete iprp_spelllvcost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property spell level cost
+This is the full contents of `iprp_spelllvcost.2da` in KotOR. For what the table is used for, see [iprp\_spelllvcost.2da](iprp_spelllvcost.md).
 
 ## Data Table
 
@@ -20,14 +16,3 @@ Item property spell level cost
 | 7 | **** | Level7 | 4 |
 | 8 | **** | Level8 | 4.5 |
 | 9 | **** | Level9 | 5.5 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property spell level cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property spell level cost
-

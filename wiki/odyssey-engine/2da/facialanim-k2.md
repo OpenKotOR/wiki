@@ -1,10 +1,6 @@
 # facialanim.2da - KotOR II
 
-This table shows the complete facialanim data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `facialanim.2da` in KotOR II. For what the table is used for, see [facialanim.2da](facialanim.md).
 
 ## Data Table
 
@@ -27,14 +23,3 @@ Game data definitions
 | 14 | Concerned |
 | 15 | Angry |
 | 16 | Crazy |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

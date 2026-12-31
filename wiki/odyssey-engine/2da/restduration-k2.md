@@ -1,10 +1,6 @@
 # restduration.2da - KotOR II
 
-This table shows the complete restduration data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `restduration.2da` in KotOR II. For what the table is used for, see [restduration.2da](restduration.md).
 
 ## Data Table
 
@@ -74,14 +70,3 @@ Game data definitions
 | 58 | Level58 | 40500 |
 | 59 | Level59 | 41000 |
 | 60 | Level60 | 41500 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

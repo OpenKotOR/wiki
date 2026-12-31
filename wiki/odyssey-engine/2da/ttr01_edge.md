@@ -1,64 +1,21 @@
-# ttr01_edge.2da
+# ttr01\_edge.2da
 
-Game data definitions
+Models placed around the edge of an area that uses the `ttr01` tileset.
 
-## Overview
+KotOR II does not appear to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `ttr01_edge.2da` file is a 2D array (2DA) that defines game data definitions in KotOR. This file is essential for game data and configuration.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR II | 24 | 5 | [Full table](ttr01_edge-k2.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | General |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Game data and configuration |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in KotOR II only.
-
-## Data Statistics
-
-### KotOR II
-- **Rows**: 24
-- **Columns**: 6
-
-## Data Tables
-
-- [KotOR II Data](ttr01_edge-k2.md) - Complete ttr01_edge data for KotOR II (24 rows, 6 columns)
-
-## Usage in Game
-
-The `ttr01_edge.2da` file is used by the game engine to:
-
-1. **General**: Game data and configuration
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `ttr01_edge.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: ttr01_edge-k1.md, ttr01_edge-k2.md
-- **Game Files**: ttr01_edge.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `corner1` | Text, such as `Trees` |
+| `edge` | Text, such as `Road` |
+| `corner2` | Text, such as `Water` |
+| `height` | `0` or `1` |
+| `model` | Text, such as `TTR01_Z10_01` |

@@ -1,69 +1,42 @@
 # itemprops.2da
 
-Item properties
+Which item properties are allowed on each kind of item. A 1 means the property is allowed.
 
-## Overview
+## Contents
 
-The `itemprops.2da` file is a 2D array (2DA) that defines item properties in KotOR. This file is essential for item property values and effects.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 60 | 27 | [Full table](itemprops-k1.md) |
+| KotOR II | 70 | 27 | [Full table](itemprops-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Item Systems |
-| **Importance** | High |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Item property values and effects |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 60
-- **Columns**: 28
-
-### KotOR II
-- **Rows**: 70
-- **Columns**: 28
-
-## Data Tables
-
-- [KotOR I Data](itemprops-k1.md) - Complete itemprops data for KotOR I (60 rows, 28 columns)
-- [KotOR II Data](itemprops-k2.md) - Complete itemprops data for KotOR II (70 rows, 28 columns)
-
-## Usage in Game
-
-The `itemprops.2da` file is used by the game engine to:
-
-1. **Item Systems**: Item property values and effects
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `itemprops.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: itemprops-k1.md, itemprops-k2.md
-- **Game Files**: itemprops.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `0_melee` | `1` or empty |
+| `1_ranged` | `1` or empty |
+| `2_thrown` | `1` or empty |
+| `3_staves` | `1` or empty |
+| `4_rods` | `1` or empty |
+| `5_ammo` | `1` or empty |
+| `6_arm_shld` | `1` or empty |
+| `7_helm` | `1` or empty |
+| `8_potions` | `1` or empty |
+| `9_scrolls` | `1` or empty |
+| `10_wands` | `1` or empty |
+| `11_securityspike` | `1` or empty |
+| `12_trapkits` | `1` or empty |
+| `13_hide` | `1` or empty |
+| `14_claw` | `1` or empty |
+| `15_misc_uneq` | `1` or empty |
+| `16_misc` | `1` or empty |
+| `17_no_props` | `1` or empty |
+| `18_containers` | `1` or empty |
+| `19_healerkit` | `1` or empty |
+| `20_torch` | `1` or empty |
+| `21_glove` | `1` or empty |
+| `22_computerspike` | `1` or empty |
+| `23_implants` | `1` or empty |
+| `24_droidrepair` | `1` or empty |
+| `stringref` | String reference |
+| `label` | Text, such as `Ability_Bonus` |

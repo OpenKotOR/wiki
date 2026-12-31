@@ -1,10 +1,6 @@
 # combatanimations.2da - KotOR I
 
-This table shows the complete combatanimations data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Combat animation definitions
+This is the full contents of `combatanimations.2da` in KotOR. For what the table is used for, see [combatanimations.2da](combatanimations.md).
 
 ## Data Table
 
@@ -68,14 +64,3 @@ Combat animation definitions
 | 386 | 1 | 867 | **** | **** | 278 | 278 | 278 | 281 | 281 | 281 | 118 | 118 | 121 | 159 | 159 | 162 | 200 | 200 | 203 | 227 | 227 | 230 | 235 | 235 | 235 | 243 | 243 | 243 | 252 | 252 | 252 |
 | 387 | 1 | 867 | **** | **** | 278 | 278 | 278 | 281 | 281 | 281 | 118 | 118 | 121 | 159 | 159 | 162 | 200 | 200 | 203 | 221 | 221 | 221 | 235 | 235 | 235 | 243 | 243 | 243 | 252 | 252 | 252 |
 | 388 | 1 | 867 | **** | **** | 278 | 278 | 278 | 281 | 281 | 281 | 118 | 118 | 121 | 159 | 159 | 162 | 200 | 200 | 203 | 227 | 227 | 230 | 235 | 235 | 235 | 243 | 243 | 243 | 252 | 252 | 252 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for combat animation definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Combat animation definitions
-

@@ -1,4 +1,6 @@
-# KotOR Game Filesystem Tree
+# KotOR II File List
+
+These are the files of one Windows installation. Other editions, such as the Steam version, have a few different files.
 
 **Generated:** 9/27/2025, 10:20:43 AM
 **Total Files:** 18,509
@@ -28,7 +30,7 @@
 ## Directory Tree
 
 ```
-📁 KotOR Game Directory
+📁 KotOR II Game Directory
 ├── 📁 data
 │   ├── 📄 2DA.bif
 │   ├── 📄 Dialogs.bif

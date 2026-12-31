@@ -1,10 +1,6 @@
 # prioritygroups.2da - KotOR I
 
-This table shows the complete prioritygroups data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Priority group definitions
+This is the full contents of `prioritygroups.2da` in KotOR. For what the table is used for, see [prioritygroups.2da](prioritygroups.md).
 
 ## Data Table
 
@@ -37,14 +33,3 @@ Priority group definitions
 | 24 | MiniGame_Enemy | 10 | 127 | 20 | 1 | 0 | 100 | 300 | 0 |
 | 25 | Room_Sounds | 5 | 60 | 10 | 1 | 1000 | 5 | 10 | 0 |
 | 26 | Bark_Bubbles | 23 | 127 | 2 | 0 | 0 | 10 | 20 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for priority group definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Priority group definitions
-

@@ -1,4 +1,6 @@
-# KotOR Game Filesystem Tree
+# KotOR File List
+
+These are the files of one Windows installation. Other editions, such as the Steam version, have a few different files.
 
 **Generated:** 9/27/2025, 10:12:36 AM
 **Total Files:** 15,371

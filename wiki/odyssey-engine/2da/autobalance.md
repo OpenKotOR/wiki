@@ -1,64 +1,22 @@
 # autobalance.2da
 
-Game data definitions
+Multipliers that scale creatures to the player's level. They change vitality, attack, defence, damage and saving throws. `levelmult` raises the creature's level and `crmod` changes the challenge rating used for experience.
 
-## Overview
+## Contents
 
-The `autobalance.2da` file is a 2D array (2DA) that defines game data definitions in KotOR. This file is essential for game data and configuration.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR II | 6 | 8 | [Full table](autobalance-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | General |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Game data and configuration |
-
-## Game Availability
-
-This 2DA file is available in KotOR II only.
-
-## Data Statistics
-
-### KotOR II
-- **Rows**: 6
-- **Columns**: 9
-
-## Data Tables
-
-- [KotOR II Data](autobalance-k2.md) - Complete autobalance data for KotOR II (6 rows, 9 columns)
-
-## Usage in Game
-
-The `autobalance.2da` file is used by the game engine to:
-
-1. **General**: Game data and configuration
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `autobalance.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: autobalance-k1.md, autobalance-k2.md
-- **Game Files**: autobalance.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `name` | Text, such as `No_Auto_Balance` |
+| `vpmult` | Number, 0 to 0.8 |
+| `tohitmult` | Number, 0 to 1.1 |
+| `armormult` | Number, 0 to 1 |
+| `damagemult` | Number, 0 to 0.175 |
+| `savemult` | Number, 0 to 1.05 |
+| `crmod` | Whole number, -3 to 4 |
+| `levelmult` | Number, 0 to 0.75 |

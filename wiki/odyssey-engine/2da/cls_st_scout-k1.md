@@ -1,10 +1,6 @@
-# cls_st_scout.2da - KotOR I
+# cls\_st\_scout.2da - KotOR I
 
-This table shows the complete cls_st_scout data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Scout saving throws
+This is the full contents of `cls_st_scout.2da` in KotOR. For what the table is used for, see [cls\_st\_scout.2da](cls_st_scout.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Scout saving throws
 | 17 | 18 | 11 | 11 | 11 |
 | 18 | 19 | 11 | 11 | 11 |
 | 19 | 20 | 12 | 12 | 12 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for scout saving throws.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Scout saving throws
-

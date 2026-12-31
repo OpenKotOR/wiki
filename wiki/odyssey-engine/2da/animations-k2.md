@@ -1,10 +1,6 @@
 # animations.2da - KotOR II
 
-This table shows the complete animations data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Animation definitions
+This is the full contents of `animations.2da` in KotOR II. For what the table is used for, see [animations.2da](animations.md).
 
 ## Data Table
 
@@ -581,14 +577,3 @@ Animation definitions
 | 568 | talkprone | Talking_Prone_On_Ground | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | 569 | talkpronedie | Talk_Die_Prone_On_Ground | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | 570 | disabled | HK47_Disabled | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for animation definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Animation definitions
-

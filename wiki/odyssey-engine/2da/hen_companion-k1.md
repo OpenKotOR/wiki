@@ -1,10 +1,6 @@
-# hen_companion.2da - KotOR I
+# hen\_companion.2da - KotOR I
 
-This table shows the complete hen_companion data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Companion definitions
+This is the full contents of `hen_companion.2da` in KotOR. For what the table is used for, see [hen\_companion.2da](hen_companion.md).
 
 ## Data Table
 
@@ -18,14 +14,3 @@ Companion definitions
 | 5 | Panther | NW_AC_PANT | **** | **** |
 | 6 | Spider | NW_AC_SPID | **** | **** |
 | 7 | Direwolf | NW_AC_DWLF | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for companion definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Companion definitions
-

@@ -1,10 +1,6 @@
 # loadscreenhints.2da - KotOR II
 
-This table shows the complete loadscreenhints data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Loading screen hints
+This is the full contents of `loadscreenhints.2da` in KotOR II. For what the table is used for, see [loadscreenhints.2da](loadscreenhints.md).
 
 ## Data Table
 
@@ -80,14 +76,3 @@ Loading screen hints
 | 67 | 38071 | 38071 |
 | 68 | 38072 | 38072 |
 | 69 | 38454 | 38454 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for loading screen hints.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Loading screen hints
-

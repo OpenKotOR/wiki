@@ -1,10 +1,6 @@
-# iprp_weightcost.2da - KotOR I
+# iprp\_weightcost.2da - KotOR I
 
-This table shows the complete iprp_weightcost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property weight cost
+This is the full contents of `iprp_weightcost.2da` in KotOR. For what the table is used for, see [iprp\_weightcost.2da](iprp_weightcost.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Item property weight cost
 | 3 | 1012 | 40% | 0.3 | 0.4 |
 | 4 | 1013 | 20% | 0.5 | 0.2 |
 | 5 | 807 | 10% | 1 | 0.1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property weight cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property weight cost
-

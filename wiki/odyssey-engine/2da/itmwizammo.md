@@ -1,64 +1,23 @@
 # itmwizammo.2da
 
-Game data definitions
+Item properties used to generate random ammunition, from weakest to strongest.
 
-## Overview
+KotOR II does not appear to use this table. Its name is not in the game program or in any table that the program loads.
 
-The `itmwizammo.2da` file is a 2D array (2DA) that defines game data definitions in KotOR. This file is essential for game data and configuration.
+## Contents
 
-## File Information
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR II | 55 | 7 | [Full table](itmwizammo-k2.md) |
 
-| Property | Value |
-|----------|-------|
-| **Category** | General |
-| **Importance** | Medium |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Game data and configuration |
+## Columns
 
-## Game Availability
-
-This 2DA file is available in KotOR II only.
-
-## Data Statistics
-
-### KotOR II
-- **Rows**: 55
-- **Columns**: 8
-
-## Data Tables
-
-- [KotOR II Data](itmwizammo-k2.md) - Complete itmwizammo data for KotOR II (55 rows, 8 columns)
-
-## Usage in Game
-
-The `itmwizammo.2da` file is used by the game engine to:
-
-1. **General**: Game data and configuration
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `itmwizammo.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: itmwizammo-k1.md, itmwizammo-k2.md
-- **Game Files**: itmwizammo.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `prop` | Whole number, 16 to 48 |
+| `subprop` | Whole number, 6 to 22 |
+| `costtable` | Whole number, 0 to 4 |
+| `costval` | Whole number, 1 to 10 |
+| `paramtable` | Whole number, 3 to 5 |
+| `param` | Whole number, 4 to 24 |
+| `value` | Whole number, 0 to 8 |

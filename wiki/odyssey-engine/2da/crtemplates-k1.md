@@ -1,10 +1,6 @@
 # crtemplates.2da - KotOR I
 
-This table shows the complete crtemplates data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Creature template definitions
+This is the full contents of `crtemplates.2da` in KotOR. For what the table is used for, see [crtemplates.2da](crtemplates.md).
 
 ## Data Table
 
@@ -20,14 +16,3 @@ Creature template definitions
 | 7 | Revenant | **** |
 | 8 | XVIMBEAST | **** |
 | 9 | Mummy | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for creature template definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Creature template definitions
-

@@ -1,173 +1,102 @@
 # Star Wars: Knights of the Old Republic II - The Sith Lords
 
-*Star Wars: Knights of the Old Republic II - The Sith Lords* (commonly abbreviated as KotOR II or TSL) is a role-playing video game developed by Obsidian Entertainment and published by LucasArts in 2004. As the sequel to the critically acclaimed *Knights of the Old Republic*, the game continues the story of the Old Republic era while exploring deeper themes of morality, the Force, and the nature of good and evil.
+*Star Wars: Knights of the Old Republic II - The Sith Lords* (KotOR II or TSL) is a role-playing game developed by Obsidian Entertainment and published by LucasArts. It came out for Xbox in 2004 and for Windows in 2005. The story takes place five years after the first game.
 
-## Game Overview
+## Technical Details
 
-### Gameplay
-KotOR II builds upon the foundation of its predecessor while introducing several improvements and new mechanics. Players can:
-- Create and customize their character with enhanced options
-- Choose from multiple character classes (Jedi Guardian, Jedi Consular, Jedi Sentinel)
-- Select prestige classes for advanced character development
-- Recruit and manage a diverse party of companions
-- Make morally complex choices that affect the story and character alignment
-- Engage in improved combat with new feats and Force powers
-- Explore detailed environments with enhanced interactivity
-- Experience deeper companion interactions and influence systems
-
-## Technical Specifications
-
-### Engine
-- Built on the Odyssey Engine (modified Aurora Engine)
-- Enhanced graphics with improved lighting and effects
-- Support for both Windows and Xbox platforms
-- Improved performance and stability over the original
+The game runs on an updated version of the Odyssey Engine from the first game. The file formats are the same, with small differences that are noted on each page.
 
 ### File Formats
-The game uses the same file formats as the original KotOR with some enhancements:
-- **GFF** - Generic File Format for structured data (enhanced)
-- **2DA** - Two-dimensional arrays for game tables
-- **TGA** - Texture files for graphics
-- **WAV** - Audio files for sound and music
-- **MDL/MDX** - 3D model files
-- **TXI** - Texture information files
-- **LIP** - Lip-sync animation files
+
+| Files | Contents |
+|-------|----------|
+| [KEY](../file-types/key.md), [BIF](../file-types/bif.md) | Main game archives and their index |
+| [ERF, MOD](../file-types/erf.md), [RIM](../file-types/rim.md) | Texture packs, modules and other archives |
+| [GFF](../file-types/gff.md) | Areas, creatures, items, dialogs and most other game data |
+| [2DA](../file-types/2da.md) | Tables of rules and settings |
+| [TLK](../file-types/tlk.md) | Text of the game |
+| [MDL, MDX](../file-types/mdl.md), [WOK](../file-types/wok.md) | Models, animations and walkable surfaces |
+| [TPC](../file-types/tpc.md), TGA, [TXI](../file-types/txi.md) | Textures and their settings |
+| [WAV, MP3](../file-types/audio-files.md), [LIP](../file-types/lip.md), [SSF](../file-types/ssf.md) | Sound, lip movement and sound sets |
+| [SAV](../file-types/sav.md) | Saved games |
 
 ### System Requirements
-**Minimum:**
-- Windows 98/ME/2000/XP
-- 1.0 GHz processor
-- 256 MB RAM
-- 4.0 GB hard drive space
-- 32 MB DirectX 8.1 compatible video card
 
-**Recommended:**
-- Windows XP
-- 1.5 GHz processor
-- 512 MB RAM
-- 4.5 GB hard drive space
-- 64 MB DirectX 9.0 compatible video card
+These are the minimum requirements from the guide that comes with the Windows version.
+
+| | Required |
+|--|----------|
+| Processor | 1 GHz Pentium III or Athlon |
+| Memory | 256 MB |
+| Graphics | 32 MB, hardware T&L |
+| Sound | DirectX 9.0b compatible |
+
+## Gameplay
+
+- **Classes**: The player starts as a Jedi Guardian, Jedi Consular or Jedi Sentinel.
+- **Prestige classes**: Later the player takes a second class. The light side has Jedi Weapon Master, Jedi Master and Jedi Watchman. The dark side has Sith Marauder, Sith Lord and Sith Assassin. See [classes.2da](../odyssey-engine/2da/classes.md).
+- **Combat**: Works as in the first game, and adds lightsaber and Force forms.
+- **Influence**: What the player says and does changes how much influence they have with each companion, which opens new conversations and training.
+- **Crafting**: Upgrades and items are made from components at a workbench, or from chemicals at a lab station.
 
 ## Characters
 
-### Main Characters
-- **The Exile** - The player character (name can be customized)
-- **Kreia** - Mysterious mentor figure with deep knowledge of the Force
-- **Atton Rand** - Smuggler with a hidden past
+### Companions
+
+- **Kreia** - Teacher of the player character
+- **Atton Rand** - Pilot with a hidden past
 - **Bao-Dur** - Zabrak technician and war veteran
-- **Visas Marr** - Miraluka Sith assassin seeking redemption
-- **Mira** - Bounty hunter with a conscience
-- **Handmaiden** - Echani warrior and bodyguard
-- **Disciple** - Young Republic officer and scholar
-- **G0-T0** - Droid with questionable motives
-- **HK-47** - Assassin droid returning from the first game
-- **T3-M4** - Astromech droid companion
-- **Mandalore** - Leader of the Mandalorian clans
+- **T3-M4** - Utility droid from the first game
+- **HK-47** - Assassin droid from the first game
+- **Mandalore** - Leader of the Mandalorians
+- **Visas Marr** - Miraluka sent by Darth Nihilus
+- **G0-T0** - Droid of a crime lord on Nar Shaddaa
+- **Handmaiden** - Echani warrior. Joins a male player character.
+- **Disciple** - Republic scholar. Joins a female player character.
+- **Mira** - Bounty hunter. Joins a light side or neutral player character.
+- **Hanharr** - Wookiee bounty hunter. Joins a dark side player character.
+
+The player character is a former Jedi known as the Exile.
 
 ### Antagonists
+
 - **Darth Nihilus** - Sith Lord who feeds on the Force
-- **Darth Sion** - Sith Lord sustained by pain and hatred
-- **Darth Traya** - Master of the Sith Triumvirate
-- **Darth Sion** - Sith Lord sustained by pain and hatred
-- **Atris** - Former Jedi Master turned to the dark side
+- **Darth Sion** - Sith Lord kept alive by pain and hatred
+- **Darth Traya** - Third of the Sith Lords
+- **Atris** - Jedi Master who hides on Telos
 
-## Worlds and Locations
+## Locations
 
-### Major Planets
-1. **Peragus** - Mining facility where the game begins
-2. **Telos** - Republic restoration project and space station
-3. **Dantooine** - Ruined Jedi Enclave
-4. **Nar Shaddaa** - Smuggler's Moon and criminal haven
-5. **Dxun** - Jungle moon with Mandalorian ruins
-6. **Onderon** - Civil war-torn planet
-7. **Korriban** - Ancient Sith world with new secrets
-8. **Malachor V** - Mysterious world of dark power
+### Planets
 
-### Space Stations
-- **Harbinger** - Republic ship where the game begins
-- **Ebon Hawk** - Player's personal ship (returning from first game)
-- **Ravager** - Sith flagship
-- **Telos Station** - Republic restoration facility
+1. **Telos** - Planet under restoration, with the Citadel Station in orbit
+2. **Nar Shaddaa** - Smuggler's Moon
+3. **Dantooine** - Ruined Jedi enclave
+4. **Onderon** - Planet close to civil war
+5. **Dxun** - Jungle moon of Onderon
+6. **Korriban** - Abandoned Sith academy
+7. **Malachor V** - Final location
 
-## Gameplay Features
+### Ships and Stations
 
-### Character Development
-- **Attributes**: Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma
-- **Skills**: Computer Use, Demolitions, Stealth, Awareness, Persuade, Repair, Security, Treat Injury
-- **Feats**: Enhanced combat abilities and Force powers
-- **Force Powers**: Expanded light and dark side abilities
-- **Prestige Classes**: Advanced character development options
+- **Ebon Hawk** - The player's ship, and the setting of the prologue
+- **Peragus** - Mining station where the main game begins
+- **Harbinger** - Republic ship that docks at Peragus
+- **Ravager** - Darth Nihilus's ship
 
-### Combat System
-- Enhanced real-time with pause functionality
-- Improved turn-based mechanics
-- Party-based combat with up to 3 active members
-- New weapon types and armor options
-- Advanced Force power combinations
+## Mods
 
-### Influence System
-- Deep companion relationship mechanics
-- Influence affects companion abilities and story outcomes
-- Complex dialogue trees with meaningful consequences
-- Companion-specific quests and storylines
-
-### Crafting System
-- Weapon and armor modification
-- Component-based crafting
-- Upgradable equipment
-- Customizable lightsaber construction
-
-## Legacy and Impact
-
-### Critical Reception
-- **Metacritic Score**: 85/100 (PC), 83/100 (Xbox)
-- **GameSpot**: 8.2/10
-- **IGN**: 8.5/10
-- **PC Gamer**: 85/100
-
-### Awards
-- Best RPG (2004) - Multiple publications
-- Best Story (2004) - Various gaming awards
-- Excellence in Writing - Multiple awards
-
-### Influence on Gaming
-- Demonstrated the potential of sequel development
-- Advanced companion relationship systems
-- Influenced subsequent Obsidian Entertainment titles
-- Set new standards for morally complex storytelling
-- Popularized the influence system in RPGs
-
-## Modding Community
-
-### Tools and Resources
-- **KotOR II Toolset** - Enhanced modding tools
-- **GFF Editor** - For editing game data files
-- **Model editors** - For 3D model modifications
-- **Texture editors** - For graphics modifications
-- **Script editors** - For dialogue and quest modifications
-- **TSLPatcher** - Advanced mod installation tool
-
-### Popular Mods
-- **Restored Content Mod (TSLRCM)** - Restores cut content and fixes bugs
-- **Character appearance mods** - New character models and textures
-- **Gameplay enhancement mods** - Improved mechanics and balance
-- **New quest mods** - Additional story content
-- **Graphics improvement mods** - Enhanced visuals and effects
-- **Companion mods** - New companions and expanded relationships
+- **The Sith Lords Restored Content Modification (TSLRCM)** - Restores cut content and fixes bugs
+- **TSLPatcher** - Installer used by many mods for both games. It changes files in place, so that several mods can edit the same file.
 
 ## Technical Documentation
 
-This wiki provides detailed technical documentation for:
-- [File Formats](../../file-types/index.md) - Complete specifications for all game file types
-- [Modding Resources](../../modding-resources/index.md) - Tools and tutorials for modders
-- [Development Tools](../../development-tools/index.md) - Libraries and utilities for developers
+- [File Types](../file-types/index.md)
+- [2DA Reference](../odyssey-engine/2da/index.md)
+- [Script Variables](../odyssey-engine/script-variables/index.md)
+- [List of installed files](./k2-filesystem.md)
 
 ## Related Games
 
-- **Star Wars: Knights of the Old Republic** (2003) - Prequel developed by BioWare
-- **Star Wars: The Old Republic** (2011) - MMORPG set in the same era
-- **Star Wars: Jedi Knight series** - Other Star Wars RPGs
-
----
-
-*This documentation is part of the OpenKotOR project, dedicated to preserving and documenting the technical aspects of the Knights of the Old Republic games.*
+- [Star Wars: Knights of the Old Republic](./star-wars-knights-of-the-old-republic-2003.md) (2003) - The first game, developed by BioWare
+- **Star Wars: The Old Republic** (2011) - Online role-playing game by BioWare, set about 300 years later

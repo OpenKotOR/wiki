@@ -1,10 +1,6 @@
 # poison.2da - KotOR I
 
-This table shows the complete poison data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Poison definitions
+This is the full contents of `poison.2da` in KotOR. For what the table is used for, see [poison.2da](poison.md).
 
 ## Data Table
 
@@ -16,14 +12,3 @@ Poison definitions
 | 3 | POISON_DAMAGE_MILD | 15 | 30 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1294 | **** |
 | 4 | POISON_DAMAGE_AVERAGE | 25 | 30 | 3 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1295 | **** |
 | 5 | POISON_DAMAGE_VIRULENT | 30 | 30 | 3 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1296 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for poison definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Poison definitions
-

@@ -1,10 +1,6 @@
 # xpbaseconst.2da - KotOR II
 
-This table shows the complete xpbaseconst data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-XP base constant
+This is the full contents of `xpbaseconst.2da` in KotOR II. For what the table is used for, see [xpbaseconst.2da](xpbaseconst.md).
 
 ## Data Table
 
@@ -27,14 +23,3 @@ XP base constant
 | 14 | 6 | 0.13 | 95 |
 | 15 | 7 | 0.08 | 90 |
 | 16 | 8 | 0.00 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for xp base constant.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: XP base constant
-

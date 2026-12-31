@@ -1,10 +1,6 @@
 # bindablekeys.2da - KotOR II
 
-This table shows the complete bindablekeys data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Bindable key definitions
+This is the full contents of `bindablekeys.2da` in KotOR II. For what the table is used for, see [bindablekeys.2da](bindablekeys.md).
 
 ## Data Table
 
@@ -113,14 +109,3 @@ Bindable key definitions
 | key100 | 0 | KEYBOARD_MULTIPLY | 1 |
 | key101 | 0 | KEYBOARD_NUMPADCOMMA | 1 |
 | key102 | 0 | KEYBOARD_DIVIDE | 1 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for bindable key definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Bindable key definitions
-

@@ -1,10 +1,6 @@
-# iprp_spellcost.2da - KotOR II
+# iprp\_spellcost.2da - KotOR II
 
-This table shows the complete iprp_spellcost data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property spell cost
+This is the full contents of `iprp_spellcost.2da` in KotOR II. For what the table is used for, see [iprp\_spellcost.2da](iprp_spellcost.md).
 
 ## Data Table
 
@@ -130,8 +126,8 @@ Item property spell cost
 | 118 | Planar_Binding | **** | 128 | 6 |
 | 119 | Poison | **** | 129 | 3 |
 | 120 | Polymorph_Self | **** | **** | **** |
-| 121 | Power_Word | _Kill | **** | 131 |
-| 122 | Power_Word | _Stun | **** | 132 |
+| 121 | Power_Word,_Kill | **** | 131 | 9 |
+| 122 | Power_Word,_Stun | **** | 132 | 7 |
 | 123 | Prayer | **** | **** | **** |
 | 124 | Premonition | **** | **** | **** |
 | 125 | Prismatic_Spray | **** | 135 | 7 |
@@ -198,14 +194,3 @@ Item property spell cost
 | 186 | Evards_Black_Tentacles | **** | 374 | 4 |
 | 187 | Legend_Lore | **** | 375 | 5 |
 | 188 | Find_Traps | **** | 376 | 2 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property spell cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property spell cost
-

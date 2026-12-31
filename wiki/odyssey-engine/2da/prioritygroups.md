@@ -1,69 +1,30 @@
 # prioritygroups.2da
 
-Priority group definitions
+Groups of sounds, with their volume, distances and how many can play at once. When too many sounds are playing, groups with a lower `priority` number are kept. For the rows that placed sounds use, see [UTS](../../file-types/uts.md#priority-groups).
 
-## Overview
+## Contents
 
-The `prioritygroups.2da` file is a 2D array (2DA) that defines priority group definitions in KotOR. This file is essential for ai priority and decision making groups.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 27 | 9 | [Full table](prioritygroups-k1.md) |
+| KotOR II | 27 | 12 | [Full table](prioritygroups-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | AI Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | AI priority and decision making groups |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 27
-- **Columns**: 10
-
-### KotOR II
-- **Rows**: 27
-- **Columns**: 13
-
-## Data Tables
-
-- [KotOR I Data](prioritygroups-k1.md) - Complete prioritygroups data for KotOR I (27 rows, 10 columns)
-- [KotOR II Data](prioritygroups-k2.md) - Complete prioritygroups data for KotOR II (27 rows, 13 columns)
-
-## Usage in Game
-
-The `prioritygroups.2da` file is used by the game engine to:
-
-1. **AI Systems**: AI priority and decision making groups
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `prioritygroups.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: prioritygroups-k1.md, prioritygroups-k2.md
-- **Game Files**: prioritygroups.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Game | Values |
+|--------|------|--------|
+| `label` | Both | Text, such as `Unmaskable_Sound` |
+| `priority` | Both | Whole number, 0 to 255 |
+| `volume_pc` | KotOR II | Whole number, 55 to 120 |
+| `volume_xbox` | KotOR II | Whole number, 55 to 120 |
+| `volume` | KotOR | Whole number, 60 to 127 |
+| `maxplaying` | Both | Whole number, 1 to 30 |
+| `interrupt` | Both | `0` or `1`, or empty |
+| `fadetime` | Both | Whole number, 0 to 1000 |
+| `maxvolumedist_pc` | KotOR II | Whole number, 3 to 100 |
+| `minvolumedist_pc` | KotOR II | Whole number, 10 to 300 |
+| `maxvolumedist_xbox` | KotOR II | Whole number, 3 to 100 |
+| `minvolumedist_xbox` | KotOR II | Whole number, 10 to 300 |
+| `maxvolumedist` | KotOR | Whole number, 3 to 100 |
+| `minvolumedist` | KotOR | Whole number, 8 to 300 |
+| `playbackvariance` | Both | Number, 0 to 0.3 |

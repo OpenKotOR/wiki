@@ -1,69 +1,46 @@
 # featgain.2da
 
-Feat gain progression
+Number of new feats each class gets at each level. Columns ending in `_reg` are regular feats and those ending in `_bon` are bonus feats.
 
-## Overview
+## Contents
 
-The `featgain.2da` file is a 2D array (2DA) that defines feat gain progression in KotOR. This file is essential for how characters gain feats over time.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 20 | 17 | [Full table](featgain-k1.md) |
+| KotOR II | 50 | 31 | [Full table](featgain-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Character Progression |
-| **Importance** | High |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | How characters gain feats over time |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 20
-- **Columns**: 18
-
-### KotOR II
-- **Rows**: 50
-- **Columns**: 32
-
-## Data Tables
-
-- [KotOR I Data](featgain-k1.md) - Complete featgain data for KotOR I (20 rows, 18 columns)
-- [KotOR II Data](featgain-k2.md) - Complete featgain data for KotOR II (50 rows, 32 columns)
-
-## Usage in Game
-
-The `featgain.2da` file is used by the game engine to:
-
-1. **Character Progression**: How characters gain feats over time
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `featgain.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: featgain-k1.md, featgain-k2.md
-- **Game Files**: featgain.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Game | Values |
+|--------|------|--------|
+| `label` | Both | Whole number, 1 to 50 |
+| `sol_reg` | Both | `0` or `1` |
+| `sol_bon` | Both | Always `0` |
+| `sct_reg` | Both | `0` or `1` |
+| `sct_bon` | Both | Always `0` |
+| `scd_reg` | Both | `0` or `1` |
+| `scd_bon` | Both | Always `0` |
+| `jcn_reg` | Both | `0` or `1` |
+| `jcn_bon` | Both | Always `0` |
+| `jsn_reg` | Both | `0` or `1` |
+| `jsn_bon` | Both | Always `0` |
+| `jgd_reg` | Both | `0` or `1` |
+| `jgd_bon` | Both | Always `0` |
+| `sas_reg` | KotOR II | `0` or `1` |
+| `sas_bon` | KotOR II | Always `0` |
+| `sld_reg` | KotOR II | `0` or `1` |
+| `sld_bon` | KotOR II | Always `0` |
+| `sma_reg` | KotOR II | `0` or `1` |
+| `sma_bon` | KotOR II | Always `0` |
+| `jwa_reg` | KotOR II | `0` or `1` |
+| `jwa_bon` | KotOR II | Always `0` |
+| `jma_reg` | KotOR II | `0` or `1` |
+| `jma_bon` | KotOR II | Always `0` |
+| `jwm_reg` | KotOR II | `0` or `1` |
+| `jwm_bon` | KotOR II | Always `0` |
+| `tec_reg` | KotOR II | `0` or `1` |
+| `tec_bon` | KotOR II | Always `0` |
+| `drx_reg` | Both | `0` or `1` |
+| `drx_bon` | Both | Always `0` |
+| `drc_reg` | Both | `0` or `1` |
+| `drc_bon` | Both | Always `0` |

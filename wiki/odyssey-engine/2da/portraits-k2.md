@@ -1,10 +1,6 @@
 # portraits.2da - KotOR II
 
-This table shows the complete portraits data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Portrait definitions
+This is the full contents of `portraits.2da` in KotOR II. For what the table is used for, see [portraits.2da](portraits.md).
 
 ## Data Table
 
@@ -73,14 +69,3 @@ Portrait definitions
 | 60 | po_PMHH02 | 0 | 579 | 6 | **** | 0 | **** | 578 | 579 | 1 | po_PMHH02d1 | po_PMHH02d1 | po_PMHH02d1 | po_PMHH02d2 |
 | 61 | po_b4d4 | 0 | 507 | 5 | **** | 0 | **** | **** | **** | 0 | **** | **** | **** | **** |
 | 62 | PO_PHandM | 1 | 669 | 6 | **** | 0 | **** | **** | **** | 0 | PO_PHandMd1 | PO_PHandMd1 | PO_PHandMd1 | PO_PHandMd2 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for portrait definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Portrait definitions
-

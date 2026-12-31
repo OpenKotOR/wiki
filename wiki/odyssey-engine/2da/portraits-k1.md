@@ -1,10 +1,6 @@
 # portraits.2da - KotOR I
 
-This table shows the complete portraits data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Portrait definitions
+This is the full contents of `portraits.2da` in KotOR. For what the table is used for, see [portraits.2da](portraits.md).
 
 ## Data Table
 
@@ -51,14 +47,3 @@ Portrait definitions
 | 38 | po_pjolee | 1 | 7 | 6 | **** | 0 | **** | **** | **** | 0 | **** | **** | **** | **** |
 | 39 | po_pcanderous | 0 | 5 | 6 | **** | 0 | **** | **** | **** | 0 | **** | **** | **** | **** |
 | 40 | po_ptrask | 0 | **** | 6 | **** | 0 | **** | **** | **** | 0 | **** | **** | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for portrait definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Portrait definitions
-

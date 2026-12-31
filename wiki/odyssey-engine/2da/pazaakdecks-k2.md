@@ -1,10 +1,6 @@
 # pazaakdecks.2da - KotOR II
 
-This table shows the complete pazaakdecks data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Pazaak deck definitions
+This is the full contents of `pazaakdecks.2da` in KotOR II. For what the table is used for, see [pazaakdecks.2da](pazaakdecks.md).
 
 ## Data Table
 
@@ -25,14 +21,3 @@ Pazaak deck definitions
 | 12 | *1 | *2 | +3 | +4 | +5 | +6 | *5 | -6 | *4 | $$ | Kotor2_Deck_Average |
 | 13 | F1 | F2 | *4 | *6 | $$ | TT | VV | *3 | *6 | F1 | Kotor2_Deck_Hard |
 | 14 | $$ | $$ | F1 | F1 | F2 | F2 | TT | TT | VV | VV | Kotor2_Deck_VeryHard |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for pazaak deck definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Pazaak deck definitions
-

@@ -1,10 +1,6 @@
 # lightcolor.2da - KotOR II
 
-This table shows the complete lightcolor data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Light color definitions
+This is the full contents of `lightcolor.2da` in KotOR II. For what the table is used for, see [lightcolor.2da](lightcolor.md).
 
 ## Data Table
 
@@ -42,14 +38,3 @@ Light color definitions
 | 29 | 1.00 | 0.50 | 0.00 | DarkOrange | 0.42 | 0.15 | 0.00 |
 | 30 | 1.85 | 1.20 | 0.60 | PaleOrange | 0.92 | 0.80 | 0.65 |
 | 31 | 1.90 | 0.70 | 0.00 | Orange | 0.95 | 0.35 | 0.00 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for light color definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Light color definitions
-

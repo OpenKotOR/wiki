@@ -1,10 +1,6 @@
 # disease.2da - KotOR II
 
-This table shows the complete disease data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Disease definitions
+This is the full contents of `disease.2da` in KotOR II. For what the table is used for, see [disease.2da](disease.md).
 
 ## Data Table
 
@@ -27,14 +23,3 @@ Disease definitions
 | 14 | Burrow_Maggots | **** | 17 | 17 | 1 | 4 | 1 | 3 | 4 | 1 | 4 | **** | **** | **** | SUPER | **** | **** |
 | 15 | Soldier_Shakes | **** | 25 | 25 | 1 | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | **** | Nw_S3_SoldShake |
 | 16 | Vermin_Madness | **** | 13 | 13 | 1 | 1 | 1 | 3 | 1 | 1 | 4 | 1 | 1 | 5 | EXTRA | **** | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for disease definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Disease definitions
-

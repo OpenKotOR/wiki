@@ -1,10 +1,6 @@
 # chargenclothes.2da - KotOR I
 
-This table shows the complete chargenclothes data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Character generation clothing
+This is the full contents of `chargenclothes.2da` in KotOR. For what the table is used for, see [chargenclothes.2da](chargenclothes.md).
 
 ## Data Table
 
@@ -18,14 +14,3 @@ Character generation clothing
 | 5 | NW_CLOTH006 |
 | 6 | NW_CLOTH007 |
 | 7 | NW_CLOTH008 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for character generation clothing.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Character generation clothing
-

@@ -1,10 +1,6 @@
-# iprp_damagecost.2da - KotOR I
+# iprp\_damagecost.2da - KotOR I
 
-This table shows the complete iprp_damagecost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property damage cost
+This is the full contents of `iprp_damagecost.2da` in KotOR. For what the table is used for, see [iprp\_damagecost.2da](iprp_damagecost.md).
 
 ## Data Table
 
@@ -21,14 +17,3 @@ Item property damage cost
 | 8 | 803 | 1d8 | 0.65 | 1 | 8 | 7 | **** |
 | 9 | 804 | 1d10 | 0.75 | 1 | 10 | 9 | **** |
 | 10 | 805 | 2d6 | 0.85 | 2 | 6 | 10 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property damage cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property damage cost
-

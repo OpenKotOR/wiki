@@ -1,150 +1,89 @@
-# SSF (Sound Set File) Format
+# SSF (Sound Set File)
 
-The SSF (Sound Set File) format is a binary file format used in *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) to define sound sets for characters and creatures. SSF files map specific sound types to string references that are resolved through the [TLK (Talk Table)](tlk.md) system to actual sound resource files.
+An SSF file lists the sounds a creature makes in set situations, such as attacking, taking damage or being selected. Each slot holds a string reference into [`dialog.tlk`](tlk.md), and the talk table entry names the sound file.
 
-## Overview
-
-SSF files contain:
-- A header with file type and version information
-- An array of string references that map to sound resources
-- 28 predefined sound types covering various character actions and states
-
-SSF files work in conjunction with TLK files to provide localized sound references for different languages.
+`soundset.2da` ([KotOR](../odyssey-engine/2da/soundset-k1.md), [TSL](../odyssey-engine/2da/soundset-k2.md)) lists the sound sets that creatures can use. All values are little-endian.
 
 ## File Structure
 
-An SSF file consists of a header followed by an array of string references:
-
 ### Header (12 bytes)
 
-| Offset | Size | Field Name | Description |
-|--------|------|------------|-------------|
-| 0x00   | 4    | fileType | File type identifier ("SSF ") |
-| 0x04   | 4    | fileVersion | Version string ("V1  ") |
-| 0x08   | 4    | unknown | Unknown value (always 12) |
+| Offset | Size | Description |
+|--------|------|-------------|
+| 0x00 | 4 | File type, `SSF ` |
+| 0x04 | 4 | Version, `V1.1` |
+| 0x08 | 4 | Offset to the entries, always 12 |
 
-### Sound References Array
+### Entries
 
-Contains 28 string references (4 bytes each) that map to sound resources through the TLK system:
+One 32-bit string reference for each slot, or -1 (0xFFFFFFFF) for no sound.
 
-| Index | Sound Type | Description |
-|-------|------------|-------------|
-| 0 | BATTLE_CRY_1 | First battle cry sound |
-| 1 | BATTLE_CRY_2 | Second battle cry sound |
-| 2 | BATTLE_CRY_3 | Third battle cry sound |
-| 3 | BATTLE_CRY_4 | Fourth battle cry sound |
-| 4 | BATTLE_CRY_5 | Fifth battle cry sound |
-| 5 | BATTLE_CRY_6 | Sixth battle cry sound |
-| 6 | SELECT_1 | First selection sound |
-| 7 | SELECT_2 | Second selection sound |
-| 8 | SELECT_3 | Third selection sound |
-| 9 | ATTACK_1 | First attack sound |
-| 10 | ATTACK_2 | Second attack sound |
-| 11 | ATTACK_3 | Third attack sound |
-| 12 | PAIN_1 | First pain sound |
-| 13 | PAIN_2 | Second pain sound |
-| 14 | LOW_HEALTH | Low health warning sound |
-| 15 | DEAD | Death sound |
-| 16 | CRITICAL_HIT | Critical hit sound |
-| 17 | TARGET_IMMUNE | Target immune sound |
-| 18 | LAY_MINE | Mine laying sound |
-| 19 | DISARM_MINE | Mine disarming sound |
-| 20 | STEALTH | Stealth mode sound |
-| 21 | SEARCH | Search action sound |
-| 22 | UNLOCK | Unlock attempt sound |
-| 23 | UNLOCK_FAIL | Unlock failure sound |
-| 24 | UNLOCK_SUCCESS | Unlock success sound |
-| 25 | SOLO_MODE | Solo mode sound |
-| 26 | PARTY_MODE | Party mode sound |
-| 27 | POISONED | Poisoned status sound |
+There is no entry count in the file. Most files have 40 entries (172 bytes), and some in KotOR have 49 (208 bytes). Work out the count from the file size: `(size - 12) / 4`.
 
-## File Loading Process
+The games only play slots 0–27, and some of those are never played. The slots after that are empty in every TSL file and in nearly every KotOR file.
 
-1. **Header Parsing**: Read and validate the SSF file header
-2. **Sound Count Calculation**: Calculate number of sound references: `(fileSize - 12) / 4`
-3. **Reference Loading**: Load all sound references as 32-bit values
-4. **TLK Resolution**: Resolve sound references through the TLK system to get actual sound resource names
+| Slot | Name | Played when |
+|------|------|-------------|
+| 0 | BATTLE_CRY_1 | Battle cry |
+| 1 | BATTLE_CRY_2 | Battle cry |
+| 2 | BATTLE_CRY_3 | Battle cry |
+| 3 | BATTLE_CRY_4 | Battle cry |
+| 4 | BATTLE_CRY_5 | Battle cry |
+| 5 | BATTLE_CRY_6 | Never |
+| 6 | SELECT_1 | The character is selected |
+| 7 | SELECT_2 | The character is selected |
+| 8 | SELECT_3 | The character is selected |
+| 9 | ATTACK_1 | Attack grunt |
+| 10 | ATTACK_2 | Attack grunt |
+| 11 | ATTACK_3 | Attack grunt |
+| 12 | PAIN_1 | The creature is hurt |
+| 13 | PAIN_2 | The creature is hurt |
+| 14 | LOW_HEALTH | Never |
+| 15 | DEAD | The creature dies |
+| 16 | CRITICAL_HIT | The creature lands a critical hit |
+| 17 | TARGET_IMMUNE | Never |
+| 18 | LAY_MINE | Succeeding in laying a mine |
+| 19 | DISARM_MINE | Never |
+| 20 | STEALTH | Entering stealth |
+| 21 | SEARCH | Never |
+| 22 | UNLOCK | Starting to open a lock |
+| 23 | UNLOCK_FAIL | Failing to open a lock, or to lay or disarm a mine |
+| 24 | UNLOCK_SUCCESS | Opening a lock |
+| 25 | SOLO_MODE | Never |
+| 26 | PARTY_MODE | Never |
+| 27 | POISONED | The creature is poisoned |
 
-## Sound Reference Resolution
+Most creatures use only the battle cry, attack, pain and death slots. The rest are mainly for party members.
 
-Sound references are resolved through the following process:
+## When Sounds Play
 
-1. **SSF Lookup**: Get the string reference index from the SSF file
-2. **TLK Lookup**: Use the string reference to look up the sound resource name in the TLK file
-3. **Resource Loading**: Load the actual sound file using the resolved resource name
+Where several slots cover the same event, the game picks one at random.
 
-## Usage in Game
+| Sound | Chance |
+|-------|--------|
+| Battle cry | 3 in 10 when a creature outside the party enters combat, 3 in 4 when the player's character starts a fight, 1 in 10 each time a companion is given an attack |
+| Attack and pain | Always for the player's character, 1 in 5 for everyone else. Pain needs the creature to have health left |
 
-SSF files are used to:
+- Battle cry, critical hit, death, mine laying, lock and poison sounds play only within 30 metres of the player.
+- A new sound replaces the one the creature is already making.
+- A dead creature can only play its DEAD sound.
 
-- **Character Sounds**: Define sound sets for player characters and NPCs
-- **Creature Sounds**: Provide audio feedback for creature actions
-- **Combat Audio**: Handle battle cries, attack sounds, and pain responses
-- **Interface Audio**: Manage selection and mode change sounds
-- **Action Audio**: Provide sounds for various character actions like unlocking, searching, etc.
+## Example
 
-## File Naming Convention
+```python
+import struct
 
-SSF files typically follow these naming patterns:
-- `default.ssf` - Default sound set
-- `{race}_{gender}.ssf` - Race and gender specific sound sets
-- `{creature_type}.ssf` - Creature specific sound sets
 
-## Technical Notes
+def read_ssf(data):
+    if data[:8] != b"SSF V1.1":
+        raise ValueError("not an SSF file")
+    (start,) = struct.unpack_from("<I", data, 8)
+    count = (len(data) - start) // 4
+    return struct.unpack_from(f"<{count}i", data, start)
+```
 
-- All multi-byte values are stored in little-endian format
-- Sound references are 32-bit unsigned integers
-- The file always contains exactly 28 sound references
-- Sound references must be valid TLK string indices
-- The unknown field in the header is always 12
-- Sound resource names are resolved through the TLK system
+## Modding Notes
 
-## Relationship to TLK Files
-
-SSF files depend on TLK files for sound resolution:
-
-1. **SSF File**: Contains string reference indices
-2. **TLK File**: Maps string references to actual sound resource names
-3. **Sound Loading**: The game engine loads the actual sound files using the resolved names
-
-## Usage in Modding
-
-SSF files are essential for:
-- Creating custom character sound sets
-- Modifying creature audio behavior
-- Adding new sound types (requires engine modifications)
-- Localizing sound sets for different languages
-- Debugging audio issues
-
-## Sound Type Categories
-
-The 28 sound types can be grouped into categories:
-
-### Combat Sounds
-- Battle cries (0-5)
-- Attack sounds (9-11)
-- Pain sounds (12-13)
-- Critical hit (16)
-- Target immune (17)
-
-### Status Sounds
-- Low health (14)
-- Dead (15)
-- Poisoned (27)
-
-### Action Sounds
-- Mine laying/disarming (18-19)
-- Stealth (20)
-- Search (21)
-- Unlock attempts (22-24)
-
-### Interface Sounds
-- Selection sounds (6-8)
-- Mode changes (25-26)
-
-## File Size
-
-SSF files are always exactly 124 bytes:
-- Header: 12 bytes
-- Sound references: 28 × 4 = 112 bytes
-- Total: 124 bytes
+- To give a creature new sounds, add entries to `dialog.tlk` that name the sound files, put those StrRefs in an SSF, and add a row for it to `soundset.2da`.
+- Include at least the first 28 entries, with -1 in the slots you don't use. The games don't check the size of the file. The usual number is 40.
+- Sounds in the slots marked "Never" are not heard in either game.

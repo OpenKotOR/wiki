@@ -1,10 +1,6 @@
 # soundsettype.2da - KotOR I
 
-This table shows the complete soundsettype data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Sound set type definitions
+This is the full contents of `soundsettype.2da` in KotOR. For what the table is used for, see [soundsettype.2da](soundsettype.md).
 
 ## Data Table
 
@@ -15,14 +11,3 @@ Sound set type definitions
 | 2 | NPC-full | **** |
 | 3 | NPC-part | **** |
 | 4 | Monster | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for sound set type definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Sound set type definitions
-

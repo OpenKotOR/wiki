@@ -1,10 +1,6 @@
 # gameeffects.2da - KotOR II
 
-This table shows the complete gameeffects data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game effect definitions
+This is the full contents of `gameeffects.2da` in KotOR II. For what the table is used for, see [gameeffects.2da](gameeffects.md).
 
 ## Data Table
 
@@ -37,14 +33,3 @@ Game effect definitions
 | 24 | FRIGHTENED | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 25 | DROID_SCRAMBLE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 26 | MIND_TRICKED | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game effect definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game effect definitions
-

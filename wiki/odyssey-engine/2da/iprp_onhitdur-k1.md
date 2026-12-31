@@ -1,10 +1,6 @@
-# iprp_onhitdur.2da - KotOR I
+# iprp\_onhitdur.2da - KotOR I
 
-This table shows the complete iprp_onhitdur data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property on hit duration
+This is the full contents of `iprp_onhitdur.2da` in KotOR. For what the table is used for, see [iprp\_onhitdur.2da](iprp_onhitdur.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Item property on hit duration
 | 6 | 812 | 100% | **** | 100 | 2 |
 | 7 | 1088 | 100% | **** | 100 | 3 |
 | 8 | 1089 | 100% | **** | 100 | 4 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property on hit duration.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property on hit duration
-

@@ -1,10 +1,6 @@
-# cls_st_scndrl.2da - KotOR I
+# cls\_st\_scndrl.2da - KotOR I
 
-This table shows the complete cls_st_scndrl data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Scoundrel saving throws
+This is the full contents of `cls_st_scndrl.2da` in KotOR. For what the table is used for, see [cls\_st\_scndrl.2da](cls_st_scndrl.md).
 
 ## Data Table
 
@@ -30,14 +26,3 @@ Scoundrel saving throws
 | 17 | 18 | 6 | 11 | 6 |
 | 18 | 19 | 6 | 11 | 6 |
 | 19 | 20 | 6 | 12 | 6 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for scoundrel saving throws.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Scoundrel saving throws
-

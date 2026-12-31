@@ -1,10 +1,6 @@
-# iprp_trapsize.2da - KotOR II
+# iprp\_trapsize.2da - KotOR II
 
-This table shows the complete iprp_trapsize data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `iprp_trapsize.2da` in KotOR II. For what the table is used for, see [iprp\_trapsize.2da](iprp_trapsize.md).
 
 ## Data Table
 
@@ -14,14 +10,3 @@ Game data definitions
 | 1 | **** | Average |
 | 2 | **** | Strong |
 | 3 | **** | Deadly |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

@@ -1,10 +1,6 @@
 # spells.2da - KotOR II
 
-This table shows the complete spells data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Spell and Force power definitions
+This is the full contents of `spells.2da` in KotOR II. For what the table is used for, see [spells.2da](spells.md).
 
 ## Data Table
 
@@ -292,14 +288,3 @@ Spell and Force power definitions
 | 279 | DROID_ITEM_TOXIN_EMITTER | 116772 | **** | 0 | - | 4 | **** | **** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 6 | 0x8000 | S | **** | k_sup_droid | 170 | hand | **** | **** | **** | **** | **** | **** | self | 1330 | **** | **** | **** | **** | 0 | **** | 0 | **** | **** | **** | **** | **** | **** | 0 | 29 | **** | **** | 0 | **** | **** | 0x00 | 0x0000 | 0x0000 | 3 | **** | 1 | 0x00 |
 | 280 | DROID_ITEM_BIO_ASSAULT_SPRAY | 116783 | **** | 0 | - | 4 | **** | **** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 6 | 0x8000 | S | **** | k_sup_droid | 170 | hand | **** | **** | **** | **** | **** | **** | self | 1330 | **** | **** | **** | **** | 0 | **** | 0 | **** | **** | **** | **** | **** | **** | 0 | 30 | **** | **** | 0 | **** | **** | 0x00 | 0x0000 | 0x0000 | 3 | **** | 1 | 0x00 |
 | 281 | DROID_ITEM_MULTI_SPECTRAL_EMITTER | 119245 | **** | 0 | - | 4 | **** | **** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 6 | 0x8000 | M | **** | k_sup_droid | 170 | hand | **** | **** | **** | **** | **** | **** | self | 1330 | **** | **** | **** | **** | 0 | **** | 0 | **** | **** | **** | **** | **** | **** | 0 | 31 | **** | **** | 0 | **** | **** | 0x00 | 0x0000 | 0x0000 | 3 | **** | 1 | 0x00 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for spell and force power definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Spell and Force power definitions
-

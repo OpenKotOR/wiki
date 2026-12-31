@@ -1,10 +1,6 @@
 # phenotype.2da - KotOR I
 
-This table shows the complete phenotype data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Phenotype definitions
+This is the full contents of `phenotype.2da` in KotOR. For what the table is used for, see [phenotype.2da](phenotype.md).
 
 ## Data Table
 
@@ -13,14 +9,3 @@ Phenotype definitions
 | 0 | Normal | **** |
 | 1 | Skinny | **** |
 | 2 | Large | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for phenotype definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Phenotype definitions
-

@@ -1,10 +1,6 @@
 # packskcler5.2da - KotOR II
 
-This table shows the complete packskcler5 data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Game data definitions
+This is the full contents of `packskcler5.2da` in KotOR II. For what the table is used for, see [packskcler5.2da](packskcler5.md).
 
 ## Data Table
 
@@ -23,14 +19,3 @@ Game data definitions
 | 10 | 8 | MoveSilently |
 | 11 | 5 | Hide |
 | 12 | 0 | AnimalEmpathy |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for game data definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Game data definitions
-

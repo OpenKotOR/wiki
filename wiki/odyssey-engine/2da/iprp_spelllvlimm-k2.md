@@ -1,10 +1,6 @@
-# iprp_spelllvlimm.2da - KotOR II
+# iprp\_spelllvlimm.2da - KotOR II
 
-This table shows the complete iprp_spelllvlimm data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Item property spell level immunity
+This is the full contents of `iprp_spelllvlimm.2da` in KotOR II. For what the table is used for, see [iprp\_spelllvlimm.2da](iprp_spelllvlimm.md).
 
 ## Data Table
 
@@ -20,14 +16,3 @@ Item property spell level immunity
 | 7 | **** | level7 | 11 |
 | 8 | **** | level8 | 13 |
 | 9 | **** | level9 | 15 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property spell level immunity.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Item property spell level immunity
-

@@ -1,10 +1,6 @@
 # grenadesnd.2da - KotOR II
 
-This table shows the complete grenadesnd data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Grenade sound definitions
+This is the full contents of `grenadesnd.2da` in KotOR II. For what the table is used for, see [grenadesnd.2da](grenadesnd.md).
 
 ## Data Table
 
@@ -41,14 +37,3 @@ Grenade sound definitions
 | 28 | CRAP | **** |
 | 29 | CRAP | **** |
 | 30 | Trigger | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for grenade sound definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Grenade sound definitions
-

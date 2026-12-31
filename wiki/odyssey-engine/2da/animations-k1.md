@@ -1,10 +1,6 @@
 # animations.2da - KotOR I
 
-This table shows the complete animations data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Animation definitions
+This is the full contents of `animations.2da` in KotOR. For what the table is used for, see [animations.2da](animations.md).
 
 ## Data Table
 
@@ -404,14 +400,3 @@ Animation definitions
 | 391 | c4a6 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 392 | castout1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 393 | castoutlp1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for animation definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Animation definitions
-

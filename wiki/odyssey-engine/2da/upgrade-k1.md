@@ -1,10 +1,6 @@
 # upgrade.2da - KotOR I
 
-This table shows the complete upgrade data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Upgrade definitions
+This is the full contents of `upgrade.2da` in KotOR. For what the table is used for, see [upgrade.2da](upgrade.md).
 
 ## Data Table
 
@@ -35,14 +31,3 @@ Upgrade definitions
 | 22 | Krayt_Dragon_Pearl | tat18_dragonprl | 0 |
 | 23 | Wookie_Amulet | kas25_wookcrysta | 0 |
 | 24 | Solari_crystal | g_w_sbrcrstl19 | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for upgrade definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Upgrade definitions
-

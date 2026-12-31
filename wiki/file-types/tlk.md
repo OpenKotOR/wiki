@@ -1,62 +1,52 @@
-# TLK (Talk Table) Format
+# TLK (Talk Table)
 
-The TLK (Talk Table) format is a binary file format used in *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) to store localized text strings and their associated sound resources. TLK files serve as the primary localization system, mapping string references to actual text content and sound files for different languages.
+`dialog.tlk` holds the text of *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL): dialogue, item names and descriptions, journal entries and interface text. Other files refer to a line by its position in the table, called a string reference or **StrRef**. An entry can also name a voice-over file.
 
-## Overview
-
-TLK files contain:
-- A header with file metadata and string count information
-- An array of string entries with text content and sound references
-- Support for multiple languages through different TLK files
-- Integration with [SSF files](ssf.md) for sound set resolution
-
-The primary TLK file used by KotOR is `dialog.tlk`, which contains all dialogue and text strings for the game.
+`dialog.tlk` is in the game's main folder. The English version has 49,265 entries in KotOR and 136,329 in TSL. All values are little-endian.
 
 ## File Structure
 
-A TLK file consists of a header followed by string entries and string data:
-
 ### Header (20 bytes)
 
-| Offset | Size | Field Name | Description |
-|--------|------|------------|-------------|
-| 0x00   | 4    | fileType | File type identifier ("TLK ") |
-| 0x04   | 4    | fileVersion | Version string ("V3.0") |
-| 0x08   | 4    | languageID | Language identifier |
-| 0x0C   | 4    | stringCount | Number of string entries |
-| 0x10   | 4    | stringEntriesOffset | Offset to string entries table |
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0x00 | 4 | Char[4] | File type, `TLK ` |
+| 0x04 | 4 | Char[4] | Version, `V3.0` |
+| 0x08 | 4 | UInt32 | Language ID |
+| 0x0C | 4 | UInt32 | Number of entries |
+| 0x10 | 4 | UInt32 | Offset to the text block |
 
-### String Entry Structure (40 bytes each)
+### Entries (40 bytes each)
 
-Each string entry contains metadata about a text string:
+The entries start at 0x14, right after the header. StrRef *n* is at `20 + n × 40`.
 
-| Offset | Size | Field Name | Description |
-|--------|------|------------|-------------|
-| 0x00   | 4    | flags | String flags (text/sound properties) |
-| 0x04   | 16   | soundResRef | Sound resource reference (null-terminated) |
-| 0x14   | 4    | volumeVariance | Volume variance for sound |
-| 0x18   | 4    | pitchVariance | Pitch variance for sound |
-| 0x1C   | 4    | stringOffset | Offset to string data (relative to stringEntriesOffset) |
-| 0x20   | 4    | stringLength | Length of string data |
-| 0x24   | 4    | soundLength | Length of sound data |
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0x00 | 4 | UInt32 | Flags |
+| 0x04 | 16 | Char[16] | Sound file name, padded with zeros |
+| 0x14 | 4 | UInt32 | Volume variance. Always 0 in the games' files |
+| 0x18 | 4 | UInt32 | Pitch variance. Always 0 in the games' files |
+| 0x1C | 4 | UInt32 | Offset of the text from the start of the text block |
+| 0x20 | 4 | UInt32 | Length of the text in bytes |
+| 0x24 | 4 | Float32 | Sound length in seconds. Always 0 in the games' files |
 
-### String Data Section
+A sound name that uses all 16 characters has no terminator.
 
-Contains the actual text strings referenced by the string entries. Strings are stored as null-terminated character arrays.
+### Text Block
 
-## String Flags
+The text of every entry, one after another. The strings are **not** null-terminated: use the offset and length.
 
-The `flags` field contains bit flags that define string properties:
+## Flags
 
-| Bit | Flag | Description |
-|-----|------|-------------|
-| 0 | TextPresent | String contains text content |
-| 1 | SoundPresent | String has associated sound |
-| 2 | SoundLengthPresent | String has sound length data |
+| Value | Meaning |
+|-------|---------|
+| 0x0001 | The entry has text |
+| 0x0002 | The entry has a sound name |
+| 0x0004 | The entry has a sound length |
+
+Entries with text have all three flags set (value 7), even when the sound name is empty and the sound length is 0, so check the sound name itself. Unused entries have the value 0x8000 and no text. A few hundred entries in each game have the value 6: they have no text, and most of them have a sound name.
 
 ## Language Identifiers
-
-The `languageID` field identifies the language of the TLK file:
 
 | ID | Language |
 |----|----------|
@@ -66,119 +56,41 @@ The `languageID` field identifies the language of the TLK file:
 | 3 | Italian |
 | 4 | Spanish |
 | 5 | Polish |
-| 6 | Korean |
-| 7 | Chinese (Traditional) |
-| 8 | Chinese (Simplified) |
-| 9 | Japanese |
+| 128 | Korean |
+| 129 | Chinese (Traditional) |
+| 130 | Chinese (Simplified) |
+| 131 | Japanese |
 
-## File Loading Process
+The English versions of both games use 0. When the ID is 5, both games switch to the Polish code page, 1250.
 
-1. **Header Parsing**: Read and validate the TLK file header
-2. **String Entry Loading**: Load all string entries from the string entries table
-3. **String Data Loading**: Read actual text content for each string entry
-4. **Sound Resolution**: Resolve sound references for strings with associated audio
+## Example
 
-## Sound Integration
+```python
+import struct
 
-TLK files integrate with the sound system:
 
-- **Sound References**: String entries can reference sound files through `soundResRef`
-- **Audio Properties**: Volume and pitch variance control sound playback
-- **SSF Integration**: Sound references are resolved through [SSF files](ssf.md)
-- **Localization**: Different TLK files provide sound references for different languages
+def read_string(data, strref):
+    count, text_start = struct.unpack_from("<2I", data, 12)
+    if not 0 <= strref < count:
+        return None
+    entry = 20 + strref * 40
+    sound = data[entry + 4:entry + 20].split(b"\0")[0].decode("cp1252")
+    offset, length = struct.unpack_from("<2I", data, entry + 28)
+    start = text_start + offset
+    return data[start:start + length].decode("cp1252"), sound
+```
 
-## String Access Methods
+The example uses code page 1252, which suits the English version. Other languages may need a different code page.
 
-Strings are accessed through the following methods:
+## How Other Files Use It
 
-### By Index
-- `GetStringById(index: number)`: Retrieve a string by its index
-- Direct array access: `TLKStrings[index]`
+- [GFF files](gff.md) store localized text as a StrRef, with -1 meaning no reference.
+- [2DA files](2da.md) store StrRefs as numbers in columns such as `name` and `description`.
+- [SSF files](ssf.md) store StrRefs, and the game plays the sound named by the entry.
 
-### By Search
-- `Search(query: string)`: Find strings containing specific text
-- Returns array of matching strings with their indices
+Text can contain tokens such as `<FullName>`, which the game replaces when it shows the line. See [Text Processing](dlg.md#text-processing).
 
-## File Naming Convention
+## Modding Notes
 
-TLK files typically follow these naming patterns:
-- `dialog.tlk` - Main dialogue file (English)
-- `dialog_fr.tlk` - French dialogue file
-- `dialog_de.tlk` - German dialogue file
-- `dialog_es.tlk` - Spanish dialogue file
-
-## Technical Notes
-
-- All multi-byte values are stored in little-endian format
-- String data is stored as null-terminated character arrays
-- Sound resource references are limited to 16 characters
-- String offsets are relative to the `stringEntriesOffset`
-- Empty strings have zero length but still occupy an entry
-- String entries are always 40 bytes each
-
-## Usage in Game
-
-TLK files are used for:
-
-- **Dialogue Text**: All character conversations and dialogue
-- **Interface Text**: Menu items, button labels, and UI text
-- **Item Descriptions**: Tooltips and item information
-- **Quest Text**: Journal entries and quest descriptions
-- **Sound References**: Audio file references for voice-over
-- **Localization**: Multi-language support for different regions
-
-## Relationship to Other Formats
-
-TLK files work with several other file formats:
-
-### SSF Files
-- TLK provides sound resource references
-- SSF files map sound types to TLK string indices
-- Sound resolution: SSF → TLK → Actual sound file
-
-### DLG Files
-- Dialogue files reference TLK strings by index
-- String references in DLG nodes point to TLK entries
-- Text display: DLG → TLK → Display text
-
-### GFF Files
-- Many GFF files contain string references
-- String references point to TLK entries
-- Localized content: GFF → TLK → Localized text
-
-## Usage in Modding
-
-TLK files are essential for:
-
-- **Text Modifications**: Changing dialogue and interface text
-- **Localization**: Creating translations for different languages
-- **Sound Modifications**: Updating sound references
-- **Content Creation**: Adding new text content to the game
-- **Debugging**: Understanding string references in other files
-
-## String Entry Properties
-
-Each string entry contains:
-
-- **Text Content**: The actual localized text string
-- **Sound Reference**: Associated sound file name
-- **Audio Properties**: Volume and pitch variance for sound playback
-- **Flags**: Properties indicating text/sound presence
-- **Metadata**: Length information for text and sound data
-
-## File Size Calculation
-
-TLK file size can be calculated as:
-- Header: 20 bytes
-- String entries: `stringCount × 40` bytes
-- String data: Sum of all `stringLength` values
-- Total: `20 + (stringCount × 40) + totalStringDataLength`
-
-## Common String References
-
-Some common string reference ranges in KotOR:
-- **0-999**: System messages and interface text
-- **1000-1999**: Character dialogue
-- **2000-2999**: Item descriptions
-- **3000-3999**: Quest text and journal entries
-- **4000+**: Module-specific content
+- Add new entries at the end. Changing the position of an existing entry breaks every file that refers to it.
+- The game loads one `dialog.tlk`, so two mods that each replace the file will conflict. Installers such as TSLPatcher add entries to the player's copy instead.

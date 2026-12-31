@@ -1,69 +1,22 @@
 # placeableobjsnds.2da
 
-Placeable object sounds
+Sounds for doors and placeable objects, such as opening, closing and being used.
 
-## Overview
+## Contents
 
-The `placeableobjsnds.2da` file is a 2D array (2DA) that defines placeable object sounds in KotOR. This file is essential for sound effects for placeable objects.
+| Game | Rows | Columns | Table |
+|------|------|---------|-------|
+| KotOR | 70 | 7 | [Full table](placeableobjsnds-k1.md) |
+| KotOR II | 88 | 7 | [Full table](placeableobjsnds-k2.md) |
 
-## File Information
+## Columns
 
-| Property | Value |
-|----------|-------|
-| **Category** | Audio Systems |
-| **Importance** | Low |
-| **File Format** | 2D Array (2DA) |
-| **Usage** | Sound effects for placeable objects |
-
-## Game Availability
-
-This 2DA file is available in both KotOR I and KotOR II with different data sets.
-
-## Data Statistics
-
-### KotOR I
-- **Rows**: 70
-- **Columns**: 8
-
-### KotOR II
-- **Rows**: 88
-- **Columns**: 8
-
-## Data Tables
-
-- [KotOR I Data](placeableobjsnds-k1.md) - Complete placeableobjsnds data for KotOR I (70 rows, 8 columns)
-- [KotOR II Data](placeableobjsnds-k2.md) - Complete placeableobjsnds data for KotOR II (88 rows, 8 columns)
-
-## Usage in Game
-
-The `placeableobjsnds.2da` file is used by the game engine to:
-
-1. **Audio Systems**: Sound effects for placeable objects
-2. **Data Lookup**: Provides structured data for game systems
-3. **Configuration**: Defines game behavior and mechanics
-4. **Integration**: Works with other game systems and files
-
-## Technical Notes
-
-- **File Format**: 2D Array (2DA) format used by BioWare's Aurora Engine
-- **Encoding**: Text-based format with tab-separated values
-- **Location**: Stored in the game's data files
-- **Loading**: Loaded by the game engine during initialization
-- **Modification**: Can be modified to change game behavior
-
-## Integration with Other Systems
-
-The `placeableobjsnds.2da` file integrates with:
-
-- **Game Engine**: Core engine systems that use this data
-- **Other 2DA Files**: Related 2DA files that reference this data
-- **Scripts**: Game scripts that access this data
-- **UI Systems**: User interface elements that display this data
-- **Save System**: Save game data that references this file
-
-## Related Files
-
-- **Data Files**: placeableobjsnds-k1.md, placeableobjsnds-k2.md
-- **Game Files**: placeableobjsnds.2da in game data
-- **Documentation**: This file and related 2DA documentation
-
+| Column | Values |
+|--------|--------|
+| `label` | Text, such as `DOOR_LDA01` |
+| `armortype` | Text, such as `metal` |
+| `opened` | Text, such as `dr_LDA01_open` |
+| `closed` | Text, such as `dr_LDA01_close` |
+| `destroyed` | Text, such as `cb_bu_metalmed` |
+| `used` | Text, such as `pl_gong_use` |
+| `locked` | Text, such as `dr_metal_lock` |

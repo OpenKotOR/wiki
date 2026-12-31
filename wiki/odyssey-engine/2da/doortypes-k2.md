@@ -1,10 +1,6 @@
 # doortypes.2da - KotOR II
 
-This table shows the complete doortypes data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Door type definitions
+This is the full contents of `doortypes.2da` in KotOR II. For what the table is used for, see [doortypes.2da](doortypes.md).
 
 ## Data Table
 
@@ -79,14 +75,3 @@ Door type definitions
 | 66 | MineTranPly*CN | TDM_UDoor_09 | TDM01 | nw_door_ttr_12 | **** | 0 | 0 | **** |
 | 67 | CastelRich*IC | TIC_UDoor_05 | TIC01 | nw_door_ttr_30 | **** | 1 | 1 | 1 |
 | 68 | CityBreach*CN | TDM_UDoor_09 | TCN01 | nw_door_ttr_27 | **** | 0 | 0 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for door type definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Door type definitions
-

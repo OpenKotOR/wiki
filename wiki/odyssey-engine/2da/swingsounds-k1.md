@@ -1,10 +1,6 @@
 # swingsounds.2da - KotOR I
 
-This table shows the complete swingsounds data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Swing sound definitions
+This is the full contents of `swingsounds.2da` in KotOR. For what the table is used for, see [swingsounds.2da](swingsounds.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Swing sound definitions
 | wood | ls_hit0 | ls_hit1 | ls_hit0 |
 | metal | ls_hit0 | ls_hit1 | ls_hit0 |
 | stone | ls_hit0 | ls_hit1 | ls_hit0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for swing sound definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Swing sound definitions
-

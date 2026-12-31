@@ -1,10 +1,6 @@
-# iprp_immunity.2da - KotOR I
+# iprp\_immunity.2da - KotOR I
 
-This table shows the complete iprp_immunity data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property immunity
+This is the full contents of `iprp_immunity.2da` in KotOR. For what the table is used for, see [iprp\_immunity.2da](iprp_immunity.md).
 
 ## Data Table
 
@@ -20,14 +16,3 @@ Item property immunity
 | 7 | 1095 | Paralysis | 3 |
 | 8 | 1108 | Critical_Hits | 10 |
 | 9 | 745 | Death_Magic | 3.5 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property immunity.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property immunity
-

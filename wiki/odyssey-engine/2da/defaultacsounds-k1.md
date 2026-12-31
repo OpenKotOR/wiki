@@ -1,10 +1,6 @@
 # defaultacsounds.2da - KotOR I
 
-This table shows the complete defaultacsounds data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Default armor class sounds
+This is the full contents of `defaultacsounds.2da` in KotOR. For what the table is used for, see [defaultacsounds.2da](defaultacsounds.md).
 
 ## Data Table
 
@@ -19,14 +15,3 @@ Default armor class sounds
 | 6 | AC6 | plate |
 | 7 | AC7 | plate |
 | 8 | AC8 | plate |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for default armor class sounds.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Default armor class sounds
-

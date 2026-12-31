@@ -1,10 +1,6 @@
 # genericdoors.2da - KotOR II
 
-This table shows the complete genericdoors data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Generic door definitions
+This is the full contents of `genericdoors.2da` in KotOR II. For what the table is used for, see [genericdoors.2da](genericdoors.md).
 
 ## Data Table
 
@@ -134,14 +130,3 @@ Generic door definitions
 | 121 | DantooineK2Door02 | 129936 | DOR_DAN02 | 1 | 1 | 71 | **** | 1 | 0 | **** |
 | 122 | MalachorDoor03 | 129938 | DOR_MAL03 | 1 | 1 | 28 | **** | 1 | 0 | **** |
 | 123 | DxunDoor07 | 130720 | DOR_DXN7 | 1 | 1 | 74 | **** | 1 | 0 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for generic door definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Generic door definitions
-

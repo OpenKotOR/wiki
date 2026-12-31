@@ -1,10 +1,6 @@
 # soundset.2da - KotOR II
 
-This table shows the complete soundset data for Star Wars: Knights of the Old Republic II - The Sith Lords.
-
-## Description
-
-Sound set definitions
+This is the full contents of `soundset.2da` in KotOR II. For what the table is used for, see [soundset.2da](soundset.md).
 
 ## Data Table
 
@@ -76,14 +72,3 @@ Sound set definitions
 | 63 | Laigrek | c_laigrek | 134018 | 0 | **** |
 | 64 | Tank_Droid | c_drdtank | 134007 | 0 | **** |
 | 65 | Handmaiden | p_handmaiden | 134036 | 1 | **** |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for sound set definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR II
-- **Purpose**: Sound set definitions
-

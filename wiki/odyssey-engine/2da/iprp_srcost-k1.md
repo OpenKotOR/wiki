@@ -1,10 +1,6 @@
-# iprp_srcost.2da - KotOR I
+# iprp\_srcost.2da - KotOR I
 
-This table shows the complete iprp_srcost data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property SR cost
+This is the full contents of `iprp_srcost.2da` in KotOR. For what the table is used for, see [iprp\_srcost.2da](iprp_srcost.md).
 
 ## Data Table
 
@@ -22,14 +18,3 @@ Item property SR cost
 | 9 | 1005 | Bonus_28 | 7 | 28 |
 | 10 | 1006 | Bonus_30 | 8 | 30 |
 | 11 | 1007 | Bonus_32 | 9 | 32 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property sr cost.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property SR cost
-

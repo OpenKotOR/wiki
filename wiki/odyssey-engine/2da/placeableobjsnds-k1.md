@@ -1,10 +1,6 @@
 # placeableobjsnds.2da - KotOR I
 
-This table shows the complete placeableobjsnds data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Placeable object sounds
+This is the full contents of `placeableobjsnds.2da` in KotOR. For what the table is used for, see [placeableobjsnds.2da](placeableobjsnds.md).
 
 ## Data Table
 
@@ -80,14 +76,3 @@ Placeable object sounds
 | 67 | PlsObjectLG | armor | pl_plstcon_open | pl_plstcon_close | cb_bu_plstmed | **** | pl_plastic_lock |
 | 68 | StarMap | metal | pl_starmap_open | pl_starmap_close | cb_bu_metalmed | pl_starmap_open | **** |
 | 69 | DOOR_LMA01 | metal | dr_yav01_open | dr_yav01_close | **** | **** | dr_metal_lock |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for placeable object sounds.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Placeable object sounds
-

@@ -1,10 +1,6 @@
 # bindablekeys.2da - KotOR I
 
-This table shows the complete bindablekeys data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Bindable key definitions
+This is the full contents of `bindablekeys.2da` in KotOR. For what the table is used for, see [bindablekeys.2da](bindablekeys.md).
 
 ## Data Table
 
@@ -95,14 +91,3 @@ Bindable key definitions
 | key82 | 48139 | KEYBOARD_NUMPADENTER | 1 |
 | key83 | 48140 | KEYBOARD_CAPSLOCK | 1 |
 | key84 | 48141 | KEYBOARD_PAUSE | 0 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for bindable key definitions.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Bindable key definitions
-

@@ -1,10 +1,6 @@
-# iprp_protection.2da - KotOR I
+# iprp\_protection.2da - KotOR I
 
-This table shows the complete iprp_protection data for Star Wars: Knights of the Old Republic.
-
-## Description
-
-Item property protection
+This is the full contents of `iprp_protection.2da` in KotOR. For what the table is used for, see [iprp\_protection.2da](iprp_protection.md).
 
 ## Data Table
 
@@ -15,14 +11,3 @@ Item property protection
 | 2 | 936 | Bonus+3 | 2.25 |
 | 3 | 937 | Bonus+4 | 2.5 |
 | 4 | 938 | Bonus+5 | 2.75 |
-
-## Analysis
-
-This 2DA file contains data used by the game engine for item property protection.
-
-### Key Observations
-
-- **File Format**: 2D Array (2DA) format
-- **Game**: KotOR I
-- **Purpose**: Item property protection
-

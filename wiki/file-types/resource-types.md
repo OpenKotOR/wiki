@@ -82,7 +82,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 3000 | 0x0BB8 | `.lyt` | Area layout | Yes |
 | 3001 | 0x0BB9 | `.vis` | Room visibility | Yes |
 | 3002 | 0x0BBA | `.rim` | [RIM archive](./rim.md) |  |
-| 3003 | 0x0BBB | `.pth` | Path points | Yes |
+| 3003 | 0x0BBB | `.pth` | [Path points](./pth.md) | Yes |
 | 3004 | 0x0BBC | `.lip` | [Lip sync](./lip.md) | Yes |
 | 3005 | 0x0BBD | `.bwm` | Walkmesh |  |
 | 3006 | 0x0BBE | `.txb` | Texture |  |

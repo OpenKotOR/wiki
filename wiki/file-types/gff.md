@@ -150,7 +150,7 @@ Three floats: X, Y, Z.
 | [IFO](ifo.md) | Module information |
 | ITP | Toolset palette |
 | [JRL](jrl.md) | Journal |
-| PTH | Path points |
+| [PTH](pth.md) | Path points |
 | [UTC](utc.md) | Creature template |
 | [UTD](utd.md) | Door template |
 | [UTE](ute.md) | Encounter template |

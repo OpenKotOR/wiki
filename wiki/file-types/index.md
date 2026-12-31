@@ -15,6 +15,7 @@
 - [LTR](./ltr.md)
 - [LYT](./lyt.md)
 - [MDL / MDX](./mdl.md)
+- [PTH](./pth.md)
 - [Resource Types](./resource-types.md)
 - [RIM](./rim.md)
 - [SAV](./sav.md)

@@ -39,7 +39,7 @@ A module is split over several files in the `modules` folder:
 | File | Contents |
 |------|----------|
 | `<module>.rim` | The area: [ARE](are.md), [GIT](git.md) and [IFO](ifo.md) files |
-| `<module>_s.rim` | The other resources, such as templates and scripts |
+| `<module>_s.rim` | The other resources, such as templates, scripts and the area's [PTH](pth.md) file |
 | `<module>_dlg.erf` | Dialogue, in TSL only. This is an [ERF](erf.md) file |
 
 KotOR also has a `rims` folder with archives for the main menu, character creation and shared resources.

@@ -21,17 +21,17 @@ The tables below list the commands found in the games' own textures, along with 
 
 ### General
 
-| Command | Values used | Description |
-|---------|-------------|-------------|
-| `mipmap` | 0 | Turns mipmaps off |
-| `downsamplemin` | 0 | Minimum amount to shrink the texture on low quality settings |
-| `downsamplemax` | 0 | Maximum amount to shrink the texture on low quality settings |
-| `filter` | 0, 1 | 0 turns texture filtering off |
-| `clamp` | 3 | Stops the texture from repeating. 3 covers both directions |
-| `decal` | 0, 1 | The texture is a decal |
-| `blending` | `additive`, `punchthrough`, `default` | How the texture is blended with what is behind it |
-| `defaultwidth` | 16, 32 | Default texture width |
-| `defaultheight` | 14, 16, 32 | Default texture height |
+| Command | Values used | Default | Description |
+|---------|-------------|---------|-------------|
+| `mipmap` | 0 | 1 | 0 turns mipmaps off |
+| `downsamplemin` | 0 | 0 | The fewest times the texture is halved in size to save memory |
+| `downsamplemax` | 0 | 15 | The most times the texture can be halved in size to save memory. 0 keeps it at full size |
+| `filter` | 0, 1 | 1 | 0 turns texture filtering off, which gives sharp-edged pixels |
+| `clamp` | 0, 3 | 0 | Stops the texture from repeating: 1 horizontally, 2 vertically, 3 in both directions |
+| `decal` | 0, 1 | 0 | 1 makes surfaces with this texture start fully lit instead of using the model's own light colour |
+| `blending` | `additive`, `punchthrough`, `default` | None | How the texture is blended with what is behind it |
+| `defaultwidth` | 16, 32 | 2 | Width of a [generated texture](#animation) that has no image of its own |
+| `defaultheight` | 14, 16, 32 | 2 | Height of a generated texture that has no image of its own |
 
 `blending additive` suits glows, lights and fire. `blending punchthrough` suits textures with hard-edged holes, such as grates and leaves. `default` does nothing.
 
@@ -53,15 +53,25 @@ These commands go on the main texture:
 | `bumpmaptexture` | Texture name | The bump map for this texture |
 | `bumpyshinytexture` | Texture name | The environment map to use together with the bump map |
 
+`bumpyshinytexture` must name a [cube map](tpc.md#cube-maps).
+
 These commands go on the bump map:
 
-| Command | Values used | Description |
-|---------|-------------|-------------|
-| `isbumpmap` | 1 | The texture is a bump map |
-| `isdiffusebumpmap` | 1 | The bump map affects diffuse light |
-| `isspecularbumpmap` | 0, 1 | The bump map affects specular light |
-| `bumpmapscaling` | 0.125 to 10 | Strength of the bump map |
-| `specularcolor` | Three numbers | Colour of the specular light |
+| Command | Values used | Default | Description |
+|---------|-------------|---------|-------------|
+| `isbumpmap` | 1 | 0 | The texture is a bump map |
+| `isdiffusebumpmap` | 1 | 1 | The bump map affects diffuse light |
+| `isspecularbumpmap` | 0, 1 | 1 | The bump map affects specular light |
+| `bumpmapscaling` | 0.1 to 10 | 1 | Strength of the bump map |
+| `specularcolor` | Three numbers | `1 1 1` | Colour of the specular light |
+
+`isbumpmap 1` is required. If a texture named by `bumpmaptexture` doesn't have it, the game shows an "Invalid bumpmap" message and doesn't use the bump map.
+
+### Water Transparency
+
+`wateralpha` goes on a main texture that has both `bumpmaptexture` and `bumpyshinytexture`. In KotOR it sets how opaque the surface is, from 0 to 1. The default is 1.
+
+With a value below 1, KotOR draws the see-through reflection in place of the usual lit texture. TSL turns the bump map and reflection off for that surface and draws the plain texture.
 
 ### Animation
 
@@ -71,25 +81,55 @@ These commands go on the bump map:
 |-------|-------------|
 | `cycle` | Plays a grid of frames in a loop |
 | `water` | Animated water surface |
-| `arturo` | Generated moving pattern, used for energy effects |
-| `random` | Random noise |
-| `ringtexdistort` | Ring-shaped distortion |
+| `arturo` | Generated moving pattern, used for water and energy effects |
+| `random` | Random noise that changes every frame |
+| `ringtexdistort` | Rings that move out from or in to the centre |
 | `dirty`, `dirty2`, `dirty3` | Noise set up by the area, in TSL only. See [Dirty Textures](are.md#dirty-textures) |
 | `life`, `perlin`, `wave` | Supported, but not used by the games' textures |
 
-| Command | Used with | Description |
-|---------|-----------|-------------|
-| `numx` | `cycle` | Number of frames across |
-| `numy` | `cycle` | Number of frames down |
-| `fps` | `cycle` | Frames per second |
-| `wateralpha` | Water textures | How opaque the water is, from 0 to 1 |
-| `waterwidth`, `waterheight` | `water` | Size of the generated water texture |
-| `arturowidth`, `arturoheight` | `arturo` | Size of the generated texture |
-| `speed` | Generated textures | Speed of the effect |
-| `distort`, `distortionamplitude` | Generated textures | Amount of distortion |
-| `channelscale`, `channeltranslate` | Generated textures | A count, followed by one value per line |
+Put `proceduretype` before the other animation commands. Apart from `numx` and `numy`, any that come before it are ignored.
+
+#### Frame Animation
+
+These commands are for `cycle`:
+
+| Command | Default | Description |
+|---------|---------|-------------|
+| `numx` | 1 | Number of frames across |
+| `numy` | 1 | Number of frames down |
+| `fps` | 1 | Frames per second |
 
 Compressed `cycle` textures store their frames in a special way. See [Animated Textures](tpc.md#animated-textures).
+
+#### Generated Textures
+
+The other kinds of animation make a moving pattern while the game runs. Their textures must be uncompressed.
+
+| Command | Used with | Default | Description |
+|---------|-----------|---------|-------------|
+| `distort` | All except `ringtexdistort` | 0 | 0 draws the pattern itself. 1 bends the texture's own image with the pattern |
+| `distortionamplitude` | All except `ringtexdistort` | 5 | With `distort 1`, how far the image is bent, in pixels |
+| `speed` | `water`, `arturo` | 1 | Speed of the effect |
+| `waterwidth`, `waterheight` | `water` | 31 | Size of the grid used to work out the waves. Use the same number for both |
+| `arturowidth`, `arturoheight` | `arturo` | 15 | Size of the grid used to work out the pattern |
+| `channelscale` | All except `ringtexdistort` | 1 for each channel | With `distort 0`, how much of the pattern goes into each colour channel |
+| `channeltranslate` | All except `ringtexdistort` | 0 for each channel | With `distort 0`, an amount from 0 to 1 to add to each colour channel |
+
+`distort` is an on/off setting. The games' textures also use 2 and 4, which do the same as 1. It is read as a whole number, so `distort 0.1` counts as 0.
+
+`distort` does nothing on a `water` texture that has only one channel, such as a bump map.
+
+The size of the grid isn't the size of the texture. The texture keeps the size of its image, or uses `defaultwidth` and `defaultheight` if it has none.
+
+`channelscale` and `channeltranslate` give a count, followed by one value per line in the order red, green, blue, alpha:
+
+```text
+channelscale 4
+0.5
+0.5
+1
+1
+```
 
 ### Fonts
 
@@ -124,13 +164,14 @@ Both games also read these commands:
 | Command | Value |
 |---------|-------|
 | `alphamean` | Number. Sets the [average alpha](tpc.md#average-alpha) of a TGA |
-| `gamma`, `envmapalpha` | Number |
-| `bumpintensity`, `diffusebumpintensity`, `specularbumpintensity` | Number |
-| `isenvironmentmapped`, `useglobalalpha`, `maptexelstopixels`, `temporary` | 0 or 1 |
-| `filerange`, `renderbmlmtype` | Whole number |
-| `distortangle` | Whole number, for generated textures |
-| `forcecyclespeed`, `anglecyclespeed` | Number, for `water` textures |
-| `channelscale0` to `channelscale3`, `channeltranslate0` to `channeltranslate3` | Number. Sets one value of `channelscale` or `channeltranslate` |
+| `gamma`, `envmapalpha` | Number. The default is 1 |
+| `bumpintensity`, `diffusebumpintensity`, `specularbumpintensity` | Number, for bump maps. Strength of the light on the bump map. The default is 1 |
+| `isenvironmentmapped`, `useglobalalpha`, `maptexelstopixels`, `temporary` | 0 or 1. The default is 0 |
+| `filerange` | Whole number. Loads this many images, named after the texture with a number from 0 added (`name0`, `name1` or `name00`, `name01`), and uses them as the frames of the texture |
+| `renderbmlmtype` | In KotOR, a whole number for a texture with a bump map on a surface with a lightmap. 0 draws the diffuse light of the bump map, and any other value draws the specular light. The default is 1 |
+| `distortangle` | Whole number, for generated textures with `distort 1`. 0 bends the image along one diagonal, and any other value bends it in all directions. The default is 1 |
+| `forcecyclespeed`, `anglecyclespeed` | Number, for `water` textures. How fast the strength and direction of the waves change, in degrees per second. The defaults are about 57.3 and 2.86 |
+| `channelscale0` to `channelscale3`, `channeltranslate0` to `channeltranslate3` | Number, 0 or more. Sets one value of `channelscale` or `channeltranslate`. If the list hasn't been given, the other three values become 1 |
 
 ### Commands With No Effect
 
@@ -139,6 +180,7 @@ These commands are in the games' own files, but neither game reads them:
 | Command | Values used |
 |---------|-------------|
 | `compresstexture` | 0 |
+| `bumpmapscale` | 1 to 1.3. A wrong name for `bumpmapscaling` |
 | `islightmap` | 1 |
 | `caretindent` | Number, in font textures |
 | `xbox_downsample` | 32 to 512, TSL only |
@@ -180,8 +222,9 @@ bumpmapscaling 1
 ## Technical Notes
 
 - Command names can be in upper or lower case. The values of `blending` and `proceduretype` must be in lower case.
-- Unknown or misspelled commands have no effect. A few of the games' textures contain typing mistakes such as `compresstexure` and `blending addititive`.
-- A TXI has no comment syntax.
+- Unknown or misspelled commands have no effect. A few of the games' textures contain typing mistakes such as `compresstexure`, `fp 16` and `blending addititive`.
+- Settings that are 0 or 1 can also be written as `false` or `true`.
+- A TXI has no comment syntax, but a line that starts with an unknown word is ignored.
 - In a TPC that isn't square, the first command can be lost. See [Textures That Aren't Square](tpc.md#textures-that-arent-square).
 
 ## Related Formats

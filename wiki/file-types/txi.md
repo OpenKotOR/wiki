@@ -2,7 +2,7 @@
 
 TXI is a list of text commands that tells *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) how to draw a texture: how to blend it, whether it is animated, which bump map or environment map goes with it, and so on.
 
-The text is usually at the end of a [TPC](tpc.md) texture. It can also be a separate `.txi` file with the same name as a TGA texture. KotOR uses separate files for its lightmaps.
+The text is usually at the end of a [TPC](tpc.md) texture. It can also be a separate `.txi` file with the same name as the texture, which is used instead of the text in the TPC. KotOR uses separate files for its lightmaps.
 
 ## File Structure
 
@@ -123,7 +123,8 @@ Both games also read these commands:
 
 | Command | Value |
 |---------|-------|
-| `alphamean`, `gamma`, `envmapalpha` | Number |
+| `alphamean` | Number. Sets the [average alpha](tpc.md#average-alpha) of a TGA |
+| `gamma`, `envmapalpha` | Number |
 | `bumpintensity`, `diffusebumpintensity`, `specularbumpintensity` | Number |
 | `isenvironmentmapped`, `useglobalalpha`, `maptexelstopixels`, `temporary` | 0 or 1 |
 | `filerange`, `renderbmlmtype` | Whole number |
@@ -181,6 +182,7 @@ bumpmapscaling 1
 - Command names can be in upper or lower case. The values of `blending` and `proceduretype` must be in lower case.
 - Unknown or misspelled commands have no effect. A few of the games' textures contain typing mistakes such as `compresstexure` and `blending addititive`.
 - A TXI has no comment syntax.
+- In a TPC that isn't square, the first command can be lost. See [Textures That Aren't Square](tpc.md#textures-that-arent-square).
 
 ## Related Formats
 

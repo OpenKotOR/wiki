@@ -17,7 +17,7 @@ All values are little-endian.
 | Offset | Size | Type | Description |
 |--------|------|------|-------------|
 | 0x00 | 4 | UInt32 | Size of the compressed data, or 0 if the texture is not compressed (see [Data Size](#data-size)) |
-| 0x04 | 4 | Float32 | Alpha test threshold |
+| 0x04 | 4 | Float32 | Average alpha of the full-size image, from 0 to 1 (see [Average Alpha](#average-alpha)) |
 | 0x08 | 2 | UInt16 | Width in pixels |
 | 0x0A | 2 | UInt16 | Height in pixels |
 | 0x0C | 1 | UInt8 | Encoding |
@@ -25,6 +25,12 @@ All values are little-endian.
 | 0x0E | 114 | Byte[] | Reserved, all zero |
 
 The width and height are powers of two in all of the games' textures.
+
+### Average Alpha
+
+This is the average of the alpha channel, where 1 is fully opaque. Textures without an alpha channel have 1, and so do many bump maps. It isn't a cut-off for transparency: the games use it to sort their list of loaded textures.
+
+The [TXI](txi.md) command `alphamean` sets the same value for a TGA. A TPC uses the value in its header instead.
 
 ### Encoding
 
@@ -48,9 +54,13 @@ max(1, (width + 3) / 4) × max(1, (height + 3) / 4) × block size
 
 The divisions round down. The block size is 8 for DXT1 and 16 for DXT5, so even a 1×1 level takes a whole block.
 
+Mipmaps are on unless the TXI text has `mipmap 0`. For a compressed texture with mipmaps on, the games load every level down to 1×1 and ignore the count in the header. A compressed texture with only one level therefore needs `mipmap 0`, or the games read past the end of its pixel data. [Animated textures](#animated-textures) are the exception, because each frame has its own mipmaps.
+
 ### Data Size
 
 For most compressed textures, the size in the header covers **only the full-size level** of one image. It doesn't include the smaller mipmaps or the other faces of a cube map, so work those out from the width, height and mipmap count.
+
+DXT1 textures of 4×4 pixels or smaller have a data size of 16, although their full-size level takes only 8 bytes. The smaller levels still start 8 bytes in, so use the calculated size for these.
 
 ### Cube Maps
 
@@ -63,11 +73,37 @@ Textures whose TXI text has `proceduretype cycle` hold a grid of frames, `numx` 
 - The width and height in the header are for the whole grid.
 - The mipmap count in the header is 1.
 - The frames are stored one after another. Each has its own full set of mipmaps, down to 1×1.
+- The frames are square. The games work out where each frame starts from its width alone.
 - The data size in the header covers all of the frames and their mipmaps.
 
 For example, a 512×512 DXT1 texture with a 2×2 grid has four 256×256 frames of 43,704 bytes each, so its data size is 174,816.
 
 To read a TPC without knowing this in advance, check the end of the file for `proceduretype cycle` before working out the size of the pixel data.
+
+## TXI Text
+
+The text starts right after the pixel data and runs to the end of the file. If there is also a separate `.txi` file with the same name, the games use that file and ignore the text in the TPC. This is true wherever the `.txi` file is, even if the TPC is in `Override`.
+
+### Textures That Aren't Square
+
+The games work out the start of the text slightly wrong for a texture that isn't square and has a full set of mipmaps. Once the shorter side has reached 1, they count nothing for the levels after it. In a compressed texture they start reading 8 or 16 bytes too early for each of those levels. Cube maps aren't affected.
+
+Those extra bytes join onto the first line of the text, so the game doesn't recognise the first command. To avoid this, start the text with a blank line, or put the commands in a separate `.txi` file.
+
+Some of the games' own textures have this problem. For example, the grenade texture `w_FragGren_001` is 64×128, and its only command is `envmaptexture CM_Baremetal`.
+
+## Which Texture Is Used
+
+A texture can exist as both a TPC and a TGA. The games look in these places and stop at the first one that has either:
+
+1. Loose files, such as those in the `Override` folder
+2. [RIM files](rim.md)
+3. [ERF archives](erf.md), including `.mod` files and the texture packs
+4. The [BIF archives](bif.md)
+
+If both are in the same kind of place, the TPC is used. A TGA in `Override` therefore replaces a TPC from the texture packs, but not a TPC that is also in `Override`.
+
+A TGA that has no `.txi` file uses the text from a TPC of the same name, if there is one.
 
 ## Texture Packs
 
@@ -81,6 +117,8 @@ The `TexturePacks` folder has the same textures at three quality levels, plus th
 | `swpc_tex_gui.erf` | Interface textures and fonts |
 
 Some textures are the same size in all three packs.
+
+The Texture Quality setting picks a row of `texpacks.2da`, which names the pack to load: 0 is low, 1 is medium and 2 is high. The interface pack is the same for all three.
 
 Lightmaps are separate. TSL stores them as TPC files in `lightmaps.bif`, while KotOR stores them as TGA images with [TXI](txi.md) files.
 

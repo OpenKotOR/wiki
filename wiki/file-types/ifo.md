@@ -55,7 +55,7 @@ Each field is a ResRef that holds the name of a script. Leave it empty for no sc
 | `Mod_OnHeartbeat` | Every 6 seconds, while the module is running |
 | `Mod_OnAcquirItem` | A creature gets an item |
 | `Mod_OnUnAqreItem` | A creature loses an item |
-| `Mod_OnActvtItem` | An item is activated, such as by a script that calls `EventActivateItem` |
+| `Mod_OnActvtItem` | A script calls `EventActivateItem` and sends the event to the module. Using an item doesn't run it |
 | `Mod_OnEquipItem` | A creature equips an item. None of the games' files have this field |
 | `Mod_OnPlrDying` | A player character is dying |
 | `Mod_OnPlrDeath` | A player character dies |
@@ -63,8 +63,8 @@ Each field is a ResRef that holds the name of a script. Leave it empty for no sc
 | `Mod_OnPlrRest` | A player character rests |
 | `Mod_OnSpawnBtnDn` | The player asks to respawn after dying |
 | `Mod_OnUsrDefined` | A script sends the module a user-defined event |
-| `Mod_OnClientLeav` | Meant for when the player leaves the module |
-| `Mod_OnModStart` | Meant for when the module starts |
+| `Mod_OnClientLeav` | Meant for when the player leaves the module. Nothing was found that runs it |
+| `Mod_OnModStart` | Meant for when the module starts. Nothing was found that runs it |
 
 The games themselves mostly use `Mod_OnModLoad`, `Mod_OnClientEntr` and `Mod_OnAcquirItem`. They never use `Mod_OnModStart`, `Mod_OnPlrLvlUp` or `Mod_OnPlrRest`.
 

@@ -59,7 +59,7 @@ The games add the Constitution modifier to vitality once for each level. The res
 | `Plot` | BYTE | 1 if the creature can't be damaged |
 | `Min1HP` | BYTE | 1 if the creature's vitality can't go below 1 |
 | `Disarmable` | BYTE | 1 if the creature can be disarmed |
-| `Interruptable` | BYTE | Meant to say whether a conversation with the creature can be interrupted. KotOR loads it but never uses it |
+| `Interruptable` | BYTE | Meant to say whether a conversation with the creature can be interrupted. Both games load it but never use it |
 | `PartyInteract` | BYTE | 1 if companions can talk to the creature themselves. If 0, the main character takes over when a companion starts the conversation |
 | `NotReorienting` | BYTE | 1 if the creature doesn't turn to face the person talking to it |
 

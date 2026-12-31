@@ -245,7 +245,7 @@ The type byte is the distance from `STORE_STATE` to the code of the action: 10 b
 |-------|-------|
 | Instructions in one run | 131,071. Scripts started with `ExecuteScript` share the count of the script that started them |
 | Scripts running inside each other | 8 |
-| Function calls inside each other | About 126 |
+| Function calls inside each other | 126, including the call to `main`. Scripts started with `ExecuteScript` share this limit, and each one uses up one more call |
 
 A script that goes over a limit stops at that point. Whatever it has already done stays done. A delayed action starts with a new count.
 

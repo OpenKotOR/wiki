@@ -289,10 +289,10 @@ GFF field names can't be longer than 16 characters, so the third formula is stor
 | `CameraViewAngle` | FLOAT | Viewing angle of the camera. 65 if missing |
 | `MovementPerSec` | FLOAT | How fast the player moves. If missing, 6 in a race and 90 in a turret game |
 | `LateralAccel` | FLOAT | Sideways acceleration. 60 if missing |
-| `UseInertia` | BYTE | In KotOR, 1 pushes the player sideways when the track bends, as in a real turn. Both games set it to 1 in every race and 0 in turret games |
+| `UseInertia` | BYTE | In KotOR, 1 pushes the player sideways when the track bends, as in a real turn. It has no effect in TSL. Both games set it to 1 in every race and 0 in turret games |
 | `DoBumping` | BYTE | 1 if the player and enemies can [bump each other](#touching-an-enemy) |
-| `Bump_Plane` | DWORD | In KotOR, the axis that inertia and bumps can't push the player along: 0 for none, 1 for X, 2 for Y and 3 for Z. In TSL, bumps can push in any direction |
-| `DOF` | DWORD | Meant to be the directions that the player can move in, from 0 to 7. KotOR loads it but never uses it. The `Tunnel` fields set the limits |
+| `Bump_Plane` | DWORD | In KotOR, the axis that inertia and bumps can't push the player along: 0 for none, 1 for X, 2 for Y and 3 for Z. It has no effect in TSL, where bumps can push in any direction |
+| `DOF` | DWORD | Meant to be the directions that the player can move in, from 0 to 7. Both games load it but never use it. The `Tunnel` fields set the limits |
 | `Music` | ResRef | Music to play |
 | `Mouse` | Struct | `AxisX` and `AxisY` choose the axes that the mouse controls. `FlipAxisX` and `FlipAxisY` reverse them |
 | `Player` | Struct | The player's vehicle or turret |

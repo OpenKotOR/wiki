@@ -54,7 +54,7 @@ In the save, `SWVarTable` holds two lists: `BitArray` (one 32-bit `Variable` per
 |---|---|---|
 | Boolean 94 | Items | "This datapad has already been shown." Set when a datapad is displayed. When a container is closed after datapads were taken from it, any not yet marked is shown and marked. If the container is tagged `LockerTSFINV` (202TEL), they are marked without being shown. |
 | Boolean 52 | The creature tagged `darthnihilus` | While on, the player's orders to attack him are refused. |
-| Number 8 | Creatures | Set back to 0 when some creatures leave combat. Which ones is not known. |
+| Number 8 | Creatures | Set back to 0 on party members when they leave combat. It can also happen when they were not fighting, because the game clears the combat state at other times too. |
 | Boolean 62 | Creatures | Shown in a debug readout as "AI off". That was its K1 meaning; the TSL slot is 87. |
 
 ## Why the layout differs from K1
@@ -74,7 +74,7 @@ For numbers, 0–11 belong to the walking code and AI, and 12–31 to designers.
 
 ## Booleans
 
-A story flag's meaning belongs to the object it sits on; the appendix lists where each one is used. "Set" and "Read" count the different shipped scripts that do so. "Dialogue lines" counts the conversation lines that reach the slot through a script parameter. The shared AI is built into many scripts, so AI slots show high counts.
+A story flag's meaning belongs to the object it sits on; the appendix lists where each one is used. "Set" and "Read" count the shipped scripts that do so, by name. A shared script such as `a_local_set` counts once for each slot a dialogue gives it. "Dialogue lines" counts the conversation lines that reach the slot through a script parameter or through `a_local_resetall`. The shared AI is built into many scripts, so AI slots show high counts.
 
 | Slot | Name | What it means | Set | Read | Dialogue lines |
 |---:|---|---|---:|---:|---:|
@@ -209,7 +209,7 @@ Slots 110–159 do not appear in any script, dialogue or include file.
 | 5 | SW_NUMBER_LAST_COMBO | Only ever copied onto itself, so it stays 0. The shared AI compares a shouting ally's combat zone with this slot where it looks like number 7 was meant. | 1 | 15 | 0 |
 | 6 | SW_NUMBER_ROUND_COUNTER | Named, unused. | 0 | 0 | 0 |
 | 7 | SW_NUMBER_COMBAT_ZONE | Combat zone the creature belongs to, taken from the end of the zone trigger's tag. | 234 | 15 | 0 |
-| 8 | SW_NUMBER_HEALERAI_THRESHOLD | Healer AI threshold. Also reused for hit counters, race health and party-leader handling. **The game sets it to 0 when some creatures leave combat.** | 73 | 70 | 0 |
+| 8 | SW_NUMBER_HEALERAI_THRESHOLD | Healer AI threshold. Also reused for hit counters, race health and party-leader handling. **The game sets it to 0 when a party member leaves combat.** | 73 | 70 | 0 |
 | 9 | SW_NUMBER_HEALERAI_PERCENTAGE | Healer AI percentage. Also a counter, and party-leader facing. | 67 | 67 | 0 |
 | 10 | SW_NUMBER_COOLDOWN | Turret: rounds since it last fired. | 64 | 64 | 0 |
 | 11 | SW_NUMBER_COOLDOWN_FIRE | Turret: rounds needed before it fires. | 154 | 63 | 0 |
@@ -267,7 +267,7 @@ Slots 110–159 do not appear in any script, dialogue or include file.
 | 28 | Number | Never used, in the designers' range. **Best free number.** |
 | 6 | Number | Never used. Named as a round counter. |
 
-If two free numbers are not enough, 17, 19, 21–24, 26, 27, 30 and 31 are each used on only a few objects (see the appendix), so they are safe on any other object. Avoid 8 and 15 on creatures: the game can reset 8, and the AI reads and clears 15.
+If two free numbers are not enough, 17, 19, 21–24, 26, 27, 30 and 31 are each used on only a few objects (see the appendix), so they are safe on any other object. Avoid 8 and 15 on creatures: the game resets 8 on party members, and the AI reads and clears 15.
 
 Because each object has its own table, the AI slots are also free on objects that don't run the AI, such as doors, triggers, the area and the module. A new object that runs only your own scripts has the whole table free. The one built-in exception is boolean 94 on datapads.
 

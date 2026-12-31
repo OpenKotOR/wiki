@@ -54,7 +54,7 @@ Almost nothing. The only known built-in use is a debug readout that shows boolea
 
 ## Booleans
 
-A general story flag's meaning belongs to the object it sits on; the appendix lists where each one is used. "Set" and "Read" count the different shipped scripts that do so. The shared AI is built into many scripts, so AI slots show high counts.
+A general story flag's meaning belongs to the object it sits on; the appendix lists where each one is used. "Set" and "Read" count the shipped scripts that do so, by name. The shared AI is built into many scripts, so AI slots show high counts.
 
 | Slot | Name | What it means | Set | Read |
 |---:|---|---|---:|---:|

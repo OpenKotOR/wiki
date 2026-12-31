@@ -209,7 +209,7 @@ Items are stored in full. There is no reference to the item's template, so chang
 | `Description`, `DescIdentified` | CExoLocString | Descriptions |
 | `StackSize` | WORD | Number in the stack |
 | `Charges`, `MaxCharges` | BYTE | Charges left and maximum |
-| `Cost`, `AddCost` | DWORD | Price and added price |
+| `Cost`, `AddCost` | DWORD | Cost in credits. The games only read `AddCost` |
 | `Upgrades` | DWORD | Installed upgrades |
 | `UpgradeLevel` | BYTE | KotOR II only |
 | `UpgradeSlot0` to `UpgradeSlot5` | INT | KotOR II only. A slot is left out when its value is 0 |

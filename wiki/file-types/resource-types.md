@@ -66,7 +66,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2048 | 0x0800 | `.css` | — |  |
 | 2049 | 0x0801 | `.ccs` | — |  |
 | 2050 | 0x0802 | `.btm` | Merchant template (old) |  |
-| 2051 | 0x0803 | `.utm` | Merchant template | Yes |
+| 2051 | 0x0803 | `.utm` | [Merchant template](./utm.md) | Yes |
 | 2052 | 0x0804 | `.dwk` | [Door walkmesh](./wok.md) | Yes |
 | 2053 | 0x0805 | `.pwk` | [Placeable walkmesh](./wok.md) | Yes |
 | 2054 | 0x0806 | `.btg` | — |  |

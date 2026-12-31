@@ -155,7 +155,7 @@ Three floats: X, Y, Z.
 | [UTD](utd.md) | Door template |
 | [UTE](ute.md) | Encounter template |
 | [UTI](uti.md) | Item template |
-| UTM | Merchant template |
+| [UTM](utm.md) | Merchant template |
 | [UTP](utp.md) | Placeable template |
 | [UTS](uts.md) | Sound template |
 | [UTT](utt.md) | Trigger template |

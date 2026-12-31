@@ -14,9 +14,9 @@ Each row of `baseitems.2da` is a kind of item, such as a long sword or a medium 
 | `itemclass` | Start of the model and icon names |
 | `itemtype` | Group of the item. Armor classes 4 to 9 are 31 to 36, and lightsabers are 39 to 41. |
 | `stacking` | Largest number of items in one stack |
-| `basecost` | Multiplier for the price |
+| `basecost` | Meant as a multiplier for the price, but it has no effect on prices in either game |
 | `itemmultiplier` | `2` for melee weapons, lightsaber crystals and grenades, `1` for other items. Not read by either game. |
-| `storepanelsort` | Order in the store list |
+| `storepanelsort` | Order in a [shop](../../file-types/utm.md#stock) |
 | `invsoundtype` | Sound when the item is moved in the inventory |
 | `container` | `0` for every item |
 | `chargesstarting` | `0` for every item |

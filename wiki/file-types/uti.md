@@ -17,8 +17,8 @@ A UTI doesn't contain everything about an item. Damage, range, weight, equipment
 | `DescIdentified` | CExoLocString | Description after the item is identified |
 | `Tag` | CExoString | Tag that scripts use to find the item |
 | `Charges` | BYTE | Number of charges |
-| `Cost` | DWORD | Not read by either game, which work out the cost from the base item and its properties |
-| `AddCost` | DWORD | Extra cost added to the calculated cost |
+| `Cost` | DWORD | Not read by either game. They use `AddCost` instead |
+| `AddCost` | DWORD | Cost of the item in credits, before a [shop](utm.md#prices) changes it. 0 counts as 1 |
 | `Stolen` | BYTE | 1 if the item is stolen |
 | `StackSize` | WORD | Number of items in the stack |
 | `Plot` | BYTE | 1 if the item is a plot item |
@@ -62,7 +62,7 @@ The `subtyperesref` column of `itempropdef.2da` names the subtype table for each
 
 ## Items in Save Games
 
-A [save game](sav.md) stores a full copy of each item, not a link to its template. The copy has the fields above, except for `TemplateResRef`, `PaletteID` and `Comment`. `Identified` is always saved as 1, and `Cost` holds the calculated cost. These fields are added:
+A [save game](sav.md) stores a full copy of each item, not a link to its template. The copy has the fields above, except for `TemplateResRef`, `PaletteID` and `Comment`. `Identified` is always saved as 1, and `Cost` holds the cost that the game uses, which is 0 for a plot item. These fields are added:
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -92,7 +92,7 @@ Each property in a saved item also has these fields:
 Other files refer to a UTI by name:
 
 - `EquippedRes` in a [creature's](utc.md) equipment list
-- `InventoryRes` in the inventory lists of creatures, [placeables](utp.md) and merchants
+- `InventoryRes` in the inventory lists of creatures, [placeables](utp.md) and [merchants](utm.md)
 
 Scripts create items with `CreateItemOnObject`, using the name of the template.
 

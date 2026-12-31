@@ -1,6 +1,6 @@
 # emotion.2da
 
-Names of the emotions that a speaker can show. The `Emotion` field of a [dialogue](../../file-types/dlg.md) line chooses a row.
+Names of the emotions that a speaker can show. The `Emotion` field of a [dialogue](../../file-types/dlg.md) line chooses a row. For [alien voices](../../file-types/dlg.md#alien-voices), the name is also the column to use in [`alienvo.2da`](alienvo.md).
 
 ## Contents
 

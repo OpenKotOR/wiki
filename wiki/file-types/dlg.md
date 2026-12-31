@@ -12,6 +12,14 @@ A conversation starts at the first link in `StartingList` whose condition is tru
 
 Nodes are linked by position, so the same node can be reached from several places.
 
+A starting link is also passed over when its entry has a `Speaker` that the game can't find.
+
+### One-Line Conversations
+
+When the starting entry has no replies, or has a single reply that leads nowhere, the game doesn't open the conversation screen. It shows the line as floating text, runs the scripts of the entry and the reply, and ends.
+
+Set `ConversationType` to 2 to open the conversation screen anyway. In TSL, computer conversations (type 1) always open it too.
+
 ### Root Fields
 
 | Field | Type | Description | KotOR | TSL |
@@ -20,9 +28,9 @@ Nodes are linked by position, so the same node can be reached from several place
 | `ReplyList` | List | All replies | ☑ | ☑ |
 | `StartingList` | List | Links to the entries that can start the conversation | ☑ | ☑ |
 | `StuntList` | List | Models used in animated cutscenes (see [Stunt Actors](#stunt-actors)) | ☑ | ☑ |
-| `ConversationType` | INT | 0 for a normal conversation, 1 for a computer | ☑ | ☑ |
-| `ComputerType` | BYTE | Style of the computer screen | ☑ | ☑ |
-| `VO_ID` | CExoString | Folder for the voice-over files | ☑ | ☑ |
+| `ConversationType` | INT | 0 for a normal conversation, 1 for a computer, 2 for a conversation that is never shown as floating text (see [One-Line Conversations](#one-line-conversations)) | ☑ | ☑ |
+| `ComputerType` | BYTE | Computer screen to use: a row in [`comptypes.2da`](../odyssey-engine/2da/comptypes.md) | ☑ | ☑ |
+| `VO_ID` | CExoString | Voice-over name, for the toolset. Neither game reads it (see [Voice-Over](#voice-over)) | ☑ | ☑ |
 | `CameraModel` | ResRef | Model with the camera animations | ☑ | ☑ |
 | `AmbientTrack` | ResRef | Music to play during the conversation | ☑ | ☑ |
 | `EndConversation` | ResRef | Script to run when the conversation ends normally | ☑ | ☑ |
@@ -35,8 +43,8 @@ Nodes are linked by position, so the same node can be reached from several place
 | `DelayEntry` | DWORD | Default delay before entries | ☑ | ☑ |
 | `DelayReply` | DWORD | Default delay before replies | ☑ | ☑ |
 | `NumWords` | DWORD | Word count, for the toolset | ☑ | ☑ |
-| `AlienRaceOwner` | INT | Alien voice of the conversation's owner | ☐ | ☑ |
-| `PostProcOwner` | INT | Voice processing for the conversation's owner | ☐ | ☑ |
+| `AlienRaceOwner` | INT | Alien voice of the conversation's owner (see [Alien Voices](#alien-voices)) | ☐ | ☑ |
+| `PostProcOwner` | INT | Voice processing for the conversation's owner. Not read by the game | ☐ | ☑ |
 | `RecordNoVO` | INT | Voice recording note, for the toolset | ☐ | ☑ |
 | `NextNodeID` | INT | Next free node ID, for the toolset | ☐ | ☑ |
 | `DeletedVOFiles` | CExoString | Voice recording note, for the toolset | ☐ | ☑ |
@@ -53,17 +61,17 @@ Entries and replies have the same fields, except that only entries have `Speaker
 | `Text` | CExoLocString | The line | ☑ | ☑ |
 | `Speaker` | CExoString | Tag of the speaker. Empty for the conversation's owner. Entries only | ☑ | ☑ |
 | `Listener` | CExoString | Tag of the listener. Empty for the player | ☑ | ☑ |
-| `VO_ResRef` | ResRef | Voice-over file | ☑ | ☑ |
-| `Sound` | ResRef | Sound file. If this is empty, `VO_ResRef` is used | ☑ | ☑ |
+| `VO_ResRef` | ResRef | Voice-over file. KotOR only uses it when `Sound` is empty | ☑ | ☑ |
+| `Sound` | ResRef | Sound file. In TSL files too, but TSL doesn't read it | ☑ | ☑ |
 | `SoundExists` | BYTE | Whether the sound file exists | ☑ | ☑ |
 | `Delay` | DWORD | Time to stay on this node, in **seconds**. 0xFFFFFFFF uses the length of the voice-over or a default | ☑ | ☑ |
 | `WaitFlags` | DWORD | What to wait for before moving on (see [Wait Flags](#wait-flags)) | ☑ | ☑ |
 | `Comment` | CExoString | Toolset comment | ☑ | ☑ |
 | `NodeUnskippable` | INT | 1 if the player can't skip this line | ☐ | ☑ |
-| `AlienRaceNode` | INT | Alien voice for this line | ☐ | ☑ |
-| `PostProcNode` | INT | Voice processing for this line | ☐ | ☑ |
-| `Emotion` | INT | Expression of the speaker | ☐ | ☑ |
-| `FacialAnim` | INT | Facial animation of the speaker | ☐ | ☑ |
+| `AlienRaceNode` | INT | Alien voice for this line (see [Alien Voices](#alien-voices)) | ☐ | ☑ |
+| `PostProcNode` | INT | Voice processing for this line. Not read by the game | ☐ | ☑ |
+| `Emotion` | INT | Row in [`emotion.2da`](../odyssey-engine/2da/emotion.md). Chooses the tone of an alien voice | ☐ | ☑ |
+| `FacialAnim` | INT | Row in [`facialanim.2da`](../odyssey-engine/2da/facialanim.md) | ☐ | ☑ |
 | `NodeID` | INT | Node ID, for the toolset | ☐ | ☑ |
 | `RecordVO`, `RecordNoVOOverri` | INT | Voice recording notes, for the toolset | ☐ | ☑ |
 | `VOTextChanged`, `Changed` | BYTE | Voice recording notes, for the toolset | ☐ | ☑ |
@@ -118,7 +126,7 @@ The structs in `StartingList`, `RepliesList` and `EntriesList` are links to othe
 | `Active` | ResRef | Condition script. If empty, the link always passes | ☑ | ☑ |
 | `IsChild` | BYTE | 1 if the toolset shows this as a link to a node that belongs elsewhere. Not in `StartingList` | ☑ | ☑ |
 | `LinkComment` | CExoString | Toolset comment. Only when `IsChild` is 1 | ☑ | ☑ |
-| `DisplayInactive` | BYTE | Reply links only. 1 to show the reply even when its condition fails | ☑ | ☑ |
+| `DisplayInactive` | BYTE | Reply links only. 1 to show the reply even when its condition fails. Not in any of the games' files | ☑ | ☑ |
 | `Param1` to `Param5` | INT | Number parameters for `Active` | ☐ | ☑ |
 | `ParamStrA` | CExoString | Text parameter for `Active` | ☐ | ☑ |
 | `Not` | BYTE | 1 to reverse the result of `Active` | ☐ | ☑ |
@@ -219,7 +227,18 @@ A pair of hash signs (`##`) splits a long line into parts, up to eight. The firs
 
 ## Voice-Over
 
-`VO_ID` names the folder for the conversation's voice-over, and `Sound` or `VO_ResRef` names the file for each line. TSL keeps the files in `StreamVoice/<module>/<VO_ID>/`. See [Audio Files](audio-files.md).
+`Sound` or `VO_ResRef` names the file for each line. The games work out the folder from the file name, and `VO_ID` plays no part. See [Voice-Over Folders](audio-files.md#voice-over-folders).
+
+### Alien Voices
+
+TSL can give a line a stock alien voice from [`alienvo.2da`](../odyssey-engine/2da/alienvo.md):
+
+- The row is `AlienRaceNode`. If that is 0 and `Speaker` is empty, it is `AlienRaceOwner`.
+- The column is the one with the same name as the `Emotion` row of `emotion.2da`.
+
+If the row is above 0 and that cell has a sound, the game plays it **instead of** `VO_ResRef`. Otherwise it plays `VO_ResRef`.
+
+### Mouth Movements
 
 Each voice-over file can have a [LIP file](lip.md) with the same name for the speaker's mouth movements.
 

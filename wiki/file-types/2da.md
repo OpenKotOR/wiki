@@ -2,7 +2,7 @@
 
 A 2DA file is a table of text values with named columns and labelled rows. *Star Wars: Knights of the Old Republic* (KotOR) and *The Sith Lords* (TSL) use them for most of their rules and settings, such as base items, classes and appearances. See the [2DA reference](../odyssey-engine/2da/index.md) for the contents of each table.
 
-The 2DA files in the games' archives are all in the binary `V2.b` layout described here. All values are little-endian.
+The 2DA files in the games' archives are all in the binary `V2.b` layout described here. A few in KotOR use a [different separator](#null-separated-tables). All values are little-endian.
 
 ## File Structure
 
@@ -28,6 +28,10 @@ Each label is followed by a tab. There is **no null byte** after the last label,
 
 Labels are usually the row number, but not always: 20 of the 209 tables in KotOR and 57 of the 424 in TSL have labels that don't match. When another file refers to a row, it means the position of the row, counting from 0.
 
+### Null-Separated Tables
+
+KotOR's `rims/global.rim` and `rims/miniglobal.rim` each hold 13 tables, including `appearance`, `baseitems` and `placeables`, with a null byte in place of every tab. The column names then end at an empty name (two null bytes in a row). Everything else is the same as in the normal copy of the table, so a reader should accept either separator.
+
 ### Cell Offsets
 
 One 16-bit offset for each cell, row by row (`rows × columns` in total). Each is a byte offset from the start of the cell data. Cells with the same value can share an offset.
@@ -47,16 +51,25 @@ import struct
 def read_2da(data):
     if data[:9] != b"2DA V2.b\n":
         raise ValueError("not a binary 2DA")
-    end = data.index(b"\0", 9)
-    columns = data[9:end].decode("cp1252").split("\t")[:-1]
-    pos = end + 1
+
+    def read_name(pos):
+        end = pos
+        while data[end] not in b"\t\0":
+            end += 1
+        return data[pos:end].decode("cp1252"), end + 1
+
+    columns = []
+    pos = 9
+    while data[pos] != 0:
+        name, pos = read_name(pos)
+        columns.append(name)
+    pos += 1
     (rows,) = struct.unpack_from("<I", data, pos)
     pos += 4
     labels = []
     for _ in range(rows):
-        end = data.index(b"\t", pos)
-        labels.append(data[pos:end].decode("cp1252"))
-        pos = end + 1
+        label, pos = read_name(pos)
+        labels.append(label)
     cells = rows * len(columns)
     offsets = struct.unpack_from(f"<{cells}H", data, pos)
     pos += cells * 2 + 2

@@ -1,6 +1,6 @@
 # alienvo.2da
 
-Sound files for alien speech. Each row is a type of speaker and each column is a tone and length. The `AlienRaceNode` and `AlienRaceOwner` fields of a [dialogue](../../file-types/dlg.md) choose a row.
+Sound files for alien speech. Each row is a type of speaker and each column is a tone and length. The `AlienRaceNode` and `AlienRaceOwner` fields of a [dialogue](../../file-types/dlg.md) choose a row, and `Emotion` chooses the column. See [Alien Voices](../../file-types/dlg.md#alien-voices).
 
 ## Contents
 

@@ -257,6 +257,8 @@ TSL can give a line a stock alien voice from [`alienvo.2da`](../odyssey-engine/2
 
 If the row is above 0 and that cell has a sound, the game plays it **instead of** `VO_ResRef`. Otherwise it plays `VO_ResRef`.
 
+The cell holds the start of the file name. The game adds 1, 2 or 3 at random, so `AVO_ChandAngL` plays `AVO_ChandAngL1`, `AVO_ChandAngL2` or `AVO_ChandAngL3`. A new set of voices needs all three files.
+
 ### Mouth Movements
 
 Each voice-over file can have a [LIP file](lip.md) with the same name for the speaker's mouth movements.

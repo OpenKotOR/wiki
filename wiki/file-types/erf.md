@@ -79,7 +79,7 @@ When the same resource is in several places, the games use the first one found:
 1. Loose files, such as those in the `Override` folder
 2. `patch.erf` in the game's main folder
 3. [RIM files](rim.md)
-4. The module's `.mod`, or its `_dlg.erf` in TSL
+4. The module's `.mod`, or its `_dlg.erf` in TSL, and the [texture packs](tpc.md#texture-packs)
 5. The [BIF archives](bif.md)
 
 If two places in the same step have the resource, the one that the game opened last is used.

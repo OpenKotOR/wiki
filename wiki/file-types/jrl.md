@@ -80,4 +80,6 @@ Quests with the same priority or planet are sorted by date. TSL's files still se
 
 A saved game only stores each quest's tag and the number of its current entry. The text comes from `global.jrl` each time the game is loaded, so changes to it also show up in existing saved games.
 
+KotOR shows the text exactly as it is written, so tokens such as `<FullName>` aren't replaced. TSL does replace them.
+
 Because there is only one file, two mods that each include their own `global.jrl` can't both work. Their quests have to be merged into one file.

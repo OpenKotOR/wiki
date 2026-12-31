@@ -131,7 +131,7 @@ A locked container can also be attacked, unless `Plot` is 1. When it runs out of
 
 A placeable that isn't a container is destroyed when it runs out of hit points.
 
-In TSL, a mine can also blow a locked container open, unless `NotBlastable` is 1.
+In TSL, a mine can also blow a locked container open, unless `NotBlastable` is 1. The roll is 20, plus a twentieth of the Demolitions skill rounded down, plus a value that comes from the mine. It has to reach the container's lock difficulty.
 
 ## Scripts
 

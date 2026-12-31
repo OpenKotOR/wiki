@@ -120,6 +120,8 @@ Some textures are the same size in all three packs.
 
 The Texture Quality setting picks a row of `texpacks.2da`, which names the pack to load: 0 is low, 1 is medium and 2 is high. The interface pack is the same for all three.
 
+The pack is opened when the game starts, before any module. A texture in a module's `.mod` file therefore normally replaces the one in the pack. If the player changes the Texture Quality setting, the new pack is opened after the `.mod` and wins until another module is loaded.
+
 Lightmaps are separate. TSL stores them as TPC files in `lightmaps.bif`, while KotOR stores them as TGA images with [TXI](txi.md) files.
 
 ## Example

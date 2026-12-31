@@ -14,7 +14,7 @@ An area needs other files too. The [LYT](lyt.md) file places its rooms, the [VIS
 |-------|------|-------------|
 | `Name` | CExoLocString | Name shown to the player |
 | `Tag` | CExoString | Tag that scripts use to find the area. The games change it to lower case |
-| `Flags` | DWORD | Bit 1 marks an interior, which has no weather. See [Weather](#weather) |
+| `Flags` | DWORD | Bit 1 marks an interior, which has no weather. See [Weather](#weather). Bits 1 and 2 also change how well creatures [hear through walls](#hearing) |
 | `CameraStyle` | INT | Row of [camerastyle.2da](../odyssey-engine/2da/camerastyle.md) |
 | `DefaultEnvMap` | ResRef | Default environment map texture. Used by three KotOR areas and empty in all of TSL's |
 | `AlphaTest` | FLOAT | Threshold for the alpha test. 0.2 in most areas |
@@ -22,6 +22,7 @@ An area needs other files too. The [LYT](lyt.md) file places its rooms, the [VIS
 | `Unescapable` | BYTE | 1 to stop the player from changing the party. See [Leaving the Area](#leaving-the-area) |
 | `DisableTransit` | BYTE | TSL only. 1 to turn off travel from the map screen |
 | `RestrictMode` | BYTE | 1 to take the party out of stealth. Not in any of the games' files |
+| `ModListenCheck` | INT | Added to creatures' rolls to [hear](#hearing) someone in stealth. 0 in every area |
 
 ### Light and Fog
 
@@ -98,7 +99,7 @@ See [Stealth Experience](#stealth-experience-bonus).
 
 The games load these, but nothing was found that uses them:
 
-- `ModSpotCheck` and `ModListenCheck`, which are 0 in every area
+- `ModSpotCheck`, which is 0 in every area
 - `SunShadows` and `MoonShadows`
 - `ID`, `Creator_ID` and `Version`
 - `LightingScheme`, `NoRest`, `Comments` and `Expansion_List`
@@ -122,6 +123,17 @@ Dynamic objects such as characters are also lit by `DynAmbientColor` and by the 
 `ShadowOpacity` is divided by 100, so 205 becomes 2.05 and 50 becomes 0.5.
 
 The script function `SetAreaFogColor` changes the fog color during play. None of the games' scripts use it.
+
+## Hearing
+
+A creature can notice someone in stealth by sight or by hearing. `ModListenCheck` is added to every hearing roll in the area, so a negative number makes stealth easier.
+
+A wall or object between the two makes hearing harder:
+
+| `Flags` | Effect |
+|---------|--------|
+| Bit 1 or 2 set | Takes 2 off the roll |
+| Neither set | Takes 5 off the roll for each metre of thickness |
 
 ## Weather
 

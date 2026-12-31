@@ -68,7 +68,7 @@ Without a supermodel, the node count is normally the number of names in the mode
 |--------|------|------|-------------|
 | 0x00 | 80 | - | [Geometry header](#geometry-header-80-bytes) |
 | 0x50 | 1 | UInt8 | [Classification](#classification) |
-| 0x51 | 1 | UInt8 | 0, 2 or 4. Models with 2 store animation orientations [uncompressed](#orientation-keys). 4 is found on some placeables and doors, purpose unknown |
+| 0x51 | 1 | UInt8 | 0, 2 or 4. Models with 2 store animation orientations [uncompressed](#orientation-keys). 4 is only found on models with the placeable classification, and no effect was found in KotOR |
 | 0x52 | 1 | UInt8 | Purpose unknown, 0 in the game files |
 | 0x53 | 1 | UInt8 | Fog: 1 in nearly all models |
 | 0x54 | 4 | UInt32 | *Runtime* |
@@ -492,10 +492,12 @@ The game can load this type, but none of the game models checked use it.
 | 0x98 | 4 | UInt32 | [Dynamic type](#dynamic-type) |
 | 0x9C | 4 | UInt32 | Affects dynamic objects, even when the dynamic type is 0 |
 | 0xA0 | 4 | UInt32 | Casts shadows |
-| 0xA4 | 4 | UInt32 | Generates a flare. 0 in all the game files, even for lights with flare textures |
+| 0xA4 | 4 | UInt32 | Generates a flare. 0 in all the game files, and [not needed for flares](#light-nodes) |
 | 0xA8 | 4 | UInt32 | Fading light: 1 = fades in when it comes into use, 0 = appears at full brightness |
 
 Colour, radius and brightness are set by [controllers](#lights).
+
+A light has flares if its list of flare colour shifts isn't empty. The games don't check the "generates a flare" field.
 
 Flares are drawn only while the camera is within the flare radius, and get smaller and dimmer towards its edge. The size, position, colour shift and texture lists have one entry per flare.
 

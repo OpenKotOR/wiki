@@ -173,6 +173,8 @@ Both games also read these commands:
 | `forcecyclespeed`, `anglecyclespeed` | Number, for `water` textures. How fast the strength and direction of the waves change, in degrees per second. The defaults are about 57.3 and 2.86 |
 | `channelscale0` to `channelscale3`, `channeltranslate0` to `channeltranslate3` | Number, 0 or more. Sets one value of `channelscale` or `channeltranslate`. If the list hasn't been given, the other three values become 1 |
 
+In KotOR, `envmapalpha` and `maptexelstopixels` have no effect, and `temporary` only leaves the texture out of the game's count of texture memory.
+
 ### Commands With No Effect
 
 These commands are in the games' own files, but neither game reads them:

@@ -30,4 +30,4 @@ Every placeable object, with its model, sounds and behaviour. The `Appearance` f
 | `hostile` | Both | `0` or `1` |
 | `noncull` | Both | `0` or `1` |
 | `ignorestatichitcheck` | Both | `0` or `1` |
-| `usesearch` | KotOR II | `0` or `1` |
+| `usesearch` | KotOR II | `0` or `1`. With 1, the action to open the placeable is called "Search" |

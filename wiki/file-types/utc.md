@@ -59,7 +59,7 @@ The games add the Constitution modifier to vitality once for each level. The res
 | `Plot` | BYTE | 1 if the creature can't be damaged |
 | `Min1HP` | BYTE | 1 if the creature's vitality can't go below 1 |
 | `Disarmable` | BYTE | 1 if the creature can be disarmed |
-| `Interruptable` | BYTE | 1 if a conversation with the creature can be interrupted |
+| `Interruptable` | BYTE | Meant to say whether a conversation with the creature can be interrupted. KotOR loads it but never uses it |
 | `PartyInteract` | BYTE | 1 if companions can talk to the creature themselves. If 0, the main character takes over when a companion starts the conversation |
 | `NotReorienting` | BYTE | 1 if the creature doesn't turn to face the person talking to it |
 
@@ -70,10 +70,10 @@ KotOR doesn't read these fields.
 | Field | Type | Description |
 |-------|------|-------------|
 | `MultiplierSet` | BYTE | Row in [`autobalance.2da`](../odyssey-engine/2da/autobalance.md) (see [Level Scaling](#level-scaling)) |
-| `BlindSpot` | FLOAT | Width in degrees of the area behind the creature where it is worse at spotting hidden characters. It takes a penalty of 10 there |
+| `BlindSpot` | FLOAT | Width in degrees of the area behind the creature where it is worse at spotting hidden characters. It takes a penalty of 10 there. 120 if missing |
 | `Hologram` | BYTE | 1 to draw the creature as a hologram |
 | `WillNotRender` | BYTE | 1 to make the creature invisible |
-| `IgnoreCrePath` | BYTE | 1 if the creature doesn't block the path of others |
+| `IgnoreCrePath` | BYTE | 1 if the creature and others can walk through each other. It ignores creatures in its way, and they ignore it |
 
 ### Lists
 

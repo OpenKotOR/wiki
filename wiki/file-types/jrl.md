@@ -20,7 +20,7 @@ The file has one list, `Categories`, with an entry for each quest. KotOR has 101
 | `Priority` | DWORD | Used to [sort](#order-in-the-journal) the journal. 0 is the highest priority, and the games' files use 0 to 4 |
 | `PlanetID` | INT | Row in [`planetary.2da`](../odyssey-engine/2da/planetary.md). The planet's name is shown above the entry's text. -1 for no planet |
 | `PlotIndex` | INT | Row in [`plot.2da`](../odyssey-engine/2da/plot.md), used to work out [experience](#experience). -1 for none |
-| `Picture` | WORD | Only in two of KotOR's quests, always 65535. The games load it, but nothing was found that shows it |
+| `Picture` | WORD | Only in two of KotOR's quests, always 65535. The games load it, but their journal screens don't show it |
 | `Comment` | CExoString | Note for the file's author. The games don't use it |
 
 ### Entries

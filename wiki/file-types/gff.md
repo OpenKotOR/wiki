@@ -151,7 +151,7 @@ Three floats: X, Y, Z.
 | ITP | Toolset palette |
 | JRL | Journal |
 | PTH | Path points |
-| UTC | Creature template |
+| [UTC](utc.md) | Creature template |
 | UTD | Door template |
 | UTE | Encounter template |
 | [UTI](uti.md) | Item template |

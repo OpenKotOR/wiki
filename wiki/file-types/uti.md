@@ -91,7 +91,7 @@ Each property in a saved item also has these fields:
 
 Other files refer to a UTI by name:
 
-- `EquippedRes` in a creature's equipment list
+- `EquippedRes` in a [creature's](utc.md) equipment list
 - `InventoryRes` in the inventory lists of creatures, placeables and merchants
 
 Scripts create items with `CreateItemOnObject`, using the name of the template.

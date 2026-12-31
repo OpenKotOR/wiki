@@ -169,9 +169,9 @@ The archive follows the standard [ERF layout](erf.md). Its header reads `MOD V1.
 | `{module}.sav` | [ERF](erf.md) | State of one visited module, such as `END_M01AA.sav` |
 | `INVENTORY.res` | [GFF](gff.md), `INV ` | Items in the party inventory |
 | `REPUTE.fac` | [GFF](gff.md), `FAC ` | Factions and their standings |
-| `AVAILNPC0.utc` to `AVAILNPC8.utc` | [GFF](gff.md), `UTC ` | Companions who have joined. Up to `AVAILNPC11.utc` in KotOR II |
-| `AVAILPUP0.utc` to `AVAILPUP2.utc` | [GFF](gff.md), `UTC ` | Puppets. KotOR II only |
-| `PC.utc` | [GFF](gff.md), `UTC ` | The main character, stored when the player switches to playing as a companion |
+| `AVAILNPC0.utc` to `AVAILNPC8.utc` | [UTC](utc.md) | Companions who have joined. Up to `AVAILNPC11.utc` in KotOR II |
+| `AVAILPUP0.utc` to `AVAILPUP2.utc` | [UTC](utc.md) | Puppets. KotOR II only |
+| `PC.utc` | [UTC](utc.md) | The main character, stored when the player switches to playing as a companion |
 
 ### Module Saves
 

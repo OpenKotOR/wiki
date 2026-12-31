@@ -101,6 +101,7 @@ The difficulties come from the mine's row in `traps.2da`: `detectdcmod` for find
 - Failing to disarm by more than 10, or to recover by more than 5, sets off the mine.
 - A mine with a difficulty above 35 in KotOR, or above 65 in TSL, can't be disarmed at all.
 - The party can always disarm or recover its own mines.
+- The party can't set another mine in an area that already has 15 of its own.
 - TSL also gives experience for disarming or recovering other mines.
 
 ## Scripts

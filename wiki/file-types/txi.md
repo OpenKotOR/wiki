@@ -24,14 +24,16 @@ The tables below list the commands found in the games' own textures, along with 
 | Command | Values used | Default | Description |
 |---------|-------------|---------|-------------|
 | `mipmap` | 0 | 1 | 0 turns mipmaps off |
-| `downsamplemin` | 0 | 0 | The fewest times the texture is halved in size to save memory |
-| `downsamplemax` | 0 | 15 | The most times the texture can be halved in size to save memory. 0 keeps it at full size |
+| `downsamplemin` | 0 | 0 | The fewest times to count the texture as halved in size. See below |
+| `downsamplemax` | 0 | 15 | The most times to count the texture as halved in size. See below |
 | `filter` | 0, 1 | 1 | 0 turns texture filtering off, which gives sharp-edged pixels |
 | `clamp` | 0, 3 | 0 | Stops the texture from repeating: 1 horizontally, 2 vertically, 3 in both directions |
 | `decal` | 0, 1 | 0 | 1 makes surfaces with this texture start fully lit instead of using the model's own light colour |
 | `blending` | `additive`, `punchthrough`, `default` | None | How the texture is blended with what is behind it |
 | `defaultwidth` | 16, 32 | 2 | Width of a [generated texture](#animation) that has no image of its own |
 | `defaultheight` | 14, 16, 32 | 2 | Height of a generated texture that has no image of its own |
+
+`downsamplemin` and `downsamplemax` only change the games' count of texture memory. The games were meant to shrink textures when memory ran low, but they never shrink the image itself, so these commands don't change how a texture looks.
 
 `blending additive` suits glows, lights and fire. `blending punchthrough` suits textures with hard-edged holes, such as grates and leaves. `default` does nothing.
 
@@ -173,7 +175,7 @@ Both games also read these commands:
 | `forcecyclespeed`, `anglecyclespeed` | Number, for `water` textures. How fast the strength and direction of the waves change, in degrees per second. The defaults are about 57.3 and 2.86 |
 | `channelscale0` to `channelscale3`, `channeltranslate0` to `channeltranslate3` | Number, 0 or more. Sets one value of `channelscale` or `channeltranslate`. If the list hasn't been given, the other three values become 1 |
 
-`envmapalpha` and `maptexelstopixels` have no effect in either game. In KotOR, `temporary` only leaves the texture out of the game's count of texture memory.
+`envmapalpha` and `maptexelstopixels` have no effect in either game. `temporary` only leaves the texture out of the games' count of texture memory.
 
 ### Commands With No Effect
 

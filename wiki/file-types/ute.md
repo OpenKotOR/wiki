@@ -169,5 +169,6 @@ Each entry in `SpawnPointList` is a position in the area, not relative to the en
 ## Technical Notes
 
 - Make sure every creature in the list exists. If a template is missing, the encounter gets stuck on it: the creatures after it never appear, and the encounter may never end.
+- `CreateObject` can't make encounters. They have to be placed in the area's GIT file.
 - In TSL, an encounter with fewer creatures than spawn points puts them all at one point instead of spreading them out.
 - Some of the games' templates have repeat settings that do nothing. TSL's `g_drdassagrou001` has `Reset` set to 1 but `SpawnOption` set to 0, and KotOR's `k38b_tukata` has unlimited `Respawns` but `Reset` set to 0. Neither repeats by itself.

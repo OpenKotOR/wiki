@@ -33,7 +33,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2011 | 0x07DB | `.mod` | [Module archive](./erf.md) |  |
 | 2012 | 0x07DC | `.are` | [Area properties](./are.md) | Yes |
 | 2013 | 0x07DD | `.set` | Tileset |  |
-| 2014 | 0x07DE | `.ifo` | Module information | Yes |
+| 2014 | 0x07DE | `.ifo` | [Module information](./ifo.md) | Yes |
 | 2015 | 0x07DF | `.bic` | Player character | Yes |
 | 2016 | 0x07E0 | `.wok` | [Area walkmesh](./wok.md) | Yes |
 | 2017 | 0x07E1 | `.2da` | [Data table](./2da.md) | Yes |

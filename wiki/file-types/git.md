@@ -88,7 +88,7 @@ These fields are in `AreaProperties`:
 | `AmbientSndDayVol`, `AmbientSndNitVol` | INT | Volume of the background sound, from 0 to 127 |
 | `EnvAudio` | INT | Not read. Echo is set for each room in the [ARE](are.md#eax-presets) file |
 
-The day values also play at dawn, and the night values at dusk. The time comes from the module's clock, not from `IsNight` in the ARE file. Nearly all of the games' areas use the same music and sounds for both.
+The day values also play at dawn, and the night values at dusk. The time comes from the [module's clock](ifo.md#time-of-day), not from `IsNight` in the ARE file. Nearly all of the games' areas use the same music and sounds for both.
 
 When combat ends, the games play a short piece from the `stinger` columns of the battle music's row, if it has one. The normal music then starts again.
 

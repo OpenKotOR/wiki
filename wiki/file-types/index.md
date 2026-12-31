@@ -8,6 +8,7 @@
 - [ERF](./erf.md)
 - [GFF](./gff.md)
 - [GIT](./git.md)
+- [IFO](./ifo.md)
 - [KEY](./key.md)
 - [LIP](./lip.md)
 - [LTR](./ltr.md)

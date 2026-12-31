@@ -147,7 +147,7 @@ Three floats: X, Y, Z.
 | FAC | Factions |
 | [GIT](git.md) | Objects placed in an area |
 | GUI | Interface layout |
-| IFO | Module information |
+| [IFO](ifo.md) | Module information |
 | ITP | Toolset palette |
 | JRL | Journal |
 | PTH | Path points |

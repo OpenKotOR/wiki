@@ -93,6 +93,8 @@ Without the key, the Security skill can open the lock, unless `KeyRequired` is 1
 - The Security rank
 - The bonus from a security item, if one is used. The item is used up even if the attempt fails
 
+If `preciseuse` is 1 in the door's row of [`genericdoors.2da`](../odyssey-engine/2da/genericdoors.md), the character lines up with the door first. They walk to within 0.1 metres of the spot in front of it, turn to face it and wait half a second. If that spot is blocked, they stop at the usual distance, which is at least 0.75 metres, then turn and wait. An unlocked door skips all of this. Nearly every row in both games has it set to 1.
+
 A locked door can also be attacked until it breaks, unless `Plot` is 1.
 
 TSL adds two more ways. A character holding a lightsaber can cut the door open, again unless `Plot` is 1. A mine can blow it open, unless `NotBlastable` is 1. TSL also gives experience for opening a lock with Security.
@@ -159,6 +161,7 @@ If a door is linked to another door, opening or closing one does the same to the
 - Each door model has three [walkmeshes](wok.md), one for closed and one for each open direction. Which way it opens depends on the side that the person opening it stands on.
 - When a door with a link is destroyed, it stays in the area so that its link still works. Other doors are removed.
 - If `OnTrapTriggered` is empty, the games look for a script in a `MineScript` column of `traps.2da`. The table has no such column (its scripts are under `trapscript`), so a trapped door needs its own script.
+- In TSL, the difficulties of a trap on a door drift on Easy and Difficult. The game saves them with the 5 already taken off or added, then takes off or adds 5 again after loading. This doesn't happen on Normal. None of the games' door templates have a trap.
 - If `OnDamaged` is missing from the file, the door uses its `OnClosed` script instead.
 - If a template has `Invulnerable`, the games use it instead of `Plot`. The games' own templates only use `Plot`.
 - The games also read `SecretDoorDC` and `OnDialog`, which none of their templates have.

@@ -173,5 +173,6 @@ Unlike doors, the entries have no `Tag`. Every placeable made from a template ha
 
 - A placeable's [walkmesh](wok.md) is a PWK file with the same name as its model.
 - If `OnTrapTriggered` is empty, the games look for a script in a `MineScript` column of `traps.2da`. The table has no such column (its scripts are under `trapscript`), so a trapped placeable needs its own script.
+- In TSL, trap difficulties [drift on Easy and Difficult](utd.md#technical-notes) each time the game saves and loads them, as they do for doors. None of the games' placeable templates have a trap.
 - If a template has `Invulnerable`, the games use it instead of `Plot`. The games' own templates only use `Plot`.
 - The games also read `DieWhenEmpty`, which none of their templates have. If it is 1, a container is destroyed when someone closes it with nothing left inside.

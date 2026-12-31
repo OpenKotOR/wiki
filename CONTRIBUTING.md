@@ -21,30 +21,29 @@ Thank you for your interest in contributing to the OpenKotOR wiki! This document
 ### File Organization
 - All wiki content should be placed in the `wiki/` directory
 - Use subdirectories to organize related content
-- Follow the naming convention: `[a-z0-9\-]` (lowercase letters, numbers, and hyphens only)
+- Follow the [file naming convention](#file-naming-convention)
 - Use descriptive filenames that clearly indicate the content
 
 ### File Structure
 ```
 wiki/
 ├── index.md
-├── contributing-guidelines.md
 ├── file-types/
 │   ├── index.md
-│   ├── gff.md
 │   ├── 2da.md
+│   ├── gff.md
 │   └── ...
-├── modding-resources/
-│   ├── index.md
-│   ├── tutorials/
-│   └── best-practices/
 ├── games/
-│   ├── star-wars-knights-of-the-old-republic/
-│   ├── star-wars-knights-of-the-old-republic-the-sith-lords/
+│   ├── index.md
 │   └── ...
-└── development-tools/
+└── odyssey-engine/
     ├── index.md
-    └── parsers/
+    ├── 2da/
+    │   ├── index.md
+    │   └── ...
+    └── script-variables/
+        ├── index.md
+        └── ...
 ```
 
 ### Markdown Formatting
@@ -164,11 +163,13 @@ Include:
 - Use hyphens (-) to separate words
 - No spaces or special characters
 - Keep names descriptive but concise
+- Pages in `wiki/odyssey-engine/2da/` are named after their table, so they keep its underscores. Pages with a table's contents end in `-k1` or `-k2`
 
 ### Examples
 - `gff-file-format.md` ✅
 - `2da-array-format.md` ✅
 - `modding-tutorials.md` ✅
+- `cls_atk_1-k1.md` ✅ (contents of `cls_atk_1.2da` in KotOR)
 - `GFF_Format.md` ❌
 - `2DA Array Format.md` ❌
 - `modding_tutorials.md` ❌
@@ -177,9 +178,8 @@ Include:
 
 ### Questions
 - Check existing documentation first
-- Search for similar issues in pull requests
-- Ask questions in the Discord server
-- Create an issue for complex problems
+- Search the [issues](https://github.com/OpenKotOR/wiki/issues) and [pull requests](https://github.com/OpenKotOR/wiki/pulls)
+- Create an issue if you can't find an answer
 
 ### Resources
 - [Markdown Guide](https://www.markdownguide.org/)
@@ -188,9 +188,6 @@ Include:
 
 ## Recognition
 
-Contributors will be recognized in:
-- The acknowledgments section of relevant documentation
-- The project's contributor list
-- Release notes for significant contributions
+Contributors are listed on the repository's [contributors page](https://github.com/OpenKotOR/wiki/graphs/contributors).
 
 Thank you for contributing to the OpenKotOR wiki!

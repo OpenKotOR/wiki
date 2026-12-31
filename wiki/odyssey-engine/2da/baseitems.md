@@ -103,7 +103,7 @@ Each row of `baseitems.2da` is a kind of item, such as a long sword or a medium 
 | `2048` | Ion |
 | `4096` | Energy (blasters and lightsabers) |
 
-In KotOR, disruptors have `7`, which is the first three types together. In KotOR II they have `16`.
+In KotOR, disruptors have `7`, which is the first three types together. In KotOR II they have `16`, which [`iprp_damagetype.2da`](iprp_damagetype.md) calls Unstoppable. In KotOR the same value is acid damage.
 
 ## KotOR Rows
 

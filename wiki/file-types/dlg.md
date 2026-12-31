@@ -173,9 +173,10 @@ Most ordinary conversations use the last group. For example, 10038 is normal tal
 | 2 | Side view of the speaker and the listener |
 | 3 | Over the listener's shoulder, facing the speaker |
 | 4 | Animated camera, using `CameraModel` and `CameraAnimation` |
+| 5 | Leaves the camera where it is, and keeps the speaker and listener of the line before |
 | 6 | Camera placed in the area, chosen by `CameraID` |
 
-The value 5 also appears in the games' files. Its meaning isn't documented here.
+When a conversation has a `CameraModel` and a line's `CameraAnimation` is from 1000 to 1727, the animated camera plays whatever `CameraAngle` is. The games' own files use 4 for these lines.
 
 `CameraAnimation` uses the same numbers and `CUT` names as character animations, from 1000 to 1727. Placed cameras are in the `CameraList` of the area's GIT file.
 

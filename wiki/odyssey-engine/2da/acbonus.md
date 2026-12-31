@@ -41,7 +41,7 @@ Soldiers and Scouts get no bonus. The bonus for the other classes starts at 2 an
 | `jwm` | Jedi Weapon Master | 2 | 4 | 6 | 10 | 14 | 18 | 20 |
 | `tec` | Tech Specialist | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-In the last row (level 50), the values for `sld`, `sma`, `jwa` and `jma` don't follow on from the levels before.
+In the last row (level 50), two columns don't follow on from the levels before: `sld` jumps from 14 to 22, and `sma` drops from 20 to 14.
 
 ## Data Tables
 

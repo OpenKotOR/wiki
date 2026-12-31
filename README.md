@@ -15,14 +15,13 @@ OpenKotOR is a project dedicated to documenting, understanding, and developing t
 
 ### For Developers
 - Review the technical specifications in the file format documentation
-- Examine the parser libraries and tool source code
-- Contribute to the project by improving documentation or tools
+- Find tools and libraries in the other [OpenKotOR repositories](https://github.com/OpenKotOR)
+- Contribute by improving the documentation
 
 ## Community
 
-- **Discord Server** - Join our community for discussions and support
-- **GitHub Repository** - Contribute to the project or report issues
-- **Modding Forums** - Connect with other KotOR modders
+- [GitHub repository](https://github.com/OpenKotOR/wiki): contribute to the project or report issues
+- [Deadly Stream](https://deadlystream.com/): forums for KotOR modders
 
 ## Contributing
 

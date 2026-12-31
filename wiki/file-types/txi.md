@@ -15,7 +15,7 @@ blending additive
 
 Leave out any command you don't need. An option that isn't given has its default value.
 
-The tables below list the commands found in the games' own textures, along with the values used there. The games may support others.
+The tables below list the commands found in the games' own textures, along with the values used there. [Other Commands](#other-commands) lists the ones that the games support but their textures rarely or never use.
 
 ## Commands
 
@@ -26,22 +26,19 @@ The tables below list the commands found in the games' own textures, along with 
 | `mipmap` | 0 | Turns mipmaps off |
 | `downsamplemin` | 0 | Minimum amount to shrink the texture on low quality settings |
 | `downsamplemax` | 0 | Maximum amount to shrink the texture on low quality settings |
-| `compresstexture` | 0 | Turns texture compression off |
-| `filter` | 0 | Turns texture filtering off |
+| `filter` | 0, 1 | 0 turns texture filtering off |
 | `clamp` | 3 | Stops the texture from repeating. 3 covers both directions |
 | `decal` | 0, 1 | The texture is a decal |
 | `blending` | `additive`, `punchthrough`, `default` | How the texture is blended with what is behind it |
 | `defaultwidth` | 16, 32 | Default texture width |
 | `defaultheight` | 14, 16, 32 | Default texture height |
-| `xbox_downsample` | 32 to 512 | Left over from the Xbox version of TSL |
 
-`blending additive` suits glows, lights and fire. `blending punchthrough` suits textures with hard-edged holes, such as grates and leaves.
+`blending additive` suits glows, lights and fire. `blending punchthrough` suits textures with hard-edged holes, such as grates and leaves. `default` does nothing.
 
 ### Lighting and Reflections
 
 | Command | Values used | Description |
 |---------|-------------|-------------|
-| `islightmap` | 1 | The texture is a lightmap |
 | `cube` | 1 | The texture is a [cube map](tpc.md#cube-maps) |
 | `envmaptexture` | Texture name | The environment map to reflect on this texture |
 
@@ -78,6 +75,7 @@ These commands go on the bump map:
 | `random` | Random noise |
 | `ringtexdistort` | Ring-shaped distortion |
 | `dirty`, `dirty2`, `dirty3` | TSL only |
+| `life`, `perlin`, `wave` | Supported, but not used by the games' textures |
 
 | Command | Used with | Description |
 |---------|-----------|-------------|
@@ -105,7 +103,6 @@ Font textures use these commands to say where each character is. Sizes are **pix
 | `texturewidth` | Width of the texture |
 | `spacingr` | Extra space to the right of each character |
 | `spacingb` | Extra space below each line |
-| `caretindent` | Position of the text cursor |
 | `upperleftcoords` | Number of characters, followed by the upper-left corner of each |
 | `lowerrightcoords` | Number of characters, followed by the lower-right corner of each |
 
@@ -119,6 +116,31 @@ texturewidth 2.560000
 upperleftcoords 256
 0.000000 1.000000 0
 ```
+
+### Other Commands
+
+Both games also read these commands:
+
+| Command | Value |
+|---------|-------|
+| `alphamean`, `gamma`, `envmapalpha` | Number |
+| `bumpintensity`, `diffusebumpintensity`, `specularbumpintensity` | Number |
+| `isenvironmentmapped`, `useglobalalpha`, `maptexelstopixels`, `temporary` | 0 or 1 |
+| `filerange`, `renderbmlmtype` | Whole number |
+| `distortangle` | Whole number, for generated textures |
+| `forcecyclespeed`, `anglecyclespeed` | Number, for `water` textures |
+| `channelscale0` to `channelscale3`, `channeltranslate0` to `channeltranslate3` | Number. Sets one value of `channelscale` or `channeltranslate` |
+
+### Commands With No Effect
+
+These commands are in the games' own files, but neither game reads them:
+
+| Command | Values used |
+|---------|-------------|
+| `compresstexture` | 0 |
+| `islightmap` | 1 |
+| `caretindent` | Number, in font textures |
+| `xbox_downsample` | 32 to 512, TSL only |
 
 ## Examples
 
@@ -156,7 +178,7 @@ bumpmapscaling 1
 
 ## Technical Notes
 
-- The games' own files mix upper and lower case in command names.
+- Command names can be in upper or lower case. The values of `blending` and `proceduretype` must be in lower case.
 - Unknown or misspelled commands have no effect. A few of the games' textures contain typing mistakes such as `compresstexure` and `blending addititive`.
 - A TXI has no comment syntax.
 

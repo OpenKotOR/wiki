@@ -146,7 +146,7 @@ Three floats: X, Y, Z.
 | [DLG](dlg.md) | Dialogue |
 | [FAC](fac.md) | Factions |
 | [GIT](git.md) | Objects placed in an area |
-| GUI | Interface layout |
+| [GUI](gui.md) | Interface layout |
 | [IFO](ifo.md) | Module information |
 | ITP | Toolset palette |
 | [JRL](jrl.md) | Journal |

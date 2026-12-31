@@ -62,7 +62,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2044 | 0x07FC | `.utp` | [Placeable template](./utp.md) | Yes |
 | 2045 | 0x07FD | `.dft` | Default values |  |
 | 2046 | 0x07FE | `.gic` | Toolset comments |  |
-| 2047 | 0x07FF | `.gui` | Interface layout | Yes |
+| 2047 | 0x07FF | `.gui` | [Interface layout](./gui.md) | Yes |
 | 2048 | 0x0800 | `.css` | — |  |
 | 2049 | 0x0801 | `.ccs` | — |  |
 | 2050 | 0x0802 | `.btm` | Merchant template (old) |  |

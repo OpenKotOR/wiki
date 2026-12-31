@@ -9,6 +9,7 @@
 - [FAC](./fac.md)
 - [GFF](./gff.md)
 - [GIT](./git.md)
+- [GUI](./gui.md)
 - [IFO](./ifo.md)
 - [JRL](./jrl.md)
 - [KEY](./key.md)

@@ -15,7 +15,7 @@ Each row of `baseitems.2da` is a kind of item, such as a long sword or a medium 
 | `itemtype` | Group of the item. Armor classes 4 to 9 are 31 to 36, and lightsabers are 39 to 41. |
 | `stacking` | Largest number of items in one stack |
 | `basecost` | Multiplier for the price |
-| `itemmultiplier` | `2` for melee weapons, lightsaber crystals and grenades, `1` for other items |
+| `itemmultiplier` | `2` for melee weapons, lightsaber crystals and grenades, `1` for other items. Not read by either game. |
 | `storepanelsort` | Order in the store list |
 | `invsoundtype` | Sound when the item is moved in the inventory |
 | `container` | `0` for every item |
@@ -70,7 +70,8 @@ Each row of `baseitems.2da` is a kind of item, such as a long sword or a medium 
 | `baseac` | Base defense bonus |
 | `dexbonus` | Highest Dexterity bonus allowed |
 | `armortype` | `leather`, `armor` or empty |
-| `ac_enchant`, `accheck`, `armorcheckpen` | `0` for every item |
+| `ac_enchant`, `armorcheckpen` | `0` for every item |
+| `accheck` | `0` for every item. Not read by either game. |
 
 ### Item Properties
 

@@ -61,7 +61,7 @@ Entries with text have all three flags set (value 7), even when the sound name i
 | 130 | Chinese (Simplified) |
 | 131 | Japanese |
 
-The English versions of both games use 0. When the ID is 5, KotOR switches to the Polish code page, 1250.
+The English versions of both games use 0. When the ID is 5, both games switch to the Polish code page, 1250.
 
 ## Example
 

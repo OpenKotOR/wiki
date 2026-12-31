@@ -12,8 +12,8 @@ Each row of `feat.2da` is a feat. The row number is the feat ID used in creature
 | `name`, `description` | Row in the [talk table](../../file-types/tlk.md) for each text |
 | `icon` | Icon image |
 | `constant` | Name of the feat in scripts |
-| `pips` | Rank of the feat or power, from 1 to 3 |
-| `toolscategories` | Group of the feat, from 1 to 6 |
+| `pips` | Rank of the feat, from 1 to 3. Not read by either game. |
+| `toolscategories` | Group of the feat, from 1 to 6. Not read by either game. |
 
 ### Requirements
 
@@ -28,7 +28,7 @@ Each row of `feat.2da` is a feat. The row number is the feat ID used in creature
 
 | Column | Description |
 |--------|-------------|
-| `usetype` | For active combat feats: `0` for melee weapons, `1` for ranged weapons |
+| `usetype` | For active combat feats: `0` for melee weapons, `1` for ranged weapons. Not read by either game. |
 | `hostilefeat` | `0` for every feat |
 | `targetself` | `1` if the feat is used on the character |
 | `spellid` | Empty in both games |
@@ -37,8 +37,10 @@ Each row of `feat.2da` is a feat. The row number is the feat ID used in creature
 | `maxcr` | Strength of the feat. The script functions that pick the best talent choose the highest value. |
 | `successor` | Next feat in the chain |
 | `masterfeat` | Row in [masterfeats.2da](masterfeats.md) |
-| `gainmultiple`, `effectsstack` | `0` for every feat |
-| `crvalue`, `usesperday` | Empty in both games |
+| `gainmultiple` | `0` for every feat |
+| `effectsstack` | `0` for every feat. Not read by either game. |
+| `usesperday` | Empty in both games |
+| `crvalue` | Empty in both games, and not read by either |
 
 ### Classes
 

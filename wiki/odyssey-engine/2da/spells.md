@@ -11,7 +11,7 @@ Each row of `spells.2da` is a Force power, a special ability or an effect of a u
 | `label` | Internal name |
 | `name`, `spelldesc` | Row in the [talk table](../../file-types/tlk.md) for each text |
 | `iconresref` | Icon image |
-| `pips` | Rank of the feat or power, from 1 to 3 |
+| `pips` | Rank of the power, from 1 to 3. Not read by either game. |
 | `usertype` | Kind of row. See [User Types](#user-types). |
 | `goodevil` | `G` for the light side, `E` for the dark side, `-` for neither |
 | `forcepoints` | Base cost in Force points |
@@ -35,12 +35,12 @@ Each row of `spells.2da` is a Force power, a special ability or an effect of a u
 | Column | Description |
 |--------|-------------|
 | `range` | How far away the target can be. See [Ranges](#ranges). |
-| `exclusion` | Targets the power is not offered for. Add the values: `1` for creatures that are not droids, `2` for droids, `4` for objects. |
+| `exclusion` | Targets the power is not offered for. Add the values: `1` for creatures that are not droids, `2` for droids, `4` for objects. The script functions that pick a talent skip every row where this isn't `0`. |
 | `forbiditemmask` | Equipment that blocks the power. See [Item Masks](#item-masks). |
 | `requireitemmask` | Equipment that the power needs. See [Item Masks](#item-masks). |
 | `itemtargeting` | Whether an item can be used on a target |
 | `hostilesetting` | `1` if the power counts as a hostile act |
-| `immunitytype`, `itemimmunity` | Kind of immunity that protects against the power |
+| `immunitytype`, `itemimmunity` | Meant for immunities. Filled in for only a few rows. Not read by either game. |
 | `formmask` | Groups powers and forms. KotOR II only. |
 
 ### Action Menu
@@ -55,7 +55,8 @@ Each row of `spells.2da` is a Force power, a special ability or an effect of a u
 | Column | Description |
 |--------|-------------|
 | `conjtime`, `casttime`, `catchtime` | Length of the three phases, in milliseconds |
-| `conjanim`, `castanim`, `catchanim` | Animation for each phase |
+| `castanim`, `catchanim` | Animation for the second and third phase |
+| `conjanim` | Meant for the animation of the first phase. Not read by either game. |
 | `casthandvisual` | Effect model on the hand in the second phase |
 | `castsound` | Sound of the second phase |
 | `conjheadvisual`, `conjhandvisual`, `conjgrndvisual`, `conjsoundvfx`, `conjsoundmale`, `conjsoundfemale`, `castheadvisual`, `castgrndvisual` | Empty in both games |

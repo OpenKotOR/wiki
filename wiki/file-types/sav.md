@@ -225,6 +225,8 @@ The same item fields are used wherever a save stores an item.
 
 ### REPUTE.fac
 
+See [FAC](fac.md) for how the games use these values.
+
 | Field | Type | Description |
 |-------|------|-------------|
 | `FactionList` | List | The factions |

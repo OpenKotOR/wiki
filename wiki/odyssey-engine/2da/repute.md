@@ -1,6 +1,6 @@
 # repute.2da
 
-The standing between the standard factions. 0 is hostile and 100 is friendly.
+The standing between the standard factions. 0 is hostile and 100 is friendly. Each cell is how the faction in the column feels about the faction in the row. See [FAC](../../file-types/fac.md) for how the games use these values.
 
 ## Contents
 

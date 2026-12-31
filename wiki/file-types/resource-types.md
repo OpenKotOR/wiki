@@ -53,7 +53,7 @@ This is the list of types that both games know. The **In archives** column marks
 | 2035 | 0x07F3 | `.uts` | [Sound template](./uts.md) | Yes |
 | 2036 | 0x07F4 | `.ltr` | Letter data for random names | Yes |
 | 2037 | 0x07F5 | `.gff` | [Generic file format](./gff.md) |  |
-| 2038 | 0x07F6 | `.fac` | Factions | Yes |
+| 2038 | 0x07F6 | `.fac` | [Factions](./fac.md) | Yes |
 | 2039 | 0x07F7 | `.bte` | Encounter template (old) |  |
 | 2040 | 0x07F8 | `.ute` | [Encounter template](./ute.md) | Yes |
 | 2041 | 0x07F9 | `.btd` | Door template (old) |  |

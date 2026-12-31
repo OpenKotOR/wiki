@@ -144,7 +144,7 @@ Three floats: X, Y, Z.
 | [ARE](are.md) | Area properties |
 | BIC | Player character |
 | [DLG](dlg.md) | Dialogue |
-| FAC | Factions |
+| [FAC](fac.md) | Factions |
 | [GIT](git.md) | Objects placed in an area |
 | GUI | Interface layout |
 | [IFO](ifo.md) | Module information |

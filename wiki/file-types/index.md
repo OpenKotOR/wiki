@@ -6,6 +6,7 @@
 - [BIF](./bif.md)
 - [DLG](./dlg.md)
 - [ERF](./erf.md)
+- [FAC](./fac.md)
 - [GFF](./gff.md)
 - [GIT](./git.md)
 - [IFO](./ifo.md)
